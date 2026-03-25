@@ -11,7 +11,7 @@ import 'math_game_screen.dart';
 import 'word_game_screen.dart';
 import 'sorting_game_screen.dart';
 import 'word_order_game_screen.dart';
-// import 'alphabet_game_screen.dart';
+import 'alphabet_game_screen.dart';
 import 'color_game_screen.dart';
 import 'shell_game_screen.dart';
 import 'find_differences_screen.dart';
@@ -85,11 +85,10 @@ class GameModeSelectionScreen extends ConsumerWidget {
             MaterialPageRoute(
                 builder: (_) => const WordOrderGameScreen(level: 1))),
       ),
-/*
       _GameModeData(
-        iconPath: AppAssets.uiIconAbc, // Reusing ABC for vowels
+        iconPath: AppAssets.uiIconAbc,
         title: 'Vocales',
-        subtitle: 'Aprende las vocales paso a paso',
+        subtitle: 'Aprende A, E, I, O, U paso a paso',
         ageLabel: '2 – 5 años',
         color: Colors.red.shade400,
         onTap: () => Navigator.push(
@@ -97,18 +96,6 @@ class GameModeSelectionScreen extends ConsumerWidget {
             MaterialPageRoute(
                 builder: (_) => const AlphabetGameScreen(level: 1, isVowelsOnly: true))),
       ),
-      _GameModeData(
-        iconPath: AppAssets.uiIconAbc,
-        title: 'Abecedario',
-        subtitle: 'El alfabeto completo con juegos',
-        ageLabel: '3 – 7 años',
-        color: Colors.orange.shade400,
-        onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (_) => const AlphabetGameScreen(level: 1, isVowelsOnly: false))),
-      ),
-*/
       _GameModeData(
         iconPath: AppAssets.uiIconColors,
         title: 'Aprende los Colores',
