@@ -226,7 +226,7 @@ class _VowelBalloonSectionState extends State<VowelBalloonSection> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text('🎉',
+                          const Text('🎉',
                               style: TextStyle(fontSize: 64)),
                           const SizedBox(height: 8),
                           Text(

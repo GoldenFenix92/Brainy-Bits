@@ -223,11 +223,11 @@ class _SandCanvasPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     // ── Sand background ────────────────────────────────────────────────
     final bgPaint = Paint()
-      ..shader = LinearGradient(
+      ..shader = const LinearGradient(
         colors: [
-          const Color(0xFFD4A96A),
-          const Color(0xFFC49055),
-          const Color(0xFFE2B97A),
+          Color(0xFFD4A96A),
+          Color(0xFFC49055),
+          Color(0xFFE2B97A),
         ],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,

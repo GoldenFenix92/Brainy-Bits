@@ -180,9 +180,9 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
 
   // Build one section widget for current letter case
   Widget _buildSection(int index, String letter) {
-    final onComplete = () => _onSectionComplete(index);
+    void onComplete() => _onSectionComplete(index);
     final onNext = _goToNext;
-    final  isCompleted = _completedList[index];
+    final isCompleted = _completedList[index];
     final v = widget.vowel;
 
     switch (index) {
@@ -281,9 +281,9 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
           ),
           title: Row(
             children: [
-              Text(
+              const Text(
                 'Vocal  ',
-                style: const TextStyle(fontSize: 16),
+                style: TextStyle(fontSize: 16),
               ),
               Container(
                 padding:
