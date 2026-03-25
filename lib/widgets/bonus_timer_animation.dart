@@ -79,11 +79,11 @@ class _BonusTimerAnimationState extends State<BonusTimerAnimation> with SingleTi
                 // Main text
                 Text(
                   '+${widget.bonusSeconds}s',
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.w900,
                     color: Colors.yellowAccent,
-                    shadows: const [
+                    shadows: [
                       Shadow(color: Colors.black26, offset: Offset(2, 2), blurRadius: 4),
                     ],
                   ),
