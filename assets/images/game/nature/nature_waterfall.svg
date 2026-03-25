@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M20 20 L80 20 Q90 10 90 20 L90 80 Q90 90 80 90 L20 90 Q10 90 10 80 L10 20 Q10 10 20 20" fill="#8B4513" />
+  <path d="M30 20 L70 20 L70 85 L30 85 Z" fill="#87CEEB" />
+  <path d="M35 25 L35 75 M45 30 L45 80 M55 25 L55 75 M65 30 L65 80" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+  <path d="M25 80 Q50 95 75 80" fill="#E0FFFF" opacity="0.8" />
+</svg>

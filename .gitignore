@@ -1,0 +1,45 @@
+# .gitignore para Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+
+# Android
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/app/build/
+android/local.properties
+
+# iOS
+**/ios/Flutter/.last_build_id
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Runner/GeneratedPluginRegistrant.h
+**/ios/Runner/GeneratedPluginRegistrant.m
+**/ios/.last_build_id
+
+# Windows
+windows/flutter/ephemeral/
+build/windows/
+
+# macOS
+macos/Flutter/ephemeral/
+build/macos/
+
+# Linux
+linux/flutter/ephemeral/
+build/linux/
+
+# Otros
+.history
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.DS_Store
+*.log

@@ -1,0 +1,33 @@
+﻿Analyzing BrainyBits...                                         
+
+warning - Unused import: 'dart:io' - lib\screens\alphabet_game_screen.dart:7:8 - unused_import
+   info - The import of 'package:flutter/foundation.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart' - lib\screens\alphabet_game_screen.dart:8:8 - unnecessary_import
+   info - Unnecessary 'const' keyword - lib\screens\alphabet_game_screen.dart:362:57 - unnecessary_const
+warning - Unused import: 'dart:io' - lib\screens\color_game_screen.dart:6:8 - unused_import
+warning - Unused import: 'package:flutter/foundation.dart' - lib\screens\color_game_screen.dart:7:8 - unused_import
+warning - Unused import: 'dart:io' - lib\screens\counting_game_screen.dart:7:8 - unused_import
+warning - Unused import: 'package:flutter/foundation.dart' - lib\screens\counting_game_screen.dart:8:8 - unused_import
+warning - Unused import: '../models/profile.dart' - lib\screens\counting_game_screen.dart:9:8 - unused_import
+warning - Unused import: '../models/profile.dart' - lib\screens\crossword_screen.dart:7:8 - unused_import
+warning - Unused import: '../models/profile.dart' - lib\screens\find_differences_screen.dart:7:8 - unused_import
+warning - Unused import: 'dart:io' - lib\screens\game_screen.dart:3:8 - unused_import
+warning - Unused import: 'package:flutter/foundation.dart' - lib\screens\game_screen.dart:5:8 - unused_import
+warning - Unused import: '../models/profile.dart' - lib\screens\hidden_object_screen.dart:7:8 - unused_import
+warning - Unused import: 'dart:io' - lib\screens\math_game_screen.dart:7:8 - unused_import
+warning - Unused import: 'package:flutter/foundation.dart' - lib\screens\math_game_screen.dart:8:8 - unused_import
+warning - Unused import: '../models/profile.dart' - lib\screens\math_game_screen.dart:9:8 - unused_import
+warning - Unused import: '../models/profile.dart' - lib\screens\shell_game_screen.dart:7:8 - unused_import
+warning - Unused import: 'dart:io' - lib\screens\shell_game_screen.dart:8:8 - unused_import
+   info - The import of 'package:flutter/foundation.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart' - lib\screens\shell_game_screen.dart:9:8 - unnecessary_import
+warning - Unused import: 'dart:io' - lib\screens\sorting_game_screen.dart:6:8 - unused_import
+warning - Unused import: 'package:flutter/foundation.dart' - lib\screens\sorting_game_screen.dart:7:8 - unused_import
+warning - Unused import: '../models/profile.dart' - lib\screens\sorting_game_screen.dart:8:8 - unused_import
+warning - Unused import: 'dart:io' - lib\screens\word_game_screen.dart:7:8 - unused_import
+warning - Unused import: 'package:flutter/foundation.dart' - lib\screens\word_game_screen.dart:8:8 - unused_import
+warning - Unused import: '../models/profile.dart' - lib\screens\word_game_screen.dart:9:8 - unused_import
+warning - Unused import: 'dart:io' - lib\screens\word_order_game_screen.dart:7:8 - unused_import
+warning - Unused import: 'package:flutter/foundation.dart' - lib\screens\word_order_game_screen.dart:8:8 - unused_import
+warning - Unused import: '../models/profile.dart' - lib\screens\word_order_game_screen.dart:9:8 - unused_import
+warning - Unused import: '../models/profile.dart' - lib\screens\word_search_screen.dart:7:8 - unused_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\pause_overlay.dart:26:50 - deprecated_member_use
+

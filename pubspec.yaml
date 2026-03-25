@@ -1,0 +1,43 @@
+name: brainybits
+description: "Juego de Puzles Educativo - Versión Beta"
+publish_to: 'none'
+version: 0.1.0-beta+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.4.9
+  shared_preferences: ^2.2.2
+  uuid: ^4.3.3
+  image_picker: ^1.1.2
+  path_provider: ^2.1.3
+  path: ^1.9.0
+  image_cropper: ^11.0.0
+  audioplayers: ^6.6.0
+  flutter_svg: ^2.0.10+1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "C:/Users/lsc_e/Downloads/BrainyBits.png"
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/audio/
+    - assets/images/
+    - assets/images/ui/
+    - assets/images/game/animals/
+    - assets/images/game/food/
+    - assets/images/game/nature/
+    - assets/images/game/objects/
