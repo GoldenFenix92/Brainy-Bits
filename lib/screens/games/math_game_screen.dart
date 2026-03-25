@@ -176,7 +176,7 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
     _options = opts.toList()..shuffle(_rng);
     _answered = false;
     _selectedAnswer = null;
-    _startTimer();
+    _startTimer(isNextQuestion: isNext);
   }
 
   void _next() {

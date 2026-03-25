@@ -59,22 +59,36 @@ class _BonusTimerAnimationState extends State<BonusTimerAnimation> with SingleTi
         position: _slide,
         child: ScaleTransition(
           scale: _scale,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            decoration: BoxDecoration(
-              color: Colors.green,
-              borderRadius: BorderRadius.circular(15),
-              boxShadow: [
-                BoxShadow(color: Colors.green.withValues(alpha: 0.3), blurRadius: 8, spreadRadius: 2),
+          child: Transform.rotate(
+            angle: -0.1, // Slight tilt for flair
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                // Glow effect
+                Text(
+                  '+${widget.bonusSeconds}s',
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w900,
+                    foreground: Paint()
+                      ..style = PaintingStyle.stroke
+                      ..strokeWidth = 6
+                      ..color = Colors.amber.shade800,
+                  ),
+                ),
+                // Main text
+                Text(
+                  '+${widget.bonusSeconds}s',
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.yellowAccent,
+                    shadows: const [
+                      Shadow(color: Colors.black26, offset: Offset(2, 2), blurRadius: 4),
+                    ],
+                  ),
+                ),
               ],
-            ),
-            child: Text(
-              '+${widget.bonusSeconds}s',
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              ),
             ),
           ),
         ),

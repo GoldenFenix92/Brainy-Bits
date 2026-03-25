@@ -316,7 +316,6 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
       onPointerCancel: (_) { if (_isInteracting) setState(() => _isInteracting = false); },
       child: Column(
         children: [
-          _progressBar(),
           const SizedBox(height: 10),
           const Text('¡Arrastra el color correcto sobre el objeto!', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           const SizedBox(height: 20),
@@ -401,7 +400,6 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
   Widget _buildIdentifyMode() {
     return Column(
       children: [
-        _progressBar(),
         const SizedBox(height: 10),
         const Spacer(),
         Container(
@@ -451,8 +449,7 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
   Widget _buildMixMode() {
     return Column(
       children: [
-        _progressBar(),
-        const SizedBox(height: 8),
+        const SizedBox(height: 10),
         const Spacer(),
         const Text('¿Qué color obtienes al mezclar?', textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 20),
@@ -514,7 +511,6 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
     );
   }
 
-  Widget _progressBar() => GameTopBar(timeLeft: _timeLeft, lives: _lives, score: _sessionScore, hasTimer: _hasTimer, currentLevel: widget.level);
 
   void _onLevelComplete() {
     _timer?.cancel();

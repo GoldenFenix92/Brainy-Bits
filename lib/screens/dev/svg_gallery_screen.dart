@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../../utils/app_assets.dart';
 
 class SvgGalleryScreen extends StatefulWidget {
   const SvgGalleryScreen({super.key});
@@ -36,27 +37,23 @@ class _SvgGalleryScreenState extends State<SvgGalleryScreen> {
     setState(() => _isLoading = true);
     final List<String> paths = [];
     
+    // 1. Usar el listado principal de AppAssets (Fuertemente tipado y confiable)
+    paths.addAll(AppAssets.allAssets);
+
+    // 2. Intentar descubrir otros activos en el manifest por si acaso
     try {
-      // Intento 1: Leer el AssetManifest.json
       final manifestContent = await rootBundle.loadString('AssetManifest.json');
       final Map<String, dynamic> manifestMap = json.decode(manifestContent);
-      paths.addAll(manifestMap.keys.where((String key) => key.toLowerCase().endsWith('.svg')));
+      for (var key in manifestMap.keys) {
+        if (key.toLowerCase().endsWith('.svg') && !paths.contains(key)) {
+          paths.add(key);
+        }
+      }
     } catch (e) {
-      debugPrint('Error loading asset manifest JSON: $e');
-      // Intento 2: Como fallback extremo, usar un barrido manual si el JSON falla
-      // En Web o algunos entornos aislados, esto puede ser necesario
+      debugPrint('No se pudo leer AssetManifest.json, usando solo AppAssets.');
     }
 
-    // Fallback Manual: Aseguramos que los críticos aparezcan
-    final fallbacks = [
-      'assets/images/ui/icon_timer.svg',
-      'assets/images/game/animals/camel.svg',
-      'assets/images/game/objects/egypt_jar.svg',
-      'assets/images/game/food/coconut.svg',
-    ];
-    for (var f in fallbacks) { if (!paths.contains(f)) paths.add(f); }
-
-    // Propuesta de activos (Versión 2 - Sin Variantes):
+    // 3. Agregar los propuestos (Versión 2 - Sin Variantes)
     final proposed = [
       'assets/images/game/animals/animal_seahorse.svg',
       'assets/images/game/animals/animal_peacock.svg',
