@@ -108,7 +108,7 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
         AppAssets.natureLeafGreen, AppAssets.natureTree, AppAssets.natureWoodLog,
         AppAssets.animalSquirrel, AppAssets.animalOwl, AppAssets.animalLadybug,
         AppAssets.animalCricket, AppAssets.naturePineTree, AppAssets.animalButterfly,
-        AppAssets.animalBee
+        AppAssets.animalBee, AppAssets.objMagicHat
       ],
       possibleTargets: [
         {'name': 'Hada', 'icon': AppAssets.objFairy},
@@ -410,30 +410,46 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
         ? (profiles.isNotEmpty ? profiles[currentTurn] : null)
         : ref.watch(activeProfileProvider);
 
-    return CelebrationOverlay(
-      celebrating: _celebrating,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(isMultiplayer
-              ? 'Busca Objetos – ${currentProfile?.name ?? ''}'
-              : 'Busca Objetos – Niv ${widget.level}'),
-          backgroundColor: Colors.blue.shade600,
-          foregroundColor: Colors.white,
-          actions: [
-            AnimatedMultiplierBadge(
-                multiplier: _multiplier, controller: _multiplierController),
-            IconButton(
-              icon: const Icon(Icons.pause, size: 28),
-              onPressed: () {
-                if (!_celebrating && _lives > 0) {
-                  setState(() => _isPaused = true);
-                }
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldPop = await GameNotification.showExitConfirmation(context);
+        if (shouldPop && context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: CelebrationOverlay(
+        celebrating: _celebrating,
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(isMultiplayer
+                ? 'Busca Objetos – ${currentProfile?.name ?? ''}'
+                : 'Busca Objetos – Niv ${widget.level}'),
+            backgroundColor: Colors.blue.shade600,
+            foregroundColor: Colors.white,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () async {
+                final shouldPop = await GameNotification.showExitConfirmation(context);
+                if (shouldPop && context.mounted) Navigator.of(context).pop();
               },
             ),
-            const SizedBox(width: 8),
-          ],
-        ),
-        body: Stack(
+            actions: [
+              AnimatedMultiplierBadge(
+                  multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.pause, size: 28),
+                onPressed: () {
+                  if (!_celebrating && _lives > 0) {
+                    setState(() => _isPaused = true);
+                  }
+                },
+              ),
+              const SizedBox(width: 8),
+            ],
+          ),
+          body: Stack(
           children: [
             SafeArea(
               child: Column(
@@ -461,7 +477,8 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
           ],
         ),
       ),
-    );
+    ),
+  );
   }
 
   Widget _buildGameArea() {
@@ -536,6 +553,12 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
                           width: size,
                           height: size,
                         ),
+                        if (t.iconPath == AppAssets.animalRabbit && !t.found)
+                          SvgPicture.asset(
+                            AppAssets.objMagicHat,
+                            width: size * 1.5,
+                            height: size * 1.5,
+                          ),
                         if (t.found)
                           Container(
                             width: size * 1.3,

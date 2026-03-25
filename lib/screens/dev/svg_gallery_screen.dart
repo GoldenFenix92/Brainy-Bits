@@ -57,14 +57,27 @@ class _SvgGalleryScreenState extends State<SvgGalleryScreen> {
     final proposed = [
       'assets/images/game/animals/animal_seahorse.svg',
       'assets/images/game/animals/animal_peacock.svg',
+      'assets/images/game/animals/animal_jellyfish.svg',
+      'assets/images/game/animals/animal_ostrich.svg',
+      'assets/images/game/animals/animal_raccoon.svg',
       'assets/images/game/food/food_blueberries.svg',
       'assets/images/game/food/food_eggplant.svg',
+      'assets/images/game/food/food_cheese.svg',
+      'assets/images/game/food/food_garlic.svg',
+      'assets/images/game/food/food_sushi.svg',
       'assets/images/game/objects/obj_anchor.svg',
       'assets/images/game/objects/obj_binoculars.svg',
       'assets/images/game/objects/obj_compass.svg',
+      'assets/images/game/objects/obj_trumpet.svg',
       'assets/images/game/nature/nature_waterfall.svg',
+      'assets/images/game/nature/nature_cave.svg',
+      'assets/images/game/nature/nature_mushroom.svg',
+      'assets/images/game/nature/nature_tornado.svg',
       'assets/images/game/objects/magic_hat.svg',
       'assets/images/ui/icon_hourglass.svg',
+      'assets/images/ui/icon_megaphone.svg',
+      'assets/images/ui/icon_key.svg',
+      'assets/images/ui/icon_shield.svg',
     ];
     for (var p in proposed) { if (!paths.contains(p)) paths.add(p); }
 

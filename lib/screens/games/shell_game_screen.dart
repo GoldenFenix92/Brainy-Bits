@@ -2,15 +2,16 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../providers/app_state_provider.dart';
 import '../../widgets/celebration_overlay.dart';
-
 import '../../widgets/animated_multiplier_badge.dart';
 import '../../widgets/game_notification.dart';
 import '../../widgets/pause_overlay.dart';
 import '../../widgets/failure_flash.dart';
 import '../../utils/sound_manager.dart';
 import '../../widgets/game_top_bar.dart';
+import '../../utils/app_assets.dart';
 
 class ShellGameScreen extends ConsumerStatefulWidget {
   final int level;
@@ -288,40 +289,11 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
   }
 
   Widget _buildCupVisual() {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Container(
-          width: 80, height: 100,
-          decoration: BoxDecoration(
-            color: Colors.red.shade600,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(20),
-              topRight: Radius.circular(20),
-              bottomLeft: Radius.circular(8),
-              bottomRight: Radius.circular(8),
-            ),
-            boxShadow: const [
-               BoxShadow(color: Colors.black26, offset: Offset(0, 4), blurRadius: 4),
-            ],
-            gradient: LinearGradient(
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-              colors: [Colors.red.shade700, Colors.red.shade500, Colors.red.shade700],
-            ),
-          ),
-        ),
-        Positioned(
-          bottom: 0,
-          child: Container(
-            width: 86, height: 12,
-            decoration: BoxDecoration(
-              color: Colors.red.shade900,
-              borderRadius: BorderRadius.circular(6),
-            )
-          )
-        ),
-      ]
+    return SvgPicture.asset(
+      AppAssets.objMagicHat,
+      width: 80,
+      height: 100,
+      fit: BoxFit.contain,
     );
   }
 
@@ -338,28 +310,44 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
         ? (profiles.isNotEmpty ? profiles[currentTurn] : null)
         : ref.watch(activeProfileProvider);
 
-    return CelebrationOverlay(
-      celebrating: _celebrating,
-      child: Scaffold(
-        backgroundColor: Colors.teal.shade50,
-        appBar: AppBar(
-          title: Text(isMultiplayer ? '¿Dónde está? – ${currentProfile?.name ?? ''}' : '¿Dónde está? – Nivel ${widget.level}'),
-          backgroundColor: Colors.teal.shade400,
-          foregroundColor: Colors.white,
-          actions: [
-            AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
-            IconButton(
-              icon: const Icon(Icons.pause, size: 28),
-              onPressed: () {
-                if (!_celebrating && _lives > 0) {
-                  setState(() => _isPaused = true);
-                }
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldPop = await GameNotification.showExitConfirmation(context);
+        if (shouldPop && context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: CelebrationOverlay(
+        celebrating: _celebrating,
+        child: Scaffold(
+          backgroundColor: Colors.teal.shade50,
+          appBar: AppBar(
+            title: Text(isMultiplayer ? '¿Dónde está? – ${currentProfile?.name ?? ''}' : '¿Dónde está? – Nivel ${widget.level}'),
+            backgroundColor: Colors.teal.shade400,
+            foregroundColor: Colors.white,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () async {
+                final shouldPop = await GameNotification.showExitConfirmation(context);
+                if (shouldPop && context.mounted) Navigator.of(context).pop();
               },
             ),
-            const SizedBox(width: 8),
-          ],
-        ),
-        body: Stack(
+            actions: [
+              AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.pause, size: 28),
+                onPressed: () {
+                  if (!_celebrating && _lives > 0) {
+                    setState(() => _isPaused = true);
+                  }
+                },
+              ),
+              const SizedBox(width: 8),
+            ],
+          ),
+          body: Stack(
           children: [
             SafeArea(
               child: Column(
@@ -409,23 +397,18 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
                                 double top = row * cellHeight + (cellHeight - ballSize) / 2 + 35; 
                                 
                                 return <Widget>[
-                                  Positioned(
-                                    key: const ValueKey('ball_visual'),
-                                    left: left,
-                                    top: top,
-                                    child: Container(
-                                      width: ballSize, height: ballSize,
-                                      decoration: const BoxDecoration(
-                                        color: Colors.yellowAccent,
-                                        shape: BoxShape.circle,
-                                        boxShadow: [
-                                          BoxShadow(color: Colors.black45, offset: Offset(2, 4), blurRadius: 6),
-                                        ],
+                                    Positioned(
+                                      key: const ValueKey('ball_visual'),
+                                      left: left,
+                                      top: top - 10, // Adjust for rabbit height
+                                      child: SvgPicture.asset(
+                                        AppAssets.animalRabbit,
+                                        width: ballSize,
+                                        height: ballSize,
                                       ),
-                                    ),
-                                  )
-                                ];
-                              }(),
+                                    )
+                                  ];
+                                }(),
                               
                               // 2. LOS VASOS (Siempre presentes)
                               ...List.generate(_numCups, (cupIndex) {
@@ -479,6 +462,7 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
           ],
         ),
       ),
-    );
+    ),
+   );
   }
 }

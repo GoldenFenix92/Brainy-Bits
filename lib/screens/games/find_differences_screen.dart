@@ -337,28 +337,42 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
         ? (profiles.isNotEmpty ? profiles[currentTurn] : null)
         : ref.watch(activeProfileProvider);
 
-    return CelebrationOverlay(
-      celebrating: _celebrating,
-      child: Scaffold(
-        backgroundColor: Colors.orange.shade50,
-        appBar: AppBar(
-          title: Text(isMultiplayer 
-              ? 'Diferencias – ${currentProfile?.name ?? ''}' 
-              : 'Diferencias – Nivel ${widget.level}'),
-          backgroundColor: Colors.orange,
-          foregroundColor: Colors.white,
-          actions: [
-            AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
-            IconButton(
-              icon: const Icon(Icons.pause, size: 28),
-              onPressed: () {
-                if (!_celebrating && _lives > 0) setState(() => _isPaused = true);
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldPop = await GameNotification.showExitConfirmation(context);
+        if (shouldPop && context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: CelebrationOverlay(
+        celebrating: _celebrating,
+        child: Scaffold(
+          backgroundColor: Colors.orange.shade50,
+          appBar: AppBar(
+            title: Text(isMultiplayer ? 'Diferencias – ${currentProfile?.name ?? ''}' : 'Encuentra las Diferencias – Nivel ${widget.level}'),
+            backgroundColor: Colors.orange.shade400,
+            foregroundColor: Colors.white,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () async {
+                final shouldPop = await GameNotification.showExitConfirmation(context);
+                if (shouldPop && context.mounted) Navigator.of(context).pop();
               },
             ),
-            const SizedBox(width: 8),
-          ],
-        ),
-        body: Stack(
+            actions: [
+              AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.pause, size: 28),
+                onPressed: () {
+                  if (!_celebrating && _lives > 0) setState(() => _isPaused = true);
+                },
+              ),
+              const SizedBox(width: 8),
+            ],
+          ),
+          body: Stack(
           children: [
             SafeArea(
               child: Column(
@@ -417,7 +431,8 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
           ],
         ),
       ),
-    );
+    ),
+   );
   }
 
   Widget _buildImageHalf(BoxConstraints constraints, bool isOriginal, bool isLandscape) {
@@ -429,11 +444,17 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
       if (isLandscape) {
          height = availableHeight;
          width = height * targetAspectRatio;
-         if (width > availableWidth) { width = availableWidth; height = width / targetAspectRatio; }
+         if (width > availableWidth) { 
+           width = availableWidth; 
+           height = width / targetAspectRatio; 
+         }
       } else {
         width = availableWidth;
         height = width / targetAspectRatio;
-        if (availableHeight > 0 && height > availableHeight * 0.9) { height = availableHeight * 0.9; width = height * targetAspectRatio; }
+        if (availableHeight > 0 && height > availableHeight * 0.9) { 
+          height = availableHeight * 0.9; 
+          width = height * targetAspectRatio; 
+        }
       }
 
       return Center(

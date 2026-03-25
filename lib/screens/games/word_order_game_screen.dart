@@ -376,14 +376,30 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen> with 
     // Result check
     final bool? resultCorrect = _submitted ? (_answerSlots.join() == word) : null;
 
-    return CelebrationOverlay(
-      celebrating: _celebrating,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldPop = await GameNotification.showExitConfirmation(context);
+        if (shouldPop && context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: CelebrationOverlay(
+        celebrating: _celebrating,
       child: Scaffold(
         backgroundColor: Colors.indigo.shade50,
         appBar: AppBar(
           title: Text(isMultiplayer ? 'Ordena las Palabras – ${currentProfile?.name ?? ''}' : 'Ordena las Palabras – Nivel ${widget.level}'),
           backgroundColor: isMultiplayer ? Colors.deepPurpleAccent : Colors.indigo.shade500,
           foregroundColor: Colors.white,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () async {
+              final shouldPop = await GameNotification.showExitConfirmation(context);
+              if (shouldPop && context.mounted) Navigator.of(context).pop();
+            },
+          ),
           actions: [
             AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
             IconButton(
@@ -532,6 +548,7 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen> with 
           ],
         ),
       ),
-    );
+    ),
+   );
   }
 }

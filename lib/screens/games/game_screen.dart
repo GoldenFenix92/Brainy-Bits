@@ -260,16 +260,28 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
       : ref.watch(activeProfileProvider);
       
     int columns = pairsCount <= 4 ? 2 : (pairsCount <= 6 ? 3 : 4);
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(isMultiplayer ? 'Memorama - P. ${currentProfile?.name ?? ''}' : 'Memorama - Niv ${widget.level}'), 
-        backgroundColor: isMultiplayer ? Colors.deepPurpleAccent : Colors.blueAccent,
-        foregroundColor: Colors.white,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+    
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldPop = await GameNotification.showExitConfirmation(context);
+        if (shouldPop && context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(isMultiplayer ? 'Memorama - P. ${currentProfile?.name ?? ''}' : 'Memorama - Niv ${widget.level}'), 
+          backgroundColor: isMultiplayer ? Colors.deepPurpleAccent : Colors.blueAccent,
+          foregroundColor: Colors.white,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () async {
+              final shouldPop = await GameNotification.showExitConfirmation(context);
+              if (shouldPop && context.mounted) Navigator.of(context).pop();
+            },
+          ),
         actions: [
           AnimatedMultiplierBadge(multiplier: multiplier, controller: _multiplierController),
           const SizedBox(width: 8),
@@ -362,6 +374,7 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
             FailureFlash(key: ValueKey('fail_$_errorCount')),
         ],
       ),
-    );
+    ),
+   );
   }
 }

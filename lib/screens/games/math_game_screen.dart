@@ -324,19 +324,34 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
         ? (profiles.isNotEmpty ? profiles[currentTurn] : null)
         : ref.watch(activeProfileProvider);
 
-
-    return CelebrationOverlay(
-      celebrating: _celebrating,
-      child: Scaffold(
-        backgroundColor: Colors.orange.shade50,
-        appBar: AppBar(
-          title: Text(isMultiplayer
-              ? 'Calcula – Turno de ${currentProfile?.name ?? ''}'
-              : 'Calcula – Nivel ${widget.level} ($_levelLabel)'),
-          backgroundColor:
-              isMultiplayer ? Colors.deepPurpleAccent : Colors.orange.shade600,
-          foregroundColor: Colors.white,
-          actions: [
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldPop = await GameNotification.showExitConfirmation(context);
+        if (shouldPop && context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: CelebrationOverlay(
+        celebrating: _celebrating,
+        child: Scaffold(
+          backgroundColor: Colors.orange.shade50,
+          appBar: AppBar(
+            title: Text(isMultiplayer
+                ? 'Calcula – Turno de ${currentProfile?.name ?? ''}'
+                : 'Calcula – Nivel ${widget.level} ($_levelLabel)'),
+            backgroundColor:
+                isMultiplayer ? Colors.deepPurpleAccent : Colors.orange.shade600,
+            foregroundColor: Colors.white,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () async {
+                final shouldPop = await GameNotification.showExitConfirmation(context);
+                if (shouldPop && context.mounted) Navigator.of(context).pop();
+              },
+            ),
+            actions: [
             AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
             IconButton(
               icon: const Icon(Icons.pause, size: 28),
@@ -428,6 +443,7 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
           ],
         ),
       ),
-    );
+    ),
+   );
   }
 }

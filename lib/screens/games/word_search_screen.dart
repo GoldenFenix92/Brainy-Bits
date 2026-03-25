@@ -345,14 +345,30 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
         ? (profiles.isNotEmpty ? profiles[currentTurn] : null)
         : ref.watch(activeProfileProvider);
 
-    return CelebrationOverlay(
-      celebrating: _celebrating,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldPop = await GameNotification.showExitConfirmation(context);
+        if (shouldPop && context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: CelebrationOverlay(
+        celebrating: _celebrating,
       child: Scaffold(
         backgroundColor: Colors.blue.shade50,
         appBar: AppBar(
           title: Text(isMultiplayer ? 'Sopa – ${currentProfile?.name ?? ''}' : 'Sopa de Letras – Niv ${widget.level}'),
           backgroundColor: Colors.blue.shade600,
           foregroundColor: Colors.white,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () async {
+              final shouldPop = await GameNotification.showExitConfirmation(context);
+              if (shouldPop && context.mounted) Navigator.of(context).pop();
+            },
+          ),
           actions: [
             AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
             IconButton(
@@ -395,7 +411,8 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
           ],
         ),
       ),
-    );
+    ),
+   );
   }
 
   Widget _buildWordList() {

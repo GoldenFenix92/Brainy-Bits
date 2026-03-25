@@ -153,6 +153,7 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen> with Ti
         SoundManager.playSuccess();
         _sessionScore += 10 * _multiplier;
         if (_multiplier < 5) _multiplier++;
+        _timeLeft += 3; // +3s bonus
       } else {
         _multiplier = 1;
         _triggerError();
@@ -271,26 +272,42 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen> with Ti
         ? (profiles.isNotEmpty ? profiles[currentTurn] : null)
         : ref.watch(activeProfileProvider);
 
-    return CelebrationOverlay(
-      celebrating: _celebrating,
-      child: Scaffold(
-        backgroundColor: Colors.blue.shade50,
-        appBar: AppBar(
-          title: Text(isMultiplayer ? 'Cuenta y Gana – Turno de ${currentProfile?.name ?? ''}' : 'Cuenta y Gana – Nivel ${widget.level}'),
-          backgroundColor: isMultiplayer ? Colors.deepPurpleAccent : Colors.blue.shade400,
-          foregroundColor: Colors.white,
-          actions: [
-            AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
-            IconButton(
-              icon: const Icon(Icons.pause, size: 28),
-              onPressed: () {
-                if (!_celebrating && _lives > 0) setState(() => _isPaused = true);
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldPop = await GameNotification.showExitConfirmation(context);
+        if (shouldPop && context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: CelebrationOverlay(
+        celebrating: _celebrating,
+        child: Scaffold(
+          backgroundColor: Colors.blue.shade50,
+          appBar: AppBar(
+            title: Text(isMultiplayer ? 'Cuenta y Gana – Turno de ${currentProfile?.name ?? ''}' : 'Cuenta y Gana – Nivel ${widget.level}'),
+            backgroundColor: isMultiplayer ? Colors.deepPurpleAccent : Colors.blue.shade400,
+            foregroundColor: Colors.white,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () async {
+                final shouldPop = await GameNotification.showExitConfirmation(context);
+                if (shouldPop && context.mounted) Navigator.of(context).pop();
               },
             ),
-            const SizedBox(width: 8),
-          ],
-        ),
-        body: Stack(
+            actions: [
+              AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.pause, size: 28),
+                onPressed: () {
+                  if (!_celebrating && _lives > 0) setState(() => _isPaused = true);
+                },
+              ),
+              const SizedBox(width: 8),
+            ],
+          ),
+          body: Stack(
           children: [
             SafeArea(
               child: Column(
@@ -372,6 +389,7 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen> with Ti
           ],
         ),
       ),
-    );
+    ),
+   );
   }
 }

@@ -33,6 +33,9 @@ class AppAssets {
   static const String uiIconMultiplayer = 'assets/images/ui/icon_multiplayer.svg';
   static const String uiIconSingleplayer = 'assets/images/ui/icon_singleplayer.svg';
   static const String uiIconAge = 'assets/images/ui/icon_age.svg';
+  static const String uiMegaphone = 'assets/images/ui/icon_megaphone.svg';
+  static const String uiKey = 'assets/images/ui/icon_key.svg';
+  static const String uiShield = 'assets/images/ui/icon_shield.svg';
 
   // Game Assets - Animals
   static const String animalCat = 'assets/images/game/animals/cat.svg';
@@ -103,6 +106,9 @@ class AppAssets {
   static const String animalChickYellow = 'assets/images/game/animals/animal_chick_yellow.svg';
   static const String animalSeahorse = 'assets/images/game/animals/animal_seahorse.svg';
   static const String animalPeacock = 'assets/images/game/animals/animal_peacock.svg';
+  static const String animalJellyfish = 'assets/images/game/animals/animal_jellyfish.svg';
+  static const String animalOstrich = 'assets/images/game/animals/animal_ostrich.svg';
+  static const String animalRaccoon = 'assets/images/game/animals/animal_raccoon.svg';
 
   // Game Assets - Food
   static const String foodApple = 'assets/images/game/food/apple.svg';
@@ -137,6 +143,9 @@ class AppAssets {
   static const String foodGrapesPurple = 'assets/images/game/food/food_grapes_purple.svg';
   static const String foodBlueberries = 'assets/images/game/food/food_blueberries.svg';
   static const String foodEggplant = 'assets/images/game/food/food_eggplant.svg';
+  static const String foodCheese = 'assets/images/game/food/food_cheese.svg';
+  static const String foodGarlic = 'assets/images/game/food/food_garlic.svg';
+  static const String foodSushi = 'assets/images/game/food/food_sushi.svg';
 
   // Game Assets - Nature & Objects
   static const String natureSun = 'assets/images/game/nature/sun.svg';
@@ -164,6 +173,9 @@ class AppAssets {
   static const String natureNightCity = 'assets/images/game/nature/nature_night_city.svg';
   static const String natureFlowerPink = 'assets/images/game/nature/nature_flower_pink.svg';
   static const String natureWaterfall = 'assets/images/game/nature/nature_waterfall.svg';
+  static const String natureCave = 'assets/images/game/nature/nature_cave.svg';
+  static const String natureMushroom = 'assets/images/game/nature/nature_mushroom.svg';
+  static const String natureTornado = 'assets/images/game/nature/nature_tornado.svg';
   static const String objRocket = 'assets/images/game/objects/rocket.svg';
   static const String objAirplane = 'assets/images/game/objects/airplane.svg';
   static const String objHelicopter = 'assets/images/game/objects/helicopter.svg';
@@ -180,10 +192,11 @@ class AppAssets {
   static const String objGamepad = 'assets/images/game/objects/gamepad.svg';
   static const String objTelescope = 'assets/images/game/objects/telescope.svg';
   static const String objMicroscope = 'assets/images/game/objects/microscope.svg';
-  static const String objMagicHat = 'assets/images/game/objects/magic_hat.svg';
+  static const String objMagicHat = 'assets/images/game/objects/magic_hat.svg'; // Updated name for consistency
   static const String objAnchor = 'assets/images/game/objects/obj_anchor.svg';
   static const String objBinoculars = 'assets/images/game/objects/obj_binoculars.svg';
   static const String objCompass = 'assets/images/game/objects/obj_compass.svg';
+  static const String objTrumpet = 'assets/images/game/objects/obj_trumpet.svg';
   static const String objTestTube = 'assets/images/game/objects/test_tube.svg';
   static const String objShapeCircleRed = 'assets/images/game/objects/shape_circle_red.svg';
   static const String objShapeCircleBlue = 'assets/images/game/objects/shape_circle_blue.svg';
@@ -248,5 +261,267 @@ class AppAssets {
   static const String objCastle = 'assets/images/game/objects/obj_castle.svg';
   static const String objFerrisWheel = 'assets/images/game/objects/obj_ferris_wheel.svg';
   static const String objShapeCirclePurple = 'assets/images/game/objects/shape_circle_purple.svg';
-  static const List<String> allAssets = ['assets/images/ui/arrow_next.svg', 'assets/images/ui/feedback_correct.svg', 'assets/images/ui/feedback_error.svg', 'assets/images/ui/score_star.svg', 'assets/images/ui/celebration_party.svg', 'assets/images/ui/confetti_fan.svg', 'assets/images/ui/sparkles.svg', 'assets/images/ui/glow_star.svg', 'assets/images/ui/victory_trophy.svg', 'assets/images/ui/balloon.svg', 'assets/images/ui/dizzy.svg', 'assets/images/ui/life_heart.svg', 'assets/images/ui/heart_blue.svg', 'assets/images/ui/heart_pink.svg', 'assets/images/ui/ribbon_bow.svg', 'assets/images/ui/icon_timer.svg', 'assets/images/ui/icon_hourglass.svg', 'assets/images/ui/text_correct.svg', 'assets/images/ui/text_error.svg', 'assets/images/ui/icon_math.svg', 'assets/images/ui/icon_plus.svg', 'assets/images/ui/icon_abc.svg', 'assets/images/ui/icon_sort.svg', 'assets/images/ui/icon_words.svg', 'assets/images/ui/icon_colors.svg', 'assets/images/ui/icon_memory.svg', 'assets/images/ui/icon_magic.svg', 'assets/images/ui/icon_diff.svg', 'assets/images/ui/icon_crossword.svg', 'assets/images/ui/icon_search.svg', 'assets/images/ui/icon_multiplayer.svg', 'assets/images/ui/icon_singleplayer.svg', 'assets/images/ui/icon_age.svg', 'assets/images/game/animals/cat.svg', 'assets/images/game/animals/dog.svg', 'assets/images/game/animals/frog.svg', 'assets/images/game/animals/fish.svg', 'assets/images/game/animals/cow.svg', 'assets/images/game/animals/bear.svg', 'assets/images/game/animals/chicken.svg', 'assets/images/game/animals/lion.svg', 'assets/images/game/animals/eagle.svg', 'assets/images/game/animals/giraffe.svg', 'assets/images/game/animals/zebra.svg', 'assets/images/game/animals/butterfly.svg', 'assets/images/game/animals/elephant.svg', 'assets/images/game/animals/crocodile.svg', 'assets/images/game/animals/penguin.svg', 'assets/images/game/animals/turtle.svg', 'assets/images/game/animals/camel.svg', 'assets/images/game/animals/dolphin.svg', 'assets/images/game/animals/whale.svg', 'assets/images/game/animals/shark.svg', 'assets/images/game/animals/crab.svg', 'assets/images/game/animals/octopus.svg', 'assets/images/game/animals/owl.svg', 'assets/images/game/animals/squirrel.svg', 'assets/images/game/animals/rabbit.svg', 'assets/images/game/animals/bat.svg', 'assets/images/game/animals/bee.svg', 'assets/images/game/animals/spider.svg', 'assets/images/game/animals/ant.svg', 'assets/images/game/animals/snake.svg', 'assets/images/game/animals/unicorn.svg', 'assets/images/game/animals/dragon.svg', 'assets/images/game/animals/monkey.svg', 'assets/images/game/animals/panda.svg', 'assets/images/game/animals/pig.svg', 'assets/images/game/animals/tiger.svg', 'assets/images/game/animals/gorilla.svg', 'assets/images/game/animals/rubber_duck.svg', 'assets/images/game/animals/beetle.svg', 'assets/images/game/animals/cat_egypt.svg', 'assets/images/game/animals/fox.svg', 'assets/images/game/animals/ladybug.svg', 'assets/images/game/animals/cricket.svg', 'assets/images/game/animals/animal_hamster.svg', 'assets/images/game/animals/animal_koala.svg', 'assets/images/game/animals/animal_wolf.svg', 'assets/images/game/animals/animal_boar.svg', 'assets/images/game/animals/animal_caterpillar.svg', 'assets/images/game/animals/animal_snail.svg', 'assets/images/game/animals/animal_scorpion.svg', 'assets/images/game/animals/animal_lizard.svg', 'assets/images/game/animals/animal_squid.svg', 'assets/images/game/animals/animal_shrimp.svg', 'assets/images/game/animals/animal_blowfish.svg', 'assets/images/game/animals/animal_orangutan.svg', 'assets/images/game/animals/animal_mammoth.svg', 'assets/images/game/animals/animal_hippo.svg', 'assets/images/game/animals/animal_rhino.svg', 'assets/images/game/animals/animal_kangaroo.svg', 'assets/images/game/animals/animal_turkey.svg', 'assets/images/game/animals/animal_parrot.svg', 'assets/images/game/animals/animal_swan.svg', 'assets/images/game/animals/animal_flamingo.svg', 'assets/images/game/animals/animal_sheep.svg', 'assets/images/game/animals/animal_chick_yellow.svg', 'assets/images/game/animals/animal_seahorse.svg', 'assets/images/game/animals/animal_peacock.svg', 'assets/images/game/food/apple.svg', 'assets/images/game/food/strawberry.svg', 'assets/images/game/food/cherry.svg', 'assets/images/game/food/peach.svg', 'assets/images/game/food/pear.svg', 'assets/images/game/food/kiwi.svg', 'assets/images/game/food/watermelon.svg', 'assets/images/game/food/pineapple.svg', 'assets/images/game/food/coconut.svg', 'assets/images/game/food/lemon.svg', 'assets/images/game/food/avocado.svg', 'assets/images/game/food/broccoli.svg', 'assets/images/game/food/corn.svg', 'assets/images/game/food/carrot.svg', 'assets/images/game/food/tomato.svg', 'assets/images/game/food/burger.svg', 'assets/images/game/food/pizza.svg', 'assets/images/game/food/fries.svg', 'assets/images/game/food/donut.svg', 'assets/images/game/food/ice_cream.svg', 'assets/images/game/food/cake.svg', 'assets/images/game/food/cookie.svg', 'assets/images/game/food/chocolate.svg', 'assets/images/game/food/orange.svg', 'assets/images/game/food/banana.svg', 'assets/images/game/food/pumpkin.svg', 'assets/images/game/food/chestnut.svg', 'assets/images/game/food/ice_cream_cone.svg', 'assets/images/game/food/food_grapes_purple.svg', 'assets/images/game/food/food_blueberries.svg', 'assets/images/game/food/food_eggplant.svg', 'assets/images/game/nature/sun.svg', 'assets/images/game/nature/moon.svg', 'assets/images/game/nature/rainbow.svg', 'assets/images/game/nature/ocean_wave.svg', 'assets/images/game/nature/mountain.svg', 'assets/images/game/nature/house.svg', 'assets/images/game/nature/flower_rose.svg', 'assets/images/game/nature/flower_sunflower.svg', 'assets/images/game/nature/flower_cherry.svg', 'assets/images/game/nature/flower_tulip.svg', 'assets/images/game/nature/leaf_green.svg', 'assets/images/game/nature/planet_earth.svg', 'assets/images/game/nature/wood_log.svg', 'assets/images/game/nature/hut.svg', 'assets/images/game/nature/pine_tree.svg', 'assets/images/game/nature/deciduous_tree.svg', 'assets/images/game/nature/planet_saturn.svg', 'assets/images/game/nature/milky_way.svg', 'assets/images/game/nature/nature_cloud.svg', 'assets/images/game/nature/nature_shell.svg', 'assets/images/game/nature/nature_bubbles.svg', 'assets/images/game/nature/nature_island.svg', 'assets/images/game/nature/nature_night_city.svg', 'assets/images/game/nature/nature_flower_pink.svg', 'assets/images/game/nature/nature_waterfall.svg', 'assets/images/game/objects/rocket.svg', 'assets/images/game/objects/airplane.svg', 'assets/images/game/objects/helicopter.svg', 'assets/images/game/objects/train.svg', 'assets/images/game/objects/bicycle.svg', 'assets/images/game/objects/fire_truck.svg', 'assets/images/game/objects/ambulance.svg', 'assets/images/game/objects/guitar.svg', 'assets/images/game/objects/piano.svg', 'assets/images/game/objects/violin.svg', 'assets/images/game/objects/drum.svg', 'assets/images/game/objects/saxophone.svg', 'assets/images/game/objects/puzzle_piece.svg', 'assets/images/game/objects/gamepad.svg', 'assets/images/game/objects/telescope.svg', 'assets/images/game/objects/microscope.svg', 'assets/images/game/objects/magic_hat.svg', 'assets/images/game/objects/obj_anchor.svg', 'assets/images/game/objects/obj_binoculars.svg', 'assets/images/game/objects/obj_compass.svg', 'assets/images/game/objects/test_tube.svg', 'assets/images/game/objects/shape_circle_red.svg', 'assets/images/game/objects/shape_circle_blue.svg', 'assets/images/game/objects/shape_circle_yellow.svg', 'assets/images/game/objects/shape_circle_green.svg', 'assets/images/game/objects/shape_circle_orange.svg', 'assets/images/game/objects/shape_ring_red.svg', 'assets/images/game/objects/shape_square_black.svg', 'assets/images/game/objects/shape_square_blue.svg', 'assets/images/game/objects/shape_square_small.svg', 'assets/images/game/objects/shape_triangle_up.svg', 'assets/images/game/objects/shape_triangle_down.svg', 'assets/images/game/objects/shape_warning.svg', 'assets/images/game/objects/ice_cube.svg', 'assets/images/game/objects/ufo_spaceship.svg', 'assets/images/game/objects/astronaut.svg', 'assets/images/game/objects/soccer_ball.svg', 'assets/images/game/objects/picture_frame.svg', 'assets/images/game/objects/ruler_triangle.svg', 'assets/images/game/objects/toy_yo-yo.svg', 'assets/images/game/objects/toy_crayon.svg', 'assets/images/game/objects/backpack.svg', 'assets/images/game/objects/skateboard.svg', 'assets/images/game/objects/teddy_bear.svg', 'assets/images/game/objects/basketball.svg', 'assets/images/game/objects/toy_plane.svg', 'assets/images/game/objects/toy_robot.svg', 'assets/images/game/objects/egypt_jar.svg', 'assets/images/game/objects/scroll_paper.svg', 'assets/images/game/objects/statue_moai.svg', 'assets/images/game/objects/kaaba.svg', 'assets/images/game/objects/pickaxe.svg', 'assets/images/game/objects/candle.svg', 'assets/images/game/objects/staff_cane.svg', 'assets/images/game/objects/fairy.svg', 'assets/images/game/objects/satellite_dish.svg', 'assets/images/game/objects/flask_green.svg', 'assets/images/game/objects/battery.svg', 'assets/images/game/objects/tools.svg', 'assets/images/game/objects/pager.svg', 'assets/images/game/objects/alien.svg', 'assets/images/game/objects/diamond.svg', 'assets/images/game/objects/kite.svg', 'assets/images/game/objects/camera.svg', 'assets/images/game/objects/beach_umbrella.svg', 'assets/images/game/objects/shoe.svg', 'assets/images/game/objects/alarm_clock.svg', 'assets/images/game/objects/glasses.svg', 'assets/images/game/objects/baby.svg', 'assets/images/game/objects/baby_bottle.svg', 'assets/images/game/objects/notebook.svg', 'assets/images/game/objects/magnifying_glass.svg', 'assets/images/game/objects/obj_tractor.svg', 'assets/images/game/objects/obj_gift.svg', 'assets/images/game/objects/obj_sailboat.svg', 'assets/images/game/objects/obj_crane.svg', 'assets/images/game/objects/obj_cruiser.svg', 'assets/images/game/objects/obj_surf.svg', 'assets/images/game/objects/obj_lightbulb.svg', 'assets/images/game/objects/obj_bell.svg', 'assets/images/game/objects/obj_money_bag.svg', 'assets/images/game/objects/obj_castle.svg', 'assets/images/game/objects/obj_ferris_wheel.svg', 'assets/images/game/objects/shape_circle_purple.svg'];
+
+  static const List<String> allAssets = [
+    // UI Icons
+    'assets/images/ui/arrow_next.svg',
+    'assets/images/ui/feedback_correct.svg',
+    'assets/images/ui/feedback_error.svg',
+    'assets/images/ui/score_star.svg',
+    'assets/images/ui/celebration_party.svg',
+    'assets/images/ui/confetti_fan.svg',
+    'assets/images/ui/sparkles.svg',
+    'assets/images/ui/glow_star.svg',
+    'assets/images/ui/victory_trophy.svg',
+    'assets/images/ui/balloon.svg',
+    'assets/images/ui/dizzy.svg',
+    'assets/images/ui/life_heart.svg',
+    'assets/images/ui/heart_blue.svg',
+    'assets/images/ui/heart_pink.svg',
+    'assets/images/ui/ribbon_bow.svg',
+    'assets/images/ui/icon_timer.svg',
+    'assets/images/ui/icon_hourglass.svg',
+    'assets/images/ui/text_correct.svg',
+    'assets/images/ui/text_error.svg',
+    'assets/images/ui/icon_math.svg',
+    'assets/images/ui/icon_plus.svg',
+    'assets/images/ui/icon_abc.svg',
+    'assets/images/ui/icon_sort.svg',
+    'assets/images/ui/icon_words.svg',
+    'assets/images/ui/icon_colors.svg',
+    'assets/images/ui/icon_memory.svg',
+    'assets/images/ui/icon_magic.svg',
+    'assets/images/ui/icon_diff.svg',
+    'assets/images/ui/icon_crossword.svg',
+    'assets/images/ui/icon_search.svg',
+    'assets/images/ui/icon_multiplayer.svg',
+    'assets/images/ui/icon_singleplayer.svg',
+    'assets/images/ui/icon_age.svg',
+    'assets/images/ui/icon_megaphone.svg',
+    'assets/images/ui/icon_key.svg',
+    'assets/images/ui/icon_shield.svg',
+
+    // Game Assets - Animals
+    'assets/images/game/animals/cat.svg',
+    'assets/images/game/animals/dog.svg',
+    'assets/images/game/animals/frog.svg',
+    'assets/images/game/animals/fish.svg',
+    'assets/images/game/animals/cow.svg',
+    'assets/images/game/animals/bear.svg',
+    'assets/images/game/animals/chicken.svg',
+    'assets/images/game/animals/lion.svg',
+    'assets/images/game/animals/eagle.svg',
+    'assets/images/game/animals/giraffe.svg',
+    'assets/images/game/animals/zebra.svg',
+    'assets/images/game/animals/butterfly.svg',
+    'assets/images/game/animals/elephant.svg',
+    'assets/images/game/animals/crocodile.svg',
+    'assets/images/game/animals/penguin.svg',
+    'assets/images/game/animals/turtle.svg',
+    'assets/images/game/animals/camel.svg',
+    'assets/images/game/animals/dolphin.svg',
+    'assets/images/game/animals/whale.svg',
+    'assets/images/game/animals/shark.svg',
+    'assets/images/game/animals/crab.svg',
+    'assets/images/game/animals/octopus.svg',
+    'assets/images/game/animals/owl.svg',
+    'assets/images/game/animals/squirrel.svg',
+    'assets/images/game/animals/rabbit.svg',
+    'assets/images/game/animals/bat.svg',
+    'assets/images/game/animals/bee.svg',
+    'assets/images/game/animals/spider.svg',
+    'assets/images/game/animals/ant.svg',
+    'assets/images/game/animals/snake.svg',
+    'assets/images/game/animals/unicorn.svg',
+    'assets/images/game/animals/dragon.svg',
+    'assets/images/game/animals/monkey.svg',
+    'assets/images/game/animals/panda.svg',
+    'assets/images/game/animals/pig.svg',
+    'assets/images/game/animals/tiger.svg',
+    'assets/images/game/animals/gorilla.svg',
+    'assets/images/game/animals/rubber_duck.svg',
+    'assets/images/game/animals/beetle.svg',
+    'assets/images/game/animals/cat_egypt.svg',
+    'assets/images/game/animals/fox.svg',
+    'assets/images/game/animals/ladybug.svg',
+    'assets/images/game/animals/cricket.svg',
+    'assets/images/game/animals/animal_hamster.svg',
+    'assets/images/game/animals/animal_koala.svg',
+    'assets/images/game/animals/animal_wolf.svg',
+    'assets/images/game/animals/animal_boar.svg',
+    'assets/images/game/animals/animal_caterpillar.svg',
+    'assets/images/game/animals/animal_snail.svg',
+    'assets/images/game/animals/animal_scorpion.svg',
+    'assets/images/game/animals/animal_lizard.svg',
+    'assets/images/game/animals/animal_squid.svg',
+    'assets/images/game/animals/animal_shrimp.svg',
+    'assets/images/game/animals/animal_blowfish.svg',
+    'assets/images/game/animals/animal_orangutan.svg',
+    'assets/images/game/animals/animal_mammoth.svg',
+    'assets/images/game/animals/animal_hippo.svg',
+    'assets/images/game/animals/animal_rhino.svg',
+    'assets/images/game/animals/animal_kangaroo.svg',
+    'assets/images/game/animals/animal_turkey.svg',
+    'assets/images/game/animals/animal_parrot.svg',
+    'assets/images/game/animals/animal_swan.svg',
+    'assets/images/game/animals/animal_flamingo.svg',
+    'assets/images/game/animals/animal_sheep.svg',
+    'assets/images/game/animals/animal_chick_yellow.svg',
+    'assets/images/game/animals/animal_seahorse.svg',
+    'assets/images/game/animals/animal_peacock.svg',
+    'assets/images/game/animals/animal_jellyfish.svg',
+    'assets/images/game/animals/animal_ostrich.svg',
+    'assets/images/game/animals/animal_raccoon.svg',
+
+    // Game Assets - Food
+    'assets/images/game/food/apple.svg',
+    'assets/images/game/food/strawberry.svg',
+    'assets/images/game/food/cherry.svg',
+    'assets/images/game/food/peach.svg',
+    'assets/images/game/food/pear.svg',
+    'assets/images/game/food/kiwi.svg',
+    'assets/images/game/food/watermelon.svg',
+    'assets/images/game/food/pineapple.svg',
+    'assets/images/game/food/coconut.svg',
+    'assets/images/game/food/lemon.svg',
+    'assets/images/game/food/avocado.svg',
+    'assets/images/game/food/broccoli.svg',
+    'assets/images/game/food/corn.svg',
+    'assets/images/game/food/carrot.svg',
+    'assets/images/game/food/tomato.svg',
+    'assets/images/game/food/burger.svg',
+    'assets/images/game/food/pizza.svg',
+    'assets/images/game/food/fries.svg',
+    'assets/images/game/food/donut.svg',
+    'assets/images/game/food/ice_cream.svg',
+    'assets/images/game/food/cake.svg',
+    'assets/images/game/food/cookie.svg',
+    'assets/images/game/food/chocolate.svg',
+    'assets/images/game/food/orange.svg',
+    'assets/images/game/food/banana.svg',
+    'assets/images/game/food/pumpkin.svg',
+    'assets/images/game/food/chestnut.svg',
+    'assets/images/game/food/ice_cream_cone.svg',
+    'assets/images/game/food/food_grapes_purple.svg',
+    'assets/images/game/food/food_blueberries.svg',
+    'assets/images/game/food/food_eggplant.svg',
+    'assets/images/game/food/food_cheese.svg',
+    'assets/images/game/food/food_garlic.svg',
+    'assets/images/game/food/food_sushi.svg',
+
+    // Game Assets - Nature & Objects
+    'assets/images/game/nature/sun.svg',
+    'assets/images/game/nature/moon.svg',
+    'assets/images/game/nature/rainbow.svg',
+    'assets/images/game/nature/ocean_wave.svg',
+    'assets/images/game/nature/mountain.svg',
+    'assets/images/game/nature/house.svg',
+    'assets/images/game/nature/flower_rose.svg',
+    'assets/images/game/nature/flower_sunflower.svg',
+    'assets/images/game/nature/flower_cherry.svg',
+    'assets/images/game/nature/flower_tulip.svg',
+    'assets/images/game/nature/leaf_green.svg',
+    'assets/images/game/nature/planet_earth.svg',
+    'assets/images/game/nature/wood_log.svg',
+    'assets/images/game/nature/hut.svg',
+    'assets/images/game/nature/pine_tree.svg',
+    'assets/images/game/nature/deciduous_tree.svg',
+    'assets/images/game/nature/planet_saturn.svg',
+    'assets/images/game/nature/milky_way.svg',
+    'assets/images/game/nature/nature_cloud.svg',
+    'assets/images/game/nature/nature_shell.svg',
+    'assets/images/game/nature/nature_bubbles.svg',
+    'assets/images/game/nature/nature_island.svg',
+    'assets/images/game/nature/nature_night_city.svg',
+    'assets/images/game/nature/nature_flower_pink.svg',
+    'assets/images/game/nature/nature_waterfall.svg',
+    'assets/images/game/nature/nature_cave.svg',
+    'assets/images/game/nature/nature_mushroom.svg',
+    'assets/images/game/nature/nature_tornado.svg',
+    'assets/images/game/objects/rocket.svg',
+    'assets/images/game/objects/airplane.svg',
+    'assets/images/game/objects/helicopter.svg',
+    'assets/images/game/objects/train.svg',
+    'assets/images/game/objects/bicycle.svg',
+    'assets/images/game/objects/fire_truck.svg',
+    'assets/images/game/objects/ambulance.svg',
+    'assets/images/game/objects/guitar.svg',
+    'assets/images/game/objects/piano.svg',
+    'assets/images/game/objects/violin.svg',
+    'assets/images/game/objects/drum.svg',
+    'assets/images/game/objects/saxophone.svg',
+    'assets/images/game/objects/puzzle_piece.svg',
+    'assets/images/game/objects/gamepad.svg',
+    'assets/images/game/objects/telescope.svg',
+    'assets/images/game/objects/microscope.svg',
+    'assets/images/game/objects/magic_hat.svg',
+    'assets/images/game/objects/obj_anchor.svg',
+    'assets/images/game/objects/obj_binoculars.svg',
+    'assets/images/game/objects/obj_compass.svg',
+    'assets/images/game/objects/obj_trumpet.svg',
+    'assets/images/game/objects/test_tube.svg',
+    'assets/images/game/objects/shape_circle_red.svg',
+    'assets/images/game/objects/shape_circle_blue.svg',
+    'assets/images/game/objects/shape_circle_yellow.svg',
+    'assets/images/game/objects/shape_circle_green.svg',
+    'assets/images/game/objects/shape_circle_orange.svg',
+    'assets/images/game/objects/shape_ring_red.svg',
+    'assets/images/game/objects/shape_square_black.svg',
+    'assets/images/game/objects/shape_square_blue.svg',
+    'assets/images/game/objects/shape_square_small.svg',
+    'assets/images/game/objects/shape_triangle_up.svg',
+    'assets/images/game/objects/shape_triangle_down.svg',
+    'assets/images/game/objects/shape_warning.svg',
+    'assets/images/game/objects/ice_cube.svg',
+    'assets/images/game/objects/ufo_spaceship.svg',
+    'assets/images/game/objects/astronaut.svg',
+    'assets/images/game/objects/soccer_ball.svg',
+    'assets/images/game/objects/picture_frame.svg',
+    'assets/images/game/objects/ruler_triangle.svg',
+    'assets/images/game/objects/toy_yo-yo.svg',
+    'assets/images/game/objects/toy_crayon.svg',
+    'assets/images/game/objects/backpack.svg',
+    'assets/images/game/objects/skateboard.svg',
+    'assets/images/game/objects/teddy_bear.svg',
+    'assets/images/game/objects/basketball.svg',
+    'assets/images/game/objects/toy_plane.svg',
+    'assets/images/game/objects/toy_robot.svg',
+    'assets/images/game/objects/egypt_jar.svg',
+    'assets/images/game/objects/scroll_paper.svg',
+    'assets/images/game/objects/statue_moai.svg',
+    'assets/images/game/objects/kaaba.svg',
+    'assets/images/game/objects/pickaxe.svg',
+    'assets/images/game/objects/candle.svg',
+    'assets/images/game/objects/staff_cane.svg',
+    'assets/images/game/objects/fairy.svg',
+    'assets/images/game/objects/satellite_dish.svg',
+    'assets/images/game/objects/flask_green.svg',
+    'assets/images/game/objects/battery.svg',
+    'assets/images/game/objects/tools.svg',
+    'assets/images/game/objects/pager.svg',
+    'assets/images/game/objects/alien.svg',
+    'assets/images/game/objects/diamond.svg',
+    'assets/images/game/objects/kite.svg',
+    'assets/images/game/objects/camera.svg',
+    'assets/images/game/objects/beach_umbrella.svg',
+    'assets/images/game/objects/shoe.svg',
+    'assets/images/game/objects/alarm_clock.svg',
+    'assets/images/game/objects/glasses.svg',
+    'assets/images/game/objects/baby.svg',
+    'assets/images/game/objects/baby_bottle.svg',
+    'assets/images/game/objects/notebook.svg',
+    'assets/images/game/objects/magnifying_glass.svg',
+    'assets/images/game/objects/obj_tractor.svg',
+    'assets/images/game/objects/obj_gift.svg',
+    'assets/images/game/objects/obj_sailboat.svg',
+    'assets/images/game/objects/obj_crane.svg',
+    'assets/images/game/objects/obj_cruiser.svg',
+    'assets/images/game/objects/obj_surf.svg',
+    'assets/images/game/objects/obj_lightbulb.svg',
+    'assets/images/game/objects/obj_bell.svg',
+    'assets/images/game/objects/obj_money_bag.svg',
+    'assets/images/game/objects/obj_castle.svg',
+    'assets/images/game/objects/obj_ferris_wheel.svg',
+    'assets/images/game/objects/shape_circle_purple.svg',
+  ];
 }

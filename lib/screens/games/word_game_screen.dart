@@ -467,17 +467,33 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
         ? (profiles.isNotEmpty ? profiles[currentTurn] : null)
         : ref.watch(activeProfileProvider);
 
-    return CelebrationOverlay(
-      celebrating: _celebrating,
-      child: Scaffold(
-        backgroundColor: Colors.green.shade50,
-        appBar: AppBar(
-          title: Text(isMultiplayer
-              ? 'Completa – ${currentProfile?.name ?? ''}'
-              : 'Completa – Niv ${widget.level}'),
-          backgroundColor: Colors.green.shade600,
-          foregroundColor: Colors.white,
-          actions: [
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldPop = await GameNotification.showExitConfirmation(context);
+        if (shouldPop && context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: CelebrationOverlay(
+        celebrating: _celebrating,
+        child: Scaffold(
+          backgroundColor: Colors.green.shade50,
+          appBar: AppBar(
+            title: Text(isMultiplayer
+                ? 'Completa – ${currentProfile?.name ?? ''}'
+                : 'Completa – Niv ${widget.level}'),
+            backgroundColor: Colors.green.shade600,
+            foregroundColor: Colors.white,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () async {
+                final shouldPop = await GameNotification.showExitConfirmation(context);
+                if (shouldPop && context.mounted) Navigator.of(context).pop();
+              },
+            ),
+            actions: [
             AnimatedMultiplierBadge(
                 multiplier: _multiplier, controller: _multiplierController),
             IconButton(
@@ -602,6 +618,7 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
           ],
         ),
       ),
-    );
+    ),
+   );
   }
 }

@@ -541,14 +541,30 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
     final profiles = ref.watch(profilesProvider);
     final currentTurn = ref.watch(currentPlayerTurnProvider);
     final currentProfile = isMultiplayer ? (profiles.isNotEmpty ? profiles[currentTurn] : null) : ref.watch(activeProfileProvider);
-    return CelebrationOverlay(
-      celebrating: _celebrating,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldPop = await GameNotification.showExitConfirmation(context);
+        if (shouldPop && context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: CelebrationOverlay(
+        celebrating: _celebrating,
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
           title: Text(isMultiplayer ? 'Colores – ${currentProfile?.name ?? ''}' : 'Colores – Nivel ${widget.level}'),
           backgroundColor: isMultiplayer ? Colors.deepPurpleAccent : Colors.pink,
           foregroundColor: Colors.white,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () async {
+              final shouldPop = await GameNotification.showExitConfirmation(context);
+              if (shouldPop && context.mounted) Navigator.of(context).pop();
+            },
+          ),
           actions: [
             AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
             IconButton(icon: const Icon(Icons.pause, size: 28), onPressed: () { if (!_celebrating && _lives > 0) setState(() => _isPaused = true); }),
@@ -587,7 +603,8 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
           ],
         ),
       ),
-    );
+    ),
+   );
   }
 }
 

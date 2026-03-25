@@ -455,8 +455,17 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
         ? 'Mezclado'
         : (_useNature ? 'Naturaleza' : (_useShapes ? 'Formas' : 'Colores'));
 
-    return CelebrationOverlay(
-      celebrating: _celebrating,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldPop = await GameNotification.showExitConfirmation(context);
+        if (shouldPop && context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: CelebrationOverlay(
+        celebrating: _celebrating,
       child: Scaffold(
         backgroundColor: Colors.purple.shade50,
         appBar: AppBar(
@@ -465,6 +474,13 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
               : 'Clasifica – Niv ${widget.level}'),
           backgroundColor: Colors.purple.shade600,
           foregroundColor: Colors.white,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () async {
+              final shouldPop = await GameNotification.showExitConfirmation(context);
+              if (shouldPop && context.mounted) Navigator.of(context).pop();
+            },
+          ),
           actions: [
             AnimatedMultiplierBadge(
                 multiplier: _multiplier, controller: _multiplierController),
@@ -636,6 +652,7 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
           ],
         ),
       ),
-    );
+    ),
+   );
   }
 }
