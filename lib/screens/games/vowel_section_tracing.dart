@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../../widgets/failure_flash.dart';
 import 'alphabet_game_screen.dart';
 
 /// Section 2 – Letter Tracing:
@@ -118,6 +119,7 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
     with TickerProviderStateMixin {
   int _activeStep = 0;
   bool _done = false;
+  int _errorCount = 0;
   late List<_TraceStep> _steps;
   late AnimationController _arrowBounce;
   late Animation<double> _bounce;
@@ -179,6 +181,11 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
     // If the trace is close enough to the line, complete the step
     if (distanceToLine < 45.0) {
       _advanceStep();
+    } else {
+      // Wrong touch
+      setState(() {
+        _errorCount++;
+      });
     }
   }
 
@@ -194,7 +201,9 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
+    return Stack(
+      children: [
+        SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
       child: Column(
         children: [
@@ -335,6 +344,10 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
             ),
         ],
       ),
+    ),
+        if (_errorCount > 0)
+          FailureFlash(key: ValueKey('trace_fail_$_errorCount')),
+      ],
     );
   }
 }

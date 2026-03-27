@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../../widgets/failure_flash.dart';
 import 'alphabet_game_screen.dart';
 import '../../utils/app_assets.dart';
 
@@ -277,21 +278,24 @@ class _VowelBalloonSectionState extends State<VowelBalloonSection> {
                         ),
                       )
                     : Stack(
-                        children: _balloons
-                            .where((b) => !b.popped)
-                            .map((b) => Positioned(
-                                  left: b.pos.dx - _kBalloonSize / 2,
-                                  top: b.pos.dy - _kBalloonSize / 2,
-                                  child: GestureDetector(
-                                    onTap: () => _onBalloonTap(b),
-                                    child: _BalloonWidget(
-                                      letter: b.letter,
-                                      color: b.color,
-                                      size: _kBalloonSize,
+                        children: [
+                          ..._balloons
+                              .where((b) => !b.popped)
+                              .map((b) => Positioned(
+                                    left: b.pos.dx - _kBalloonSize / 2,
+                                    top: b.pos.dy - _kBalloonSize / 2,
+                                    child: GestureDetector(
+                                      onTap: () => _onBalloonTap(b),
+                                      child: _BalloonWidget(
+                                        letter: b.letter,
+                                        color: b.color,
+                                        size: _kBalloonSize,
+                                      ),
                                     ),
-                                  ),
-                                ))
-                            .toList(),
+                                  )),
+                          if (_failed)
+                            FailureFlash(key: ValueKey('balloon_fail_$_wrongPops')),
+                        ],
                       ),
               );
             }),

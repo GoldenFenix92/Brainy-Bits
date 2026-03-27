@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../utils/app_assets.dart';
+import '../../utils/svg_references.dart';
 
 class SvgGalleryScreen extends StatefulWidget {
   const SvgGalleryScreen({super.key});
@@ -40,7 +41,7 @@ class _SvgGalleryScreenState extends State<SvgGalleryScreen> {
     // 1. Usar el listado principal de AppAssets (Fuertemente tipado y confiable)
     paths.addAll(AppAssets.allAssets);
 
-    // 2. Intentar descubrir otros activos en el manifest por si acaso
+    // 2. Intentar descubrir otros activos en el manifest por si acaso (por si se agregaron archivos físicos pero no a la clase)
     try {
       final manifestContent = await rootBundle.loadString('AssetManifest.json');
       final Map<String, dynamic> manifestMap = json.decode(manifestContent);
@@ -52,34 +53,6 @@ class _SvgGalleryScreenState extends State<SvgGalleryScreen> {
     } catch (e) {
       debugPrint('No se pudo leer AssetManifest.json, usando solo AppAssets.');
     }
-
-    // 3. Agregar los propuestos (Versión 2 - Sin Variantes)
-    final proposed = [
-      'assets/images/game/animals/animal_seahorse.svg',
-      'assets/images/game/animals/animal_peacock.svg',
-      'assets/images/game/animals/animal_jellyfish.svg',
-      'assets/images/game/animals/animal_ostrich.svg',
-      'assets/images/game/animals/animal_raccoon.svg',
-      'assets/images/game/food/food_blueberries.svg',
-      'assets/images/game/food/food_eggplant.svg',
-      'assets/images/game/food/food_cheese.svg',
-      'assets/images/game/food/food_garlic.svg',
-      'assets/images/game/food/food_sushi.svg',
-      'assets/images/game/objects/obj_anchor.svg',
-      'assets/images/game/objects/obj_binoculars.svg',
-      'assets/images/game/objects/obj_compass.svg',
-      'assets/images/game/objects/obj_trumpet.svg',
-      'assets/images/game/nature/nature_waterfall.svg',
-      'assets/images/game/nature/nature_cave.svg',
-      'assets/images/game/nature/nature_mushroom.svg',
-      'assets/images/game/nature/nature_tornado.svg',
-      'assets/images/game/objects/magic_hat.svg',
-      'assets/images/ui/icon_hourglass.svg',
-      'assets/images/ui/icon_megaphone.svg',
-      'assets/images/ui/icon_key.svg',
-      'assets/images/ui/icon_shield.svg',
-    ];
-    for (var p in proposed) { if (!paths.contains(p)) paths.add(p); }
 
     paths.sort((a, b) => a.compareTo(b));
 
@@ -206,9 +179,45 @@ class _AssetCard extends StatelessWidget {
     return Card(
       elevation: 4,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: Column(
+      child: InkWell(
+        onTap: () {
+          final refs = svgReferences[path] ?? [];
+          showDialog(
+            context: context,
+            builder: (ctx) => AlertDialog(
+              title: Text('Referencias - ${path.split('/').last}'),
+              content: SizedBox(
+                width: double.maxFinite,
+                height: refs.isEmpty ? 50 : 300,
+                child: refs.isEmpty
+                    ? const Text(
+                        'No se encontraron llamadas en lib/.\nPuede estar sin uso o ser invocado de forma dinámica.',
+                        style: TextStyle(fontSize: 14, color: Colors.grey),
+                      )
+                    : ListView.builder(
+                        itemCount: refs.length,
+                        itemBuilder: (_, i) => Padding(
+                          padding: const EdgeInsets.only(bottom: 8.0),
+                          child: SelectableText(
+                            refs[i],
+                            style: const TextStyle(fontSize: 12, fontFamily: 'monospace'),
+                          ),
+                        ),
+                      ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(ctx),
+                  child: const Text('Cerrar'),
+                ),
+              ],
+            ),
+          );
+        },
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: Column(
           children: [
             Expanded(
               child: Center(
@@ -255,6 +264,7 @@ class _AssetCard extends StatelessWidget {
               ),
             ),
           ],
+        ),
         ),
       ),
     );

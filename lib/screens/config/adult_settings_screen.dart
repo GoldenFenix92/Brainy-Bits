@@ -12,6 +12,7 @@ import 'package:path/path.dart' as p;
 import 'package:flutter/foundation.dart';
 import 'dart:io';
 import '../dev/svg_gallery_screen.dart';
+import '../dev/notifications_test_screen.dart';
 
 class AdultSettingsScreen extends ConsumerStatefulWidget {
   const AdultSettingsScreen({super.key});
@@ -523,6 +524,18 @@ class _AdultSettingsScreenState extends ConsumerState<AdultSettingsScreen> {
               subtitle: const Text('Ver todos los assets, sus nombres y categorías.'),
               onTap: () {
                 Navigator.push(context, MaterialPageRoute(builder: (_) => const SvgGalleryScreen()));
+              },
+              trailing: const Icon(Icons.chevron_right),
+            ),
+            const SizedBox(height: 12),
+            ListTile(
+              tileColor: Colors.deepPurple.shade50,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              leading: const Icon(Icons.notifications_active, color: Colors.deepPurple),
+              title: const Text('Test de Notificaciones', style: TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: const Text('Visualizar diálogos, overlays y efectos de fin de partida.'),
+              onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationsTestScreen()));
               },
               trailing: const Icon(Icons.chevron_right),
             ),

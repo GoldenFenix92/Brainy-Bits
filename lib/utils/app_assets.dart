@@ -632,5 +632,14 @@ class AppAssets {
     'assets/images/game/objects/obj_castle.svg',
     'assets/images/game/objects/obj_ferris_wheel.svg',
     'assets/images/game/objects/shape_circle_purple.svg',
+    'assets/images/game/objects/obj_truck.svg',
+    'assets/images/game/objects/obj_van.svg',
+    'assets/images/game/objects/obj_taxi.svg',
+    'assets/images/game/objects/obj_scooter.svg',
+    'assets/images/game/objects/obj_skates.svg',
+    'assets/images/game/objects/obj_canoe.svg',
+    'assets/images/game/objects/obj_paint.svg',
+    'assets/images/game/objects/obj_paint_mono.svg',
+    'assets/images/game/objects/obj_dice.svg',
   ];
 }

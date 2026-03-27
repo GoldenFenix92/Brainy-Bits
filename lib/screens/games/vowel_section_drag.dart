@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../../widgets/failure_flash.dart';
 import 'alphabet_game_screen.dart';
 import '../../utils/app_assets.dart';
 
@@ -47,6 +48,7 @@ class _VowelDragSectionState extends State<VowelDragSection> {
   late List<_ImageSlot> _slots;
   int _correctFoundCount = 0;
   int _totalCorrect = 0;
+  int _wrongDropCount = 0;
   bool _done = false;
   String? _feedback; // 'correct' | 'wrong'
 
@@ -91,6 +93,7 @@ class _VowelDragSectionState extends State<VowelDragSection> {
         }
       } else {
         _feedback = 'wrong';
+        _wrongDropCount++;
       }
     });
     Future.delayed(const Duration(milliseconds: 700),
@@ -99,8 +102,10 @@ class _VowelDragSectionState extends State<VowelDragSection> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Stack(
       children: [
+        Column(
+          children: [
         // header
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
@@ -319,8 +324,7 @@ class _VowelDragSectionState extends State<VowelDragSection> {
             ),
           ),
         ),
-        if (!_done)
-          Padding(
+      Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
               'Arrastra la letra a todas las imágenes correctas',
@@ -328,6 +332,10 @@ class _VowelDragSectionState extends State<VowelDragSection> {
                   TextStyle(fontSize: 12, color: Colors.grey.shade500),
             ),
           ),
+          ],
+        ),
+        if (_feedback == 'wrong')
+          FailureFlash(key: ValueKey('drag_fail_$_wrongDropCount')),
       ],
     );
   }

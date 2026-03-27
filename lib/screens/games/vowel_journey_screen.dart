@@ -148,14 +148,18 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
             const SizedBox(height: 16),
             Column(
               children: [
-                SvgPicture.asset(AppAssets.uiVictoryTrophy,
-                    width: 70, height: 70),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
+                SvgPicture.asset(
+                  AppAssets.uiVictoryTrophy,
+                  width: 120, 
+                  height: 120,
+                ),
+                const SizedBox(height: 16),
                 Text(
                   '¡Eres un campeón de las vocales!',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: widget.vowel.color),
                 ),

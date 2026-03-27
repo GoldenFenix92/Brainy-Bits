@@ -25,10 +25,11 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
 
   static const List<String> _svgAssets = [
     AppAssets.uiBalloon,
-    AppAssets.uiScoreStar,
-    AppAssets.animalButterfly,
-    AppAssets.natureRainbow,
-    AppAssets.uiBalloon,
+    AppAssets.uiCelebrationParty,
+    AppAssets.uiConfettiFan,
+    AppAssets.uiSparkles,
+    AppAssets.uiGlowStar,
+    AppAssets.uiVictoryTrophy,
     AppAssets.uiScoreStar,
   ];
 

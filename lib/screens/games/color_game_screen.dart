@@ -74,16 +74,26 @@ class _ColorTarget {
 }
 
 const List<_ColorTarget> _targets = [
-  _ColorTarget(AppAssets.foodApple, _ColorData('Rojo', Color(0xFFE53935), AppAssets.foodApple)),
-  _ColorTarget(AppAssets.natureLeafGreen, _ColorData('Verde', Color(0xFF43A047), AppAssets.natureLeafGreen)),
-  _ColorTarget(AppAssets.natureSun, _ColorData('Amarillo', Color(0xFFFDD835), AppAssets.uiGlowStar)),
-  _ColorTarget(AppAssets.foodOrange, _ColorData('Naranja', Color(0xFFFB8C00), AppAssets.foodOrange)),
-  _ColorTarget(AppAssets.foodGrapesPurple, _ColorData('Morado', Color(0xFF8E24AA), AppAssets.foodGrapesPurple)),
-  _ColorTarget(AppAssets.natureFlowerPink, _ColorData('Rosa', Color(0xFFE91E63), AppAssets.natureFlowerPink)),
-  _ColorTarget(AppAssets.foodChocolate, _ColorData('Café', Color(0xFF795548), AppAssets.foodChocolate)),
-  _ColorTarget(AppAssets.natureCloud, _ColorData('Celeste', Color(0xFF29B6F6), AppAssets.natureCloud)),
-  _ColorTarget(AppAssets.animalElephant, _ColorData('Gris', Color(0xFF9E9E9E), AppAssets.animalElephant)),
-  _ColorTarget(AppAssets.objShapeCircleBlue, _ColorData('Azul', Color(0xFF1E88E5), AppAssets.objShapeCircleBlue)),
+  _ColorTarget(AppAssets.foodApple,
+      _ColorData('Rojo', Color(0xFFE53935), AppAssets.foodApple)),
+  _ColorTarget(AppAssets.natureLeafGreen,
+      _ColorData('Verde', Color(0xFF43A047), AppAssets.natureLeafGreen)),
+  _ColorTarget(AppAssets.natureSun,
+      _ColorData('Amarillo', Color(0xFFFDD835), AppAssets.uiGlowStar)),
+  _ColorTarget(AppAssets.foodOrange,
+      _ColorData('Naranja', Color(0xFFFB8C00), AppAssets.foodOrange)),
+  _ColorTarget(AppAssets.foodGrapesPurple,
+      _ColorData('Morado', Color(0xFF8E24AA), AppAssets.foodGrapesPurple)),
+  _ColorTarget(AppAssets.natureFlowerPink,
+      _ColorData('Rosa', Color(0xFFE91E63), AppAssets.natureFlowerPink)),
+  _ColorTarget(AppAssets.foodChocolate,
+      _ColorData('Café', Color(0xFF795548), AppAssets.foodChocolate)),
+  _ColorTarget(AppAssets.natureCloud,
+      _ColorData('Celeste', Color(0xFF29B6F6), AppAssets.natureCloud)),
+  _ColorTarget(AppAssets.animalElephant,
+      _ColorData('Gris', Color(0xFF9E9E9E), AppAssets.animalElephant)),
+  _ColorTarget(AppAssets.objShapeCircleBlue,
+      _ColorData('Azul', Color(0xFF1E88E5), AppAssets.objShapeCircleBlue)),
 ];
 
 class ColorGameScreen extends ConsumerStatefulWidget {
@@ -148,10 +158,15 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
   @override
   void initState() {
     super.initState();
-    _multiplierController = AnimationController(vsync: this, duration: const Duration(milliseconds: 600))..repeat(reverse: true);
+    _multiplierController = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 600))
+      ..repeat(reverse: true);
     _generateQuestion();
-    _handCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800));
-    _handAnim = Tween<Offset>(begin: const Offset(0, 20), end: const Offset(0, 240)).animate(CurvedAnimation(parent: _handCtrl, curve: Curves.easeInOut));
+    _handCtrl = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 1800));
+    _handAnim = Tween<Offset>(
+            begin: const Offset(0, 20), end: const Offset(0, 240))
+        .animate(CurvedAnimation(parent: _handCtrl, curve: Curves.easeInOut));
     _handOpacity = TweenSequence([
       TweenSequenceItem(tween: Tween(begin: 0.0, end: 1.0), weight: 20),
       TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.0), weight: 60),
@@ -171,7 +186,8 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
   void _generateQuestion({bool isNext = false}) {
     if (_isDragMode) {
       final pool = _targets
-          .where((t) => _primaryColors.any((c) => c.name == t.correctColor.name))
+          .where(
+              (t) => _primaryColors.any((c) => c.name == t.correctColor.name))
           .toList();
       _currentTarget = pool[_rng.nextInt(pool.length)];
       final wrongOptions = _primaryColors
@@ -215,7 +231,7 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
         return;
       }
       if (_isPaused) return;
-      
+
       setState(() {
         if (_timeLeft > 0) _timeLeft--;
       });
@@ -274,15 +290,23 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
     final profiles = ref.read(profilesProvider);
     if (!isMultiplayer) {
       final currentProfile = ref.read(activeProfileProvider);
-      if (currentProfile != null) ref.read(profilesProvider.notifier).updateScore(currentProfile.id, _sessionScore);
+      if (currentProfile != null) {
+        ref
+            .read(profilesProvider.notifier)
+            .updateScore(currentProfile.id, _sessionScore);
+      }
     } else {
       final currentTurn = ref.read(currentPlayerTurnProvider);
       if (currentTurn == 0) {
         ref.read(player1ScoreProvider.notifier).state = _sessionScore;
-        ref.read(profilesProvider.notifier).updateScore(profiles[0].id, _sessionScore);
+        ref
+            .read(profilesProvider.notifier)
+            .updateScore(profiles[0].id, _sessionScore);
       } else {
         ref.read(player2ScoreProvider.notifier).state = _sessionScore;
-        ref.read(profilesProvider.notifier).updateScore(profiles[1].id, _sessionScore);
+        ref
+            .read(profilesProvider.notifier)
+            .updateScore(profiles[1].id, _sessionScore);
       }
     }
   }
@@ -293,7 +317,10 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
       context: context,
       level: widget.level,
       score: _sessionScore,
-      onRestart: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => ColorGameScreen(level: widget.level))),
+      onRestart: () => Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+              builder: (_) => ColorGameScreen(level: widget.level))),
       onMenu: () => Navigator.pop(context),
     );
   }
@@ -313,13 +340,21 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
   Widget _buildDragMode() {
     final isCorrect = _droppedColor?.color == _currentTarget.correctColor.color;
     return Listener(
-      onPointerDown: (_) { if (!_isInteracting) setState(() => _isInteracting = true); },
-      onPointerUp: (_) { if (_isInteracting) setState(() => _isInteracting = false); },
-      onPointerCancel: (_) { if (_isInteracting) setState(() => _isInteracting = false); },
+      onPointerDown: (_) {
+        if (!_isInteracting) setState(() => _isInteracting = true);
+      },
+      onPointerUp: (_) {
+        if (_isInteracting) setState(() => _isInteracting = false);
+      },
+      onPointerCancel: (_) {
+        if (_isInteracting) setState(() => _isInteracting = false);
+      },
       child: Column(
         children: [
           const SizedBox(height: 10),
-          const Text('¡Arrastra el color correcto!', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          const Text('¡Arrastra el color correcto!',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           const SizedBox(height: 20),
           Stack(
             alignment: Alignment.center,
@@ -329,7 +364,8 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
                 onAcceptWithDetails: (details) {
                   if (_dragAnswered || _isPaused) return;
                   final dropped = details.data;
-                  final correct = dropped.name == _currentTarget.correctColor.name;
+                  final correct =
+                      dropped.name == _currentTarget.correctColor.name;
                   setState(() {
                     _droppedColor = dropped;
                     _dragAnswered = true;
@@ -347,7 +383,8 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
                   final hovering = candidates.isNotEmpty;
                   return AnimatedContainer(
                     duration: const Duration(milliseconds: 300),
-                    width: 180, height: 180,
+                    width: 180,
+                    height: 180,
                     decoration: BoxDecoration(
                       color: _droppedColor?.color ??
                           (_dragAnswered
@@ -369,7 +406,8 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
                       ],
                     ),
                     child: Center(
-                      child: SvgPicture.asset(_currentTarget.assetPath, width: 100, height: 100),
+                      child: SvgPicture.asset(_currentTarget.assetPath,
+                          width: 100, height: 100),
                     ),
                   );
                 },
@@ -382,7 +420,8 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
                       bottom: _handAnim.value.dy,
                       child: Opacity(
                         opacity: _handOpacity.value,
-                        child: const Icon(Icons.pan_tool_alt, size: 70, color: Colors.indigoAccent),
+                        child: const Icon(Icons.pan_tool_alt,
+                            size: 70, color: Colors.indigoAccent),
                       ),
                     );
                   },
@@ -391,20 +430,29 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
           ),
           if (_dragAnswered)
             Padding(
-               padding: const EdgeInsets.only(top: 10),
-               child: Text(isCorrect ? '¡Correcto! ✅' : '¡Era ${_currentTarget.correctColor.name}! ❌', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isCorrect ? Colors.green : Colors.red)),
+              padding: const EdgeInsets.only(top: 10),
+              child: Text(
+                  isCorrect
+                      ? '¡Correcto! ✅'
+                      : '¡Era ${_currentTarget.correctColor.name}! ❌',
+                  style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: isCorrect ? Colors.green : Colors.red)),
             ),
           const Spacer(),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Wrap(
-              spacing: 14, runSpacing: 14,
+              spacing: 14,
+              runSpacing: 14,
               alignment: WrapAlignment.center,
               children: _colorOptions.map((c) {
                 return Draggable<_ColorData>(
                   data: c,
                   feedback: _ColorBucket(data: c, size: 70, opacity: 0.85),
-                  childWhenDragging: _ColorBucket(data: c, size: 64, opacity: 0.3),
+                  childWhenDragging:
+                      _ColorBucket(data: c, size: 64, opacity: 0.3),
                   child: _ColorBucket(data: c, size: 64),
                 );
               }).toList(),
@@ -421,38 +469,73 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
       children: [
         const SizedBox(height: 10),
         const Spacer(),
-        const Text('¿Qué color obtienes al mezclar?', textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        const Text('¿Qué color obtienes al mezclar?',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 20),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _ColorCircle(color: _currentMix.c1.color, assetPath: _currentMix.c1.assetPath, label: _currentMix.c1.name, size: 80),
-            const Padding(padding: EdgeInsets.symmetric(horizontal: 12), child: Text('+', style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold))),
-            _ColorCircle(color: _currentMix.c2.color, assetPath: _currentMix.c2.assetPath, label: _currentMix.c2.name, size: 80),
-            const Padding(padding: EdgeInsets.symmetric(horizontal: 12), child: Text('=', style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold))),
+            _ColorCircle(
+                color: _currentMix.c1.color,
+                assetPath: _currentMix.c1.assetPath,
+                label: _currentMix.c1.name,
+                size: 80),
+            const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12),
+                child: Text('+',
+                    style:
+                        TextStyle(fontSize: 36, fontWeight: FontWeight.bold))),
+            _ColorCircle(
+                color: _currentMix.c2.color,
+                assetPath: _currentMix.c2.assetPath,
+                label: _currentMix.c2.name,
+                size: 80),
+            const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12),
+                child: Text('=',
+                    style:
+                        TextStyle(fontSize: 36, fontWeight: FontWeight.bold))),
             AnimatedContainer(
               duration: const Duration(milliseconds: 400),
-              width: 80, height: 80,
+              width: 80,
+              height: 80,
               decoration: BoxDecoration(
                 color: _mixResult?.color ?? Colors.grey.shade200,
                 shape: BoxShape.circle,
                 border: Border.all(color: Colors.grey.shade400, width: 2),
-                boxShadow: _mixResult != null ? [BoxShadow(color: _mixResult!.color.withAlpha(140), blurRadius: 16)] : null,
+                boxShadow: _mixResult != null
+                    ? [
+                        BoxShadow(
+                            color: _mixResult!.color.withAlpha(140),
+                            blurRadius: 16)
+                      ]
+                    : null,
               ),
               child: Center(
-                child: _mixResult != null 
-                    ? SvgPicture.asset(_mixResult!.assetPath, width: 40, height: 40)
-                    : Text('?', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Colors.grey.shade400)),
+                child: _mixResult != null
+                    ? SvgPicture.asset(_mixResult!.assetPath,
+                        width: 40, height: 40)
+                    : Text('?',
+                        style: TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.grey.shade400)),
               ),
             ),
           ],
         ),
         const SizedBox(height: 28),
         Wrap(
-          spacing: 12, runSpacing: 12,
+          spacing: 12,
+          runSpacing: 12,
           alignment: WrapAlignment.center,
           children: _mixOptions.map((c) {
-            Color border = !_mixAnswered ? Colors.transparent : (c.name == _currentMix.result.name ? Colors.white : (c == _mixResult ? Colors.red : Colors.transparent));
+            Color border = !_mixAnswered
+                ? Colors.transparent
+                : (c.name == _currentMix.result.name
+                    ? Colors.white
+                    : (c == _mixResult ? Colors.red : Colors.transparent));
             return GestureDetector(
               onTap: () {
                 if (_mixAnswered || _isPaused) return;
@@ -473,15 +556,23 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
               },
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
-                width: 80, height: 80,
+                width: 80,
+                height: 80,
                 decoration: BoxDecoration(
                   color: c.color,
                   shape: BoxShape.circle,
                   border: Border.all(color: border, width: 3.5),
-                  boxShadow: [BoxShadow(color: c.color.withAlpha(130), blurRadius: 8)],
+                  boxShadow: [
+                    BoxShadow(color: c.color.withAlpha(130), blurRadius: 8)
+                  ],
                 ),
                 child: Center(
-                    child: Text(c.name, textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.white))),
+                    child: Text(c.name,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white))),
               ),
             );
           }).toList(),
@@ -495,9 +586,9 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
     return Column(
       children: [
         const SizedBox(height: 10),
-        Text(
+        const Text(
           '¿Qué mezcla forma este color?',
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 20),
@@ -519,25 +610,31 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
 
               Color borderColor = Colors.black12;
               if (_reverseMixAnswered) {
-                if (isCorrect) borderColor = Colors.green;
-                else if (isSelected) borderColor = Colors.red;
+                if (isCorrect) {
+                  borderColor = Colors.green;
+                } else if (isSelected) {
+                  borderColor = Colors.red;
+                }
               } else if (isSelected) {
                 borderColor = Colors.indigo;
               }
 
               return GestureDetector(
-                onTap: _reverseMixAnswered ? null : () {
-                  setState(() {
-                    _reverseMixSelected = challenge;
-                    _reverseMixAnswered = true;
-                  });
-                  if (isCorrect) {
-                     _handleCorrect();
-                  } else {
-                    _handleWrong();
-                  }
-                  Future.delayed(const Duration(milliseconds: 1200), _next);
-                },
+                onTap: _reverseMixAnswered
+                    ? null
+                    : () {
+                        setState(() {
+                          _reverseMixSelected = challenge;
+                          _reverseMixAnswered = true;
+                        });
+                        if (isCorrect) {
+                          _handleCorrect();
+                        } else {
+                          _handleWrong();
+                        }
+                        Future.delayed(
+                            const Duration(milliseconds: 1200), _next);
+                      },
                 child: Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.all(16),
@@ -545,7 +642,10 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(15),
                     border: Border.all(color: borderColor, width: 3),
-                    boxShadow: [BoxShadow(color: Colors.black.withAlpha(10), blurRadius: 4)],
+                    boxShadow: [
+                      BoxShadow(
+                          color: Colors.black.withAlpha(10), blurRadius: 4)
+                    ],
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -553,7 +653,9 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
                       _ColorBucket(data: challenge.c1, size: 40),
                       const Padding(
                         padding: EdgeInsets.symmetric(horizontal: 10),
-                        child: Text('+', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+                        child: Text('+',
+                            style: TextStyle(
+                                fontSize: 24, fontWeight: FontWeight.bold)),
                       ),
                       _ColorBucket(data: challenge.c2, size: 40),
                     ],
@@ -578,13 +680,53 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
       if (!mounted) return;
       setState(() => _celebrating = false);
       if (!isMultiplayer) {
-        GameNotification.showLevelComplete(context: context, level: widget.level, score: _sessionScore, hasNextLevel: widget.level < 10, onMenu: () => Navigator.pop(context), onNextLevel: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => ColorGameScreen(level: widget.level + 1))));
+        GameNotification.showLevelComplete(
+            context: context,
+            level: widget.level,
+            score: _sessionScore,
+            hasNextLevel: widget.level < 10,
+            onMenu: () => Navigator.pop(context),
+            onNextLevel: () => Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (_) => ColorGameScreen(level: widget.level + 1))));
       } else {
         if (currentTurn == 0) {
-          GameNotification.showTurnChange(context: context, p1Name: profiles[0].name, sessionScore: _sessionScore, p2Name: profiles[1].name, p2AvatarPath: profiles[1].localAvatarPath, p2AvatarUrl: profiles[1].avatarUrl, onNextTurn: () { ref.read(currentPlayerTurnProvider.notifier).state = 1; Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => ColorGameScreen(level: widget.level))); });
+          GameNotification.showTurnChange(
+              context: context,
+              p1Name: profiles[0].name,
+              sessionScore: _sessionScore,
+              p2Name: profiles[1].name,
+              p2AvatarPath: profiles[1].localAvatarPath,
+              p2AvatarUrl: profiles[1].avatarUrl,
+              onNextTurn: () {
+                ref.read(currentPlayerTurnProvider.notifier).state = 1;
+                Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => ColorGameScreen(level: widget.level)));
+              });
         } else {
           int p1Score = ref.read(player1ScoreProvider);
-          GameNotification.showWinner(context: context, p1Name: profiles[0].name, p1Score: p1Score, p2Name: profiles[1].name, p2Score: _sessionScore, level: widget.level, hasNextLevel: widget.level < 10, onMenu: () => Navigator.pop(context), onNextLevel: () { ref.read(currentPlayerTurnProvider.notifier).state = 0; ref.read(player1ScoreProvider.notifier).state = 0; ref.read(player2ScoreProvider.notifier).state = 0; Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => ColorGameScreen(level: widget.level + 1))); });
+          GameNotification.showWinner(
+              context: context,
+              p1Name: profiles[0].name,
+              p1Score: p1Score,
+              p2Name: profiles[1].name,
+              p2Score: _sessionScore,
+              level: widget.level,
+              hasNextLevel: widget.level < 10,
+              onMenu: () => Navigator.pop(context),
+              onNextLevel: () {
+                ref.read(currentPlayerTurnProvider.notifier).state = 0;
+                ref.read(player1ScoreProvider.notifier).state = 0;
+                ref.read(player2ScoreProvider.notifier).state = 0;
+                Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) =>
+                            ColorGameScreen(level: widget.level + 1)));
+              });
         }
       }
     });
@@ -595,7 +737,9 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
     final isMultiplayer = ref.watch(isMultiplayerModeProvider);
     final currentTurn = ref.watch(currentPlayerTurnProvider);
     final profiles = ref.watch(profilesProvider);
-    final currentProfile = isMultiplayer ? (profiles.isNotEmpty ? profiles[currentTurn] : null) : ref.watch(activeProfileProvider);
+    final currentProfile = isMultiplayer
+        ? (profiles.isNotEmpty ? profiles[currentTurn] : null)
+        : ref.watch(activeProfileProvider);
 
     return PopScope(
       canPop: false,
@@ -611,19 +755,30 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
         child: Scaffold(
           backgroundColor: Colors.white,
           appBar: AppBar(
-            title: Text(isMultiplayer ? 'Colores – ${currentProfile?.name ?? ''}' : 'Colores – Nivel ${widget.level}'),
-            backgroundColor: isMultiplayer ? Colors.deepPurpleAccent : Colors.pink,
+            title: Text(isMultiplayer
+                ? 'Colores – ${currentProfile?.name ?? ''}'
+                : 'Colores – Nivel ${widget.level}'),
+            backgroundColor:
+                isMultiplayer ? Colors.deepPurpleAccent : Colors.pink,
             foregroundColor: Colors.white,
             leading: IconButton(
               icon: const Icon(Icons.arrow_back),
               onPressed: () async {
-                final shouldPop = await GameNotification.showExitConfirmation(context);
+                final shouldPop =
+                    await GameNotification.showExitConfirmation(context);
                 if (shouldPop && context.mounted) Navigator.of(context).pop();
               },
             ),
             actions: [
-              AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
-              IconButton(icon: const Icon(Icons.pause, size: 28), onPressed: () { if (!_celebrating && _lives > 0) setState(() => _isPaused = true); }),
+              AnimatedMultiplierBadge(
+                  multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                  icon: const Icon(Icons.pause, size: 28),
+                  onPressed: () {
+                    if (!_celebrating && _lives > 0) {
+                      setState(() => _isPaused = true);
+                    }
+                  }),
               const SizedBox(width: 8),
             ],
           ),
@@ -644,7 +799,9 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
                     Expanded(
                       child: _isDragMode
                           ? _buildDragMode()
-                          : (_isMixMode ? _buildMixMode() : _buildReverseMixMode()),
+                          : (_isMixMode
+                              ? _buildMixMode()
+                              : _buildReverseMixMode()),
                     ),
                   ],
                 ),
@@ -672,8 +829,18 @@ class _ColorBucket extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: size, height: size,
-      decoration: BoxDecoration(color: data.color.withValues(alpha: opacity), shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 2), boxShadow: [BoxShadow(color: data.color.withAlpha(100), blurRadius: 6, offset: const Offset(0, 2))]),
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+          color: data.color.withValues(alpha: opacity),
+          shape: BoxShape.circle,
+          border: Border.all(color: Colors.white, width: 2),
+          boxShadow: [
+            BoxShadow(
+                color: data.color.withAlpha(100),
+                blurRadius: 6,
+                offset: const Offset(0, 2))
+          ]),
       child: Center(
         child: SvgPicture.asset(
           AppAssets.objPaintMono,
@@ -691,19 +858,32 @@ class _ColorCircle extends StatelessWidget {
   final String assetPath;
   final String label;
   final double size;
-  const _ColorCircle({required this.color, required this.assetPath, required this.label, required this.size});
+  const _ColorCircle(
+      {required this.color,
+      required this.assetPath,
+      required this.label,
+      required this.size});
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: size, height: size,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle, boxShadow: [BoxShadow(color: color.withAlpha(140), blurRadius: 12)]),
-          child: Center(child: SvgPicture.asset(assetPath, width: size * 0.5, height: size * 0.5)),
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+              color: color,
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(color: color.withAlpha(140), blurRadius: 12)
+              ]),
+          child: Center(
+              child: SvgPicture.asset(assetPath,
+                  width: size * 0.5, height: size * 0.5)),
         ),
         const SizedBox(height: 6),
-        Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+        Text(label,
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
       ],
     );
   }

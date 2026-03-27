@@ -76,7 +76,9 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
         AppAssets.objYoYo, AppAssets.objCrayon, AppAssets.objBackpack,
         AppAssets.objSkateboard, AppAssets.objTrain, AppAssets.objSoccerBall,
         AppAssets.objPuzzlePiece, AppAssets.objGamepad, AppAssets.objDrum,
-        AppAssets.objGuitar, AppAssets.objNotebook, AppAssets.objTeddyBear
+        AppAssets.objGuitar, AppAssets.objNotebook, AppAssets.objTeddyBear,
+        AppAssets.objBinoculars, AppAssets.objAlarmClock, AppAssets.animalPeacock,
+        AppAssets.objShapeCirclePurple, AppAssets.uiLifeHeart,
       ],
       possibleTargets: [
         {'name': 'Patito', 'icon': AppAssets.animalDuck},
@@ -92,7 +94,8 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
         AppAssets.objEgyptJar, AppAssets.objScroll, AppAssets.objStatueMoai,
         AppAssets.objKaaba, AppAssets.objPickaxe, AppAssets.objCandle,
         AppAssets.natureWoodLog, AppAssets.natureHut, AppAssets.animalCamel,
-        AppAssets.objStaffCane
+        AppAssets.objStaffCane, AppAssets.animalSeahorse, AppAssets.natureCave,
+        AppAssets.natureTornado, AppAssets.animalJellyfish, AppAssets.uiTextError,
       ],
       possibleTargets: [
         {'name': 'Escarabajo', 'icon': AppAssets.animalBeetle},
@@ -108,7 +111,9 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
         AppAssets.natureLeafGreen, AppAssets.natureTree, AppAssets.natureWoodLog,
         AppAssets.animalSquirrel, AppAssets.animalOwl, AppAssets.animalLadybug,
         AppAssets.animalCricket, AppAssets.naturePineTree, AppAssets.animalButterfly,
-        AppAssets.animalBee, AppAssets.objMagicHat
+        AppAssets.animalBee, AppAssets.objMagicHat, AppAssets.natureWaterfall,
+        AppAssets.animalRaccoon, AppAssets.foodBlueberries, AppAssets.foodGarlic,
+        AppAssets.uiTextCorrect,
       ],
       possibleTargets: [
         {'name': 'Hada', 'icon': AppAssets.objFairy},
@@ -124,7 +129,9 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
         AppAssets.uiScoreStar, AppAssets.naturePlanetSaturn, AppAssets.objSatelliteDish,
         AppAssets.objRocket, AppAssets.objUfoSpaceship, AppAssets.objTelescope,
         AppAssets.objFlask, AppAssets.objBattery, AppAssets.objTools,
-        AppAssets.objPager, AppAssets.natureMilkyWay
+        AppAssets.objPager, AppAssets.natureMilkyWay, AppAssets.objCrane,
+        AppAssets.uiDizzy, AppAssets.uiMegaphone, AppAssets.uiKey,
+        AppAssets.uiShield,
       ],
       possibleTargets: [
         {'name': 'Robot', 'icon': AppAssets.objRobot},
@@ -140,7 +147,11 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
       distractors: [
         AppAssets.natureTree, AppAssets.naturePineTree, AppAssets.natureFlowerRose,
         AppAssets.natureFlowerSunflower, AppAssets.animalDog, AppAssets.objBicycle,
-        AppAssets.objSkateboard, AppAssets.uiBalloon, AppAssets.foodIceCream
+        AppAssets.objSkateboard, AppAssets.uiBalloon, AppAssets.foodIceCream,
+        AppAssets.objAnchor, AppAssets.objCompass, AppAssets.objShoe,
+        AppAssets.objGlasses, AppAssets.objBabyBottle, AppAssets.objMagnifyingGlass,
+        AppAssets.foodCheese, AppAssets.foodSushi, AppAssets.uiIconTimer,
+        AppAssets.uiHourglass,
       ],
       possibleTargets: [
         {'name': 'Cometa', 'icon': AppAssets.objKite},

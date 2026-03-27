@@ -106,8 +106,12 @@ class GameNotification {
     required BuildContext context,
     required String p1Name,
     required int p1Score,
+    String? p1AvatarPath,
+    String p1AvatarUrl = '👤',
     required String p2Name,
     required int p2Score,
+    String? p2AvatarPath,
+    String p2AvatarUrl = '👤',
     required int level,
     required bool hasNextLevel,
     required VoidCallback onMenu,
@@ -122,30 +126,39 @@ class GameNotification {
       context: context,
       barrierDismissible: false,
       builder: (_) => AlertDialog(
-        title: Text(winnerText, textAlign: TextAlign.center, style: const TextStyle(fontSize: 30, color: Colors.deepPurple)),
+        title: Text(winnerText, textAlign: TextAlign.center, style: const TextStyle(fontSize: 30, color: Colors.deepPurple, fontWeight: FontWeight.bold)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Resultados - Nivel $level', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 15),
-            Text('$p1Name: $p1Score pts', style: const TextStyle(fontSize: 20)),
-            Text('$p2Name: $p2Score pts', style: const TextStyle(fontSize: 20)),
+            Text('Resultados - Nivel $level', style: const TextStyle(fontSize: 18, color: Colors.grey)),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                _buildPlayerResult(p1Name, p1Score, p1AvatarPath, p1AvatarUrl, p1Score >= p2Score),
+                const Text('VS', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.grey)),
+                _buildPlayerResult(p2Name, p2Score, p2AvatarPath, p2AvatarUrl, p2Score >= p1Score),
+              ],
+            ),
           ],
         ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         actionsAlignment: MainAxisAlignment.center,
         actions: [
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.blue, padding: const EdgeInsets.all(15)),
+          TextButton(
             onPressed: () {
               Navigator.pop(context);
               onMenu();
             },
-            child: const Text('Menú', style: TextStyle(fontSize: 20, color: Colors.white)),
+            child: const Text('Menú Principal', style: TextStyle(fontSize: 16)),
           ),
           if (hasNextLevel)
             ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.green, padding: const EdgeInsets.all(15)),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green, 
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              ),
               onPressed: () {
                 Navigator.pop(context);
                 onNextLevel();
@@ -153,7 +166,7 @@ class GameNotification {
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Siguiente', style: TextStyle(fontSize: 20, color: Colors.white)),
+                  Text('Siguiente', style: TextStyle(fontSize: 18, color: Colors.white)),
                   SizedBox(width: 8),
                   Icon(Icons.arrow_forward, color: Colors.white, size: 20),
                 ],
@@ -161,6 +174,42 @@ class GameNotification {
             )
         ],
       )
+    );
+  }
+
+  static Widget _buildPlayerResult(String name, int score, String? path, String url, bool isWinner) {
+    return Column(
+      children: [
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            if (isWinner)
+              const Positioned.fill(
+                child: Center(child: CircularProgressIndicator(value: 1, color: Colors.amber, strokeWidth: 4)),
+              ),
+            path != null
+                ? CircleAvatar(
+                    radius: 35,
+                    backgroundImage: kIsWeb
+                        ? NetworkImage(path) as ImageProvider
+                        : FileImage(File(path)),
+                  )
+                : Text(url, style: const TextStyle(fontSize: 45)),
+            if (isWinner)
+              Positioned(
+                bottom: -5,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(color: Colors.amber, borderRadius: BorderRadius.circular(10)),
+                  child: const Text('WINNER', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.black)),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(name, style: const TextStyle(fontWeight: FontWeight.bold)),
+        Text('$score pts', style: TextStyle(fontSize: 16, color: isWinner ? Colors.green : Colors.grey)),
+      ],
     );
   }
 
