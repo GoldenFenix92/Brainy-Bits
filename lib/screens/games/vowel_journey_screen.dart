@@ -1,4 +1,6 @@
+import 'package:brainybits/utils/app_assets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'alphabet_game_screen.dart';
 import 'vowel_section_theory.dart';
 import 'vowel_section_tracing.dart';
@@ -73,14 +75,13 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
       builder: (_) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         backgroundColor: widget.vowel.colorLight,
-        title: Text(
-          '¡Genial! 🎉',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: widget.vowel.color,
-          ),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text('¡Genial!'),
+            const SizedBox(width: 8),
+            SvgPicture.asset(AppAssets.uiGlowStar, width: 32, height: 32),
+          ],
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -105,8 +106,7 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
               backgroundColor: widget.vowel.color,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16)),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
             ),
             onPressed: () {
               Navigator.pop(context);
@@ -129,10 +129,13 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
       builder: (_) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         backgroundColor: widget.vowel.colorLight,
-        title: const Text(
-          '¡Lo lograste! 🌟',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text('¡Lo lograste!'),
+            const SizedBox(width: 8),
+            SvgPicture.asset(AppAssets.uiGlowStar, width: 32, height: 32),
+          ],
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -143,13 +146,20 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
               style: const TextStyle(fontSize: 18),
             ),
             const SizedBox(height: 16),
-            Text(
-              '🏆 ¡Eres un campeón de las vocales!',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: widget.vowel.color),
+            Column(
+              children: [
+                SvgPicture.asset(AppAssets.uiVictoryTrophy,
+                    width: 70, height: 70),
+                const SizedBox(height: 12),
+                Text(
+                  '¡Eres un campeón de las vocales!',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: widget.vowel.color),
+                ),
+              ],
             ),
           ],
         ),
@@ -160,12 +170,11 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
               backgroundColor: widget.vowel.color,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16)),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
             ),
             onPressed: () {
               Navigator.of(context)
-                ..pop()  // dialog
+                ..pop() // dialog
                 ..pop(); // journey screen → vowel selector
             },
             child: const Text(
@@ -246,8 +255,8 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
         final leave = await showDialog<bool>(
           context: context,
           builder: (_) => AlertDialog(
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             title: const Text('¿Salir del aprendizaje?'),
             content: const Text('Tu progreso en esta actividad se perderá.'),
             actions: [
@@ -256,11 +265,10 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
                 child: const Text('Continuar aprendiendo'),
               ),
               ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.red),
+                style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
                 onPressed: () => Navigator.pop(context, true),
-                child: const Text('Salir',
-                    style: TextStyle(color: Colors.white)),
+                child:
+                    const Text('Salir', style: TextStyle(color: Colors.white)),
               ),
             ],
           ),
@@ -321,8 +329,7 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
                 controller: _pageCtrl,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: _sectionsPerCase,
-                itemBuilder: (_, i) =>
-                    _buildSection(i, _currentLetter),
+                itemBuilder: (_, i) => _buildSection(i, _currentLetter),
               ),
             ),
           ],
@@ -347,7 +354,11 @@ class _ProgressDots extends StatelessWidget {
   });
 
   static const List<String> _labels = [
-    'Teoría', 'Trazado', 'Globos', 'Arrastra', 'Arena'
+    'Teoría',
+    'Trazado',
+    'Globos',
+    'Arrastra',
+    'Arena'
   ];
   static const List<IconData> _icons = [
     Icons.auto_stories,
@@ -403,8 +414,7 @@ class _ProgressDots extends StatelessWidget {
                   _labels[i],
                   style: TextStyle(
                     fontSize: 9,
-                    fontWeight:
-                        isCurrent ? FontWeight.bold : FontWeight.normal,
+                    fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
                     color: isCurrent ? color : Colors.grey.shade500,
                   ),
                 ),

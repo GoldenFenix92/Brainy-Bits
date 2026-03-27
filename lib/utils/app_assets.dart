@@ -1,10 +1,12 @@
 class AppAssets {
   // UI Icons
   static const String uiArrowNext = 'assets/images/ui/arrow_next.svg';
-  static const String uiFeedbackCorrect = 'assets/images/ui/feedback_correct.svg';
+  static const String uiFeedbackCorrect =
+      'assets/images/ui/feedback_correct.svg';
   static const String uiFeedbackError = 'assets/images/ui/feedback_error.svg';
   static const String uiScoreStar = 'assets/images/ui/score_star.svg';
-  static const String uiCelebrationParty = 'assets/images/ui/celebration_party.svg';
+  static const String uiCelebrationParty =
+      'assets/images/ui/celebration_party.svg';
   static const String uiConfettiFan = 'assets/images/ui/confetti_fan.svg';
   static const String uiSparkles = 'assets/images/ui/sparkles.svg';
   static const String uiGlowStar = 'assets/images/ui/glow_star.svg';
@@ -30,8 +32,10 @@ class AppAssets {
   static const String uiIconDiff = 'assets/images/ui/icon_diff.svg';
   static const String uiIconCrossword = 'assets/images/ui/icon_crossword.svg';
   static const String uiIconSearch = 'assets/images/ui/icon_search.svg';
-  static const String uiIconMultiplayer = 'assets/images/ui/icon_multiplayer.svg';
-  static const String uiIconSingleplayer = 'assets/images/ui/icon_singleplayer.svg';
+  static const String uiIconMultiplayer =
+      'assets/images/ui/icon_multiplayer.svg';
+  static const String uiIconSingleplayer =
+      'assets/images/ui/icon_singleplayer.svg';
   static const String uiIconAge = 'assets/images/ui/icon_age.svg';
   static const String uiMegaphone = 'assets/images/ui/icon_megaphone.svg';
   static const String uiKey = 'assets/images/ui/icon_key.svg';
@@ -49,9 +53,12 @@ class AppAssets {
   static const String animalEagle = 'assets/images/game/animals/eagle.svg';
   static const String animalGiraffe = 'assets/images/game/animals/giraffe.svg';
   static const String animalZebra = 'assets/images/game/animals/zebra.svg';
-  static const String animalButterfly = 'assets/images/game/animals/butterfly.svg';
-  static const String animalElephant = 'assets/images/game/animals/elephant.svg';
-  static const String animalCrocodile = 'assets/images/game/animals/crocodile.svg';
+  static const String animalButterfly =
+      'assets/images/game/animals/butterfly.svg';
+  static const String animalElephant =
+      'assets/images/game/animals/elephant.svg';
+  static const String animalCrocodile =
+      'assets/images/game/animals/crocodile.svg';
   static const String animalPenguin = 'assets/images/game/animals/penguin.svg';
   static const String animalTurtle = 'assets/images/game/animals/turtle.svg';
   static const String animalCamel = 'assets/images/game/animals/camel.svg';
@@ -61,7 +68,8 @@ class AppAssets {
   static const String animalCrab = 'assets/images/game/animals/crab.svg';
   static const String animalOctopus = 'assets/images/game/animals/octopus.svg';
   static const String animalOwl = 'assets/images/game/animals/owl.svg';
-  static const String animalSquirrel = 'assets/images/game/animals/squirrel.svg';
+  static const String animalSquirrel =
+      'assets/images/game/animals/squirrel.svg';
   static const String animalRabbit = 'assets/images/game/animals/rabbit.svg';
   static const String animalBat = 'assets/images/game/animals/bat.svg';
   static const String animalBee = 'assets/images/game/animals/bee.svg';
@@ -77,43 +85,72 @@ class AppAssets {
   static const String animalGorilla = 'assets/images/game/animals/gorilla.svg';
   static const String animalDuck = 'assets/images/game/animals/rubber_duck.svg';
   static const String animalBeetle = 'assets/images/game/animals/beetle.svg';
-  static const String animalCatEgypt = 'assets/images/game/animals/cat_egypt.svg';
+  static const String animalCatEgypt =
+      'assets/images/game/animals/cat_egypt.svg';
   static const String animalFox = 'assets/images/game/animals/fox.svg';
   static const String animalLadybug = 'assets/images/game/animals/ladybug.svg';
   static const String animalCricket = 'assets/images/game/animals/cricket.svg';
-  static const String animalHamster = 'assets/images/game/animals/animal_hamster.svg';
-  static const String animalKoala = 'assets/images/game/animals/animal_koala.svg';
-  static const String animalChick = 'assets/images/game/animals/animal_chick_yellow.svg';
+  static const String animalHamster =
+      'assets/images/game/animals/animal_hamster.svg';
+  static const String animalKoala =
+      'assets/images/game/animals/animal_koala.svg';
+  static const String animalChick =
+      'assets/images/game/animals/animal_chick_yellow.svg';
   static const String animalWolf = 'assets/images/game/animals/animal_wolf.svg';
   static const String animalBoar = 'assets/images/game/animals/animal_boar.svg';
-  static const String animalCaterpillar = 'assets/images/game/animals/animal_caterpillar.svg';
-  static const String animalSnail = 'assets/images/game/animals/animal_snail.svg';
-  static const String animalScorpion = 'assets/images/game/animals/animal_scorpion.svg';
-  static const String animalLizard = 'assets/images/game/animals/animal_lizard.svg';
-  static const String animalSquid = 'assets/images/game/animals/animal_squid.svg';
-  static const String animalShrimp = 'assets/images/game/animals/animal_shrimp.svg';
-  static const String animalBlowfish = 'assets/images/game/animals/animal_blowfish.svg';
-  static const String animalOrangutan = 'assets/images/game/animals/animal_orangutan.svg';
-  static const String animalMammoth = 'assets/images/game/animals/animal_mammoth.svg';
-  static const String animalHippo = 'assets/images/game/animals/animal_hippo.svg';
-  static const String animalRhino = 'assets/images/game/animals/animal_rhino.svg';
-  static const String animalKangaroo = 'assets/images/game/animals/animal_kangaroo.svg';
-  static const String animalTurkey = 'assets/images/game/animals/animal_turkey.svg';
-  static const String animalParrot = 'assets/images/game/animals/animal_parrot.svg';
+  static const String animalCaterpillar =
+      'assets/images/game/animals/animal_caterpillar.svg';
+  static const String animalSnail =
+      'assets/images/game/animals/animal_snail.svg';
+  static const String animalScorpion =
+      'assets/images/game/animals/animal_scorpion.svg';
+  static const String animalLizard =
+      'assets/images/game/animals/animal_lizard.svg';
+  static const String animalSquid =
+      'assets/images/game/animals/animal_squid.svg';
+  static const String animalShrimp =
+      'assets/images/game/animals/animal_shrimp.svg';
+  static const String animalBlowfish =
+      'assets/images/game/animals/animal_blowfish.svg';
+  static const String animalOrangutan =
+      'assets/images/game/animals/animal_orangutan.svg';
+  static const String animalMammoth =
+      'assets/images/game/animals/animal_mammoth.svg';
+  static const String animalHippo =
+      'assets/images/game/animals/animal_hippo.svg';
+  static const String animalRhino =
+      'assets/images/game/animals/animal_rhino.svg';
+  static const String animalKangaroo =
+      'assets/images/game/animals/animal_kangaroo.svg';
+  static const String animalTurkey =
+      'assets/images/game/animals/animal_turkey.svg';
+  static const String animalParrot =
+      'assets/images/game/animals/animal_parrot.svg';
   static const String animalSwan = 'assets/images/game/animals/animal_swan.svg';
-  static const String animalFlamingo = 'assets/images/game/animals/animal_flamingo.svg';
-  static const String animalSheep = 'assets/images/game/animals/animal_sheep.svg';
-  static const String animalChickYellow = 'assets/images/game/animals/animal_chick_yellow.svg';
-  static const String animalSeahorse = 'assets/images/game/animals/animal_seahorse.svg';
-  static const String animalPeacock = 'assets/images/game/animals/animal_peacock.svg';
-  static const String animalJellyfish = 'assets/images/game/animals/animal_jellyfish.svg';
-  static const String animalOstrich = 'assets/images/game/animals/animal_ostrich.svg';
-  static const String animalRaccoon = 'assets/images/game/animals/animal_raccoon.svg';
+  static const String animalFlamingo =
+      'assets/images/game/animals/animal_flamingo.svg';
+  static const String animalSheep =
+      'assets/images/game/animals/animal_sheep.svg';
+  static const String animalChickYellow =
+      'assets/images/game/animals/animal_chick_yellow.svg';
+  static const String animalSeahorse =
+      'assets/images/game/animals/animal_seahorse.svg';
+  static const String animalPeacock =
+      'assets/images/game/animals/animal_peacock.svg';
+  static const String animalJellyfish =
+      'assets/images/game/animals/animal_jellyfish.svg';
+  static const String animalOstrich =
+      'assets/images/game/animals/animal_ostrich.svg';
+  static const String animalRaccoon =
+      'assets/images/game/animals/animal_raccoon.svg';
+  static const String animalLobster =
+      'assets/images/game/animals/animal_lobster.svg';
 
   // Game Assets - Food
   static const String foodApple = 'assets/images/game/food/apple.svg';
   static const String foodStrawberry = 'assets/images/game/food/strawberry.svg';
-  static const String foodGrapes = 'assets/images/game/food/food_grapes_purple.svg';
+  static const String foodGrapes =
+      'assets/images/game/food/food_grapes_purple.svg';
   static const String foodCherry = 'assets/images/game/food/cherry.svg';
   static const String foodPeach = 'assets/images/game/food/peach.svg';
   static const String foodPear = 'assets/images/game/food/pear.svg';
@@ -139,100 +176,153 @@ class AppAssets {
   static const String foodBanana = 'assets/images/game/food/banana.svg';
   static const String foodPumpkin = 'assets/images/game/food/pumpkin.svg';
   static const String foodChestnut = 'assets/images/game/food/chestnut.svg';
-  static const String foodIceCreamCone = 'assets/images/game/food/ice_cream_cone.svg';
-  static const String foodGrapesPurple = 'assets/images/game/food/food_grapes_purple.svg';
-  static const String foodBlueberries = 'assets/images/game/food/food_blueberries.svg';
-  static const String foodEggplant = 'assets/images/game/food/food_eggplant.svg';
+  static const String foodIceCreamCone =
+      'assets/images/game/food/ice_cream_cone.svg';
+  static const String foodGrapesPurple =
+      'assets/images/game/food/food_grapes_purple.svg';
+  static const String foodBlueberries =
+      'assets/images/game/food/food_blueberries.svg';
+  static const String foodEggplant =
+      'assets/images/game/food/food_eggplant.svg';
   static const String foodCheese = 'assets/images/game/food/food_cheese.svg';
   static const String foodGarlic = 'assets/images/game/food/food_garlic.svg';
   static const String foodSushi = 'assets/images/game/food/food_sushi.svg';
+  static const String foodPotato = 'assets/images/game/food/food_potato.svg';
 
   // Game Assets - Nature & Objects
   static const String natureSun = 'assets/images/game/nature/sun.svg';
   static const String natureMoon = 'assets/images/game/nature/moon.svg';
   static const String natureRainbow = 'assets/images/game/nature/rainbow.svg';
-  static const String natureOceanWave = 'assets/images/game/nature/ocean_wave.svg';
+  static const String natureOceanWave =
+      'assets/images/game/nature/ocean_wave.svg';
   static const String natureMountain = 'assets/images/game/nature/mountain.svg';
   static const String natureHouse = 'assets/images/game/nature/house.svg';
-  static const String natureFlowerRose = 'assets/images/game/nature/flower_rose.svg';
-  static const String natureFlowerSunflower = 'assets/images/game/nature/flower_sunflower.svg';
-  static const String natureFlowerCherry = 'assets/images/game/nature/flower_cherry.svg';
-  static const String natureFlowerTulip = 'assets/images/game/nature/flower_tulip.svg';
-  static const String natureLeafGreen = 'assets/images/game/nature/leaf_green.svg';
-  static const String naturePlanetEarth = 'assets/images/game/nature/planet_earth.svg';
+  static const String natureFlowerRose =
+      'assets/images/game/nature/flower_rose.svg';
+  static const String natureFlowerSunflower =
+      'assets/images/game/nature/flower_sunflower.svg';
+  static const String natureFlowerCherry =
+      'assets/images/game/nature/flower_cherry.svg';
+  static const String natureFlowerTulip =
+      'assets/images/game/nature/flower_tulip.svg';
+  static const String natureLeafGreen =
+      'assets/images/game/nature/leaf_green.svg';
+  static const String naturePlanetEarth =
+      'assets/images/game/nature/planet_earth.svg';
   static const String natureWoodLog = 'assets/images/game/nature/wood_log.svg';
   static const String natureHut = 'assets/images/game/nature/hut.svg';
-  static const String naturePineTree = 'assets/images/game/nature/pine_tree.svg';
-  static const String natureTree = 'assets/images/game/nature/deciduous_tree.svg';
-  static const String naturePlanetSaturn = 'assets/images/game/nature/planet_saturn.svg';
-  static const String natureMilkyWay = 'assets/images/game/nature/milky_way.svg';
-  static const String natureCloud = 'assets/images/game/nature/nature_cloud.svg';
-  static const String natureShell = 'assets/images/game/nature/nature_shell.svg';
-  static const String natureBubbles = 'assets/images/game/nature/nature_bubbles.svg';
-  static const String natureIsland = 'assets/images/game/nature/nature_island.svg';
-  static const String natureNightCity = 'assets/images/game/nature/nature_night_city.svg';
-  static const String natureFlowerPink = 'assets/images/game/nature/nature_flower_pink.svg';
-  static const String natureWaterfall = 'assets/images/game/nature/nature_waterfall.svg';
+  static const String naturePineTree =
+      'assets/images/game/nature/pine_tree.svg';
+  static const String natureTree =
+      'assets/images/game/nature/deciduous_tree.svg';
+  static const String naturePlanetSaturn =
+      'assets/images/game/nature/planet_saturn.svg';
+  static const String natureMilkyWay =
+      'assets/images/game/nature/milky_way.svg';
+  static const String natureCloud =
+      'assets/images/game/nature/nature_cloud.svg';
+  static const String natureShell =
+      'assets/images/game/nature/nature_shell.svg';
+  static const String natureBubbles =
+      'assets/images/game/nature/nature_bubbles.svg';
+  static const String natureIsland =
+      'assets/images/game/nature/nature_island.svg';
+  static const String natureNightCity =
+      'assets/images/game/nature/nature_night_city.svg';
+  static const String natureFlowerPink =
+      'assets/images/game/nature/nature_flower_pink.svg';
+  static const String natureWaterfall =
+      'assets/images/game/nature/nature_waterfall.svg';
   static const String natureCave = 'assets/images/game/nature/nature_cave.svg';
-  static const String natureMushroom = 'assets/images/game/nature/nature_mushroom.svg';
-  static const String natureTornado = 'assets/images/game/nature/nature_tornado.svg';
+  static const String natureMushroom =
+      'assets/images/game/nature/nature_mushroom.svg';
+  static const String natureTornado =
+      'assets/images/game/nature/nature_tornado.svg';
   static const String objRocket = 'assets/images/game/objects/rocket.svg';
   static const String objAirplane = 'assets/images/game/objects/airplane.svg';
-  static const String objHelicopter = 'assets/images/game/objects/helicopter.svg';
+  static const String objHelicopter =
+      'assets/images/game/objects/helicopter.svg';
   static const String objTrain = 'assets/images/game/objects/train.svg';
   static const String objBicycle = 'assets/images/game/objects/bicycle.svg';
-  static const String objFireTruck = 'assets/images/game/objects/fire_truck.svg';
+  static const String objFireTruck =
+      'assets/images/game/objects/fire_truck.svg';
   static const String objAmbulance = 'assets/images/game/objects/ambulance.svg';
   static const String objGuitar = 'assets/images/game/objects/guitar.svg';
   static const String objPiano = 'assets/images/game/objects/piano.svg';
   static const String objViolin = 'assets/images/game/objects/violin.svg';
   static const String objDrum = 'assets/images/game/objects/drum.svg';
   static const String objSaxophone = 'assets/images/game/objects/saxophone.svg';
-  static const String objPuzzlePiece = 'assets/images/game/objects/puzzle_piece.svg';
+  static const String objPuzzlePiece =
+      'assets/images/game/objects/puzzle_piece.svg';
   static const String objGamepad = 'assets/images/game/objects/gamepad.svg';
   static const String objTelescope = 'assets/images/game/objects/telescope.svg';
-  static const String objMicroscope = 'assets/images/game/objects/microscope.svg';
-  static const String objMagicHat = 'assets/images/game/objects/magic_hat.svg'; // Updated name for consistency
+  static const String objMicroscope =
+      'assets/images/game/objects/microscope.svg';
+  static const String objMagicHat =
+      'assets/images/game/objects/magic_hat.svg'; // Updated name for consistency
   static const String objAnchor = 'assets/images/game/objects/obj_anchor.svg';
-  static const String objBinoculars = 'assets/images/game/objects/obj_binoculars.svg';
+  static const String objBinoculars =
+      'assets/images/game/objects/obj_binoculars.svg';
   static const String objCompass = 'assets/images/game/objects/obj_compass.svg';
   static const String objTrumpet = 'assets/images/game/objects/obj_trumpet.svg';
   static const String objTestTube = 'assets/images/game/objects/test_tube.svg';
-  static const String objShapeCircleRed = 'assets/images/game/objects/shape_circle_red.svg';
-  static const String objShapeCircleBlue = 'assets/images/game/objects/shape_circle_blue.svg';
-  static const String objShapeCircleYellow = 'assets/images/game/objects/shape_circle_yellow.svg';
-  static const String objShapeCircleGreen = 'assets/images/game/objects/shape_circle_green.svg';
-  static const String objShapeCircleOrange = 'assets/images/game/objects/shape_circle_orange.svg';
-  static const String objShapeRingRed = 'assets/images/game/objects/shape_ring_red.svg';
-  static const String objShapeSquareBlack = 'assets/images/game/objects/shape_square_black.svg';
-  static const String objShapeSquareBlue = 'assets/images/game/objects/shape_square_blue.svg';
-  static const String objShapeSquareSmall = 'assets/images/game/objects/shape_square_small.svg';
-  static const String objShapeTriangleUp = 'assets/images/game/objects/shape_triangle_up.svg';
-  static const String objShapeTriangleDown = 'assets/images/game/objects/shape_triangle_down.svg';
-  static const String objShapeWarning = 'assets/images/game/objects/shape_warning.svg';
+  static const String objShapeCircleRed =
+      'assets/images/game/objects/shape_circle_red.svg';
+  static const String objShapeCircleBlue =
+      'assets/images/game/objects/shape_circle_blue.svg';
+  static const String objShapeCircleYellow =
+      'assets/images/game/objects/shape_circle_yellow.svg';
+  static const String objShapeCircleGreen =
+      'assets/images/game/objects/shape_circle_green.svg';
+  static const String objShapeCircleOrange =
+      'assets/images/game/objects/shape_circle_orange.svg';
+  static const String objShapeRingRed =
+      'assets/images/game/objects/shape_ring_red.svg';
+  static const String objShapeSquareBlack =
+      'assets/images/game/objects/shape_square_black.svg';
+  static const String objShapeSquareBlue =
+      'assets/images/game/objects/shape_square_blue.svg';
+  static const String objShapeSquareSmall =
+      'assets/images/game/objects/shape_square_small.svg';
+  static const String objShapeTriangleUp =
+      'assets/images/game/objects/shape_triangle_up.svg';
+  static const String objShapeTriangleDown =
+      'assets/images/game/objects/shape_triangle_down.svg';
+  static const String objShapeWarning =
+      'assets/images/game/objects/shape_warning.svg';
   static const String objIceCube = 'assets/images/game/objects/ice_cube.svg';
-  static const String objUfoSpaceship = 'assets/images/game/objects/ufo_spaceship.svg';
+  static const String objUfoSpaceship =
+      'assets/images/game/objects/ufo_spaceship.svg';
   static const String objAstronaut = 'assets/images/game/objects/astronaut.svg';
-  static const String objSoccerBall = 'assets/images/game/objects/soccer_ball.svg';
-  static const String objPictureFrame = 'assets/images/game/objects/picture_frame.svg';
-  static const String objRulerTriangle = 'assets/images/game/objects/ruler_triangle.svg';
+  static const String objSoccerBall =
+      'assets/images/game/objects/soccer_ball.svg';
+  static const String objPictureFrame =
+      'assets/images/game/objects/picture_frame.svg';
+  static const String objRulerTriangle =
+      'assets/images/game/objects/ruler_triangle.svg';
   static const String objYoYo = 'assets/images/game/objects/toy_yo-yo.svg';
   static const String objCrayon = 'assets/images/game/objects/toy_crayon.svg';
   static const String objBackpack = 'assets/images/game/objects/backpack.svg';
-  static const String objSkateboard = 'assets/images/game/objects/skateboard.svg';
-  static const String objTeddyBear = 'assets/images/game/objects/teddy_bear.svg';
-  static const String objBasketball = 'assets/images/game/objects/basketball.svg';
+  static const String objSkateboard =
+      'assets/images/game/objects/skateboard.svg';
+  static const String objTeddyBear =
+      'assets/images/game/objects/teddy_bear.svg';
+  static const String objBasketball =
+      'assets/images/game/objects/basketball.svg';
   static const String objToyPlane = 'assets/images/game/objects/toy_plane.svg';
   static const String objRobot = 'assets/images/game/objects/toy_robot.svg';
   static const String objEgyptJar = 'assets/images/game/objects/egypt_jar.svg';
   static const String objScroll = 'assets/images/game/objects/scroll_paper.svg';
-  static const String objStatueMoai = 'assets/images/game/objects/statue_moai.svg';
+  static const String objStatueMoai =
+      'assets/images/game/objects/statue_moai.svg';
   static const String objKaaba = 'assets/images/game/objects/kaaba.svg';
   static const String objPickaxe = 'assets/images/game/objects/pickaxe.svg';
   static const String objCandle = 'assets/images/game/objects/candle.svg';
-  static const String objStaffCane = 'assets/images/game/objects/staff_cane.svg';
+  static const String objStaffCane =
+      'assets/images/game/objects/staff_cane.svg';
   static const String objFairy = 'assets/images/game/objects/fairy.svg';
-  static const String objSatelliteDish = 'assets/images/game/objects/satellite_dish.svg';
+  static const String objSatelliteDish =
+      'assets/images/game/objects/satellite_dish.svg';
   static const String objFlask = 'assets/images/game/objects/flask_green.svg';
   static const String objBattery = 'assets/images/game/objects/battery.svg';
   static const String objTools = 'assets/images/game/objects/tools.svg';
@@ -241,26 +331,45 @@ class AppAssets {
   static const String objDiamond = 'assets/images/game/objects/diamond.svg';
   static const String objKite = 'assets/images/game/objects/kite.svg';
   static const String objCamera = 'assets/images/game/objects/camera.svg';
-  static const String objBeachUmbrella = 'assets/images/game/objects/beach_umbrella.svg';
+  static const String objBeachUmbrella =
+      'assets/images/game/objects/beach_umbrella.svg';
   static const String objShoe = 'assets/images/game/objects/shoe.svg';
-  static const String objAlarmClock = 'assets/images/game/objects/alarm_clock.svg';
+  static const String objAlarmClock =
+      'assets/images/game/objects/alarm_clock.svg';
   static const String objGlasses = 'assets/images/game/objects/glasses.svg';
   static const String objBaby = 'assets/images/game/objects/baby.svg';
-  static const String objBabyBottle = 'assets/images/game/objects/baby_bottle.svg';
+  static const String objBabyBottle =
+      'assets/images/game/objects/baby_bottle.svg';
   static const String objNotebook = 'assets/images/game/objects/notebook.svg';
-  static const String objMagnifyingGlass = 'assets/images/game/objects/magnifying_glass.svg';
+  static const String objMagnifyingGlass =
+      'assets/images/game/objects/magnifying_glass.svg';
   static const String objTractor = 'assets/images/game/objects/obj_tractor.svg';
   static const String objGift = 'assets/images/game/objects/obj_gift.svg';
-  static const String objSailboat = 'assets/images/game/objects/obj_sailboat.svg';
+  static const String objSailboat =
+      'assets/images/game/objects/obj_sailboat.svg';
   static const String objCrane = 'assets/images/game/objects/obj_crane.svg';
   static const String objCruiser = 'assets/images/game/objects/obj_cruiser.svg';
   static const String objSurf = 'assets/images/game/objects/obj_surf.svg';
-  static const String objLightbulb = 'assets/images/game/objects/obj_lightbulb.svg';
+  static const String objLightbulb =
+      'assets/images/game/objects/obj_lightbulb.svg';
   static const String objBell = 'assets/images/game/objects/obj_bell.svg';
-  static const String objMoneyBag = 'assets/images/game/objects/obj_money_bag.svg';
+  static const String objMoneyBag =
+      'assets/images/game/objects/obj_money_bag.svg';
   static const String objCastle = 'assets/images/game/objects/obj_castle.svg';
-  static const String objFerrisWheel = 'assets/images/game/objects/obj_ferris_wheel.svg';
-  static const String objShapeCirclePurple = 'assets/images/game/objects/shape_circle_purple.svg';
+  static const String objFerrisWheel =
+      'assets/images/game/objects/obj_ferris_wheel.svg';
+  static const String objShapeCirclePurple =
+      'assets/images/game/objects/shape_circle_purple.svg';
+  static const String objTruck = 'assets/images/game/objects/obj_truck.svg';
+  static const String objVan = 'assets/images/game/objects/obj_van.svg';
+  static const String objTaxi = 'assets/images/game/objects/obj_taxi.svg';
+  static const String objScooter = 'assets/images/game/objects/obj_scooter.svg';
+  static const String objSkates = 'assets/images/game/objects/obj_skates.svg';
+  static const String objCanoe = 'assets/images/game/objects/obj_canoe.svg';
+  static const String objPaint = 'assets/images/game/objects/obj_paint.svg';
+  static const String objPaintMono =
+      'assets/images/game/objects/obj_paint_mono.svg';
+  static const String objDice = 'assets/images/game/objects/obj_dice.svg';
 
   static const List<String> allAssets = [
     // UI Icons

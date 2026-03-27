@@ -21,7 +21,8 @@ class CountingGameScreen extends ConsumerStatefulWidget {
   ConsumerState<CountingGameScreen> createState() => _CountingGameScreenState();
 }
 
-class _CountingGameScreenState extends ConsumerState<CountingGameScreen> with TickerProviderStateMixin {
+class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
+    with TickerProviderStateMixin {
   final Random _rng = Random();
 
   int _correctAnswer = 0;
@@ -51,18 +52,52 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen> with Ti
   }
 
   final List<String> _objects = [
-    AppAssets.foodApple, AppAssets.uiScoreStar, AppAssets.animalFish, AppAssets.natureFlowerRose,
-    AppAssets.animalButterfly, AppAssets.uiBalloon, AppAssets.foodDonut, AppAssets.animalChick,
-    AppAssets.natureFlowerPink, AppAssets.foodGrapesPurple, AppAssets.animalCaterpillar, AppAssets.objRocket,
-    AppAssets.foodIceCream, AppAssets.objSoccerBall, AppAssets.foodBurger, AppAssets.foodPizza,
-    AppAssets.foodCake, AppAssets.foodCookie, AppAssets.foodWatermelon, AppAssets.foodPineapple,
-    AppAssets.foodKiwi, AppAssets.foodAvocado, AppAssets.foodCorn, AppAssets.foodCarrot,
-    AppAssets.animalLion, AppAssets.animalTiger, AppAssets.animalPanda, AppAssets.animalWolf,
-    AppAssets.animalOwl, AppAssets.animalFrog, AppAssets.animalDragon, AppAssets.objAirplane,
-    AppAssets.objSailboat, AppAssets.objUfoSpaceship, AppAssets.objCastle, AppAssets.objFerrisWheel,
-    AppAssets.objGuitar, AppAssets.objPuzzlePiece, AppAssets.objTeddyBear, AppAssets.objRobot,
-    AppAssets.objLightbulb, AppAssets.objBell, AppAssets.objDiamond, AppAssets.objMoneyBag,
-    AppAssets.objGift, AppAssets.uiCelebrationParty
+    AppAssets.foodApple,
+    AppAssets.uiScoreStar,
+    AppAssets.animalFish,
+    AppAssets.natureFlowerRose,
+    AppAssets.animalButterfly,
+    AppAssets.uiBalloon,
+    AppAssets.foodDonut,
+    AppAssets.animalChick,
+    AppAssets.natureFlowerPink,
+    AppAssets.foodGrapesPurple,
+    AppAssets.animalCaterpillar,
+    AppAssets.objRocket,
+    AppAssets.foodIceCream,
+    AppAssets.objSoccerBall,
+    AppAssets.foodBurger,
+    AppAssets.foodPizza,
+    AppAssets.foodCake,
+    AppAssets.foodCookie,
+    AppAssets.foodWatermelon,
+    AppAssets.foodPineapple,
+    AppAssets.foodKiwi,
+    AppAssets.foodAvocado,
+    AppAssets.foodCorn,
+    AppAssets.foodCarrot,
+    AppAssets.animalLion,
+    AppAssets.animalTiger,
+    AppAssets.animalPanda,
+    AppAssets.animalWolf,
+    AppAssets.animalOwl,
+    AppAssets.animalFrog,
+    AppAssets.animalDragon,
+    AppAssets.objAirplane,
+    AppAssets.objSailboat,
+    AppAssets.objUfoSpaceship,
+    AppAssets.objCastle,
+    AppAssets.objFerrisWheel,
+    AppAssets.objGuitar,
+    AppAssets.objPuzzlePiece,
+    AppAssets.objTeddyBear,
+    AppAssets.objRobot,
+    AppAssets.objLightbulb,
+    AppAssets.objBell,
+    AppAssets.objDiamond,
+    AppAssets.objMoneyBag,
+    AppAssets.objGift,
+    AppAssets.uiCelebrationParty,
   ];
 
   @override
@@ -104,7 +139,9 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen> with Ti
     final Set<int> opts = {_correctAnswer};
     while (opts.length < _optionCount) {
       int wrong = _correctAnswer + _rng.nextInt(7) - 3;
-      if (wrong >= 1 && wrong <= max + 2 && wrong != _correctAnswer) opts.add(wrong);
+      if (wrong >= 1 && wrong <= max + 2 && wrong != _correctAnswer) {
+        opts.add(wrong);
+      }
     }
     _options = opts.toList()..shuffle(_rng);
     _answered = false;
@@ -117,16 +154,25 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen> with Ti
     _timer?.cancel();
     _timeLeft = _timeLimit;
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
-      if (!mounted) { t.cancel(); return; }
+      if (!mounted) {
+        t.cancel();
+        return;
+      }
       if (_isPaused) return;
       setState(() => _timeLeft--);
-      if (_timeLeft <= 0) { t.cancel(); _onTimeUp(); }
+      if (_timeLeft <= 0) {
+        t.cancel();
+        _onTimeUp();
+      }
     });
   }
 
   void _onTimeUp() {
     if (_answered) return;
-    setState(() { _answered = true; _multiplier = 1; });
+    setState(() {
+      _answered = true;
+      _multiplier = 1;
+    });
     _triggerError();
     if (_lives > 0) Future.delayed(const Duration(milliseconds: 700), _next);
   }
@@ -160,7 +206,7 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen> with Ti
       }
     });
     if (_lives > 0 || answer == _correctAnswer) {
-       Future.delayed(const Duration(milliseconds: 900), _next);
+      Future.delayed(const Duration(milliseconds: 900), _next);
     }
   }
 
@@ -182,16 +228,22 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen> with Ti
     if (!isMultiplayer) {
       final currentProfile = ref.read(activeProfileProvider);
       if (currentProfile != null) {
-        ref.read(profilesProvider.notifier).updateScore(currentProfile.id, _sessionScore);
+        ref
+            .read(profilesProvider.notifier)
+            .updateScore(currentProfile.id, _sessionScore);
       }
     } else {
       final currentTurn = ref.read(currentPlayerTurnProvider);
       if (currentTurn == 0) {
         ref.read(player1ScoreProvider.notifier).state = _sessionScore;
-        ref.read(profilesProvider.notifier).updateScore(profiles[0].id, _sessionScore);
+        ref
+            .read(profilesProvider.notifier)
+            .updateScore(profiles[0].id, _sessionScore);
       } else {
         ref.read(player2ScoreProvider.notifier).state = _sessionScore;
-        ref.read(profilesProvider.notifier).updateScore(profiles[1].id, _sessionScore);
+        ref
+            .read(profilesProvider.notifier)
+            .updateScore(profiles[1].id, _sessionScore);
       }
     }
   }
@@ -202,7 +254,10 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen> with Ti
       context: context,
       level: widget.level,
       score: _sessionScore,
-      onRestart: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const CountingGameScreen(level: 1))),
+      onRestart: () => Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+              builder: (_) => const CountingGameScreen(level: 1))),
       onMenu: () => Navigator.pop(context),
     );
   }
@@ -218,46 +273,56 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen> with Ti
       if (!mounted) return;
       setState(() => _celebrating = false);
       if (!isMultiplayer) {
-         GameNotification.showLevelComplete(
-            context: context,
-            level: widget.level,
-            score: _sessionScore,
-            hasNextLevel: widget.level < 10,
-            onMenu: () => Navigator.pop(context),
-            onNextLevel: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => CountingGameScreen(level: widget.level + 1))),
-          );
+        GameNotification.showLevelComplete(
+          context: context,
+          level: widget.level,
+          score: _sessionScore,
+          hasNextLevel: widget.level < 10,
+          onMenu: () => Navigator.pop(context),
+          onNextLevel: () => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => CountingGameScreen(level: widget.level + 1))),
+        );
       } else {
         if (currentTurn == 0) {
-           GameNotification.showTurnChange(
-              context: context,
-              p1Name: profiles[0].name,
-              sessionScore: _sessionScore,
-              p2Name: profiles[1].name,
-              p2AvatarPath: profiles[1].localAvatarPath,
-              p2AvatarUrl: profiles[1].avatarUrl,
-              onNextTurn: () {
-                ref.read(currentPlayerTurnProvider.notifier).state = 1;
-                Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => CountingGameScreen(level: widget.level)));
-              },
-            );
+          GameNotification.showTurnChange(
+            context: context,
+            p1Name: profiles[0].name,
+            sessionScore: _sessionScore,
+            p2Name: profiles[1].name,
+            p2AvatarPath: profiles[1].localAvatarPath,
+            p2AvatarUrl: profiles[1].avatarUrl,
+            onNextTurn: () {
+              ref.read(currentPlayerTurnProvider.notifier).state = 1;
+              Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) => CountingGameScreen(level: widget.level)));
+            },
+          );
         } else {
-           int p1Score = ref.read(player1ScoreProvider);
-           GameNotification.showWinner(
-              context: context,
-              p1Name: profiles[0].name,
-              p1Score: p1Score,
-              p2Name: profiles[1].name,
-              p2Score: _sessionScore,
-              level: widget.level,
-              hasNextLevel: widget.level < 10,
-              onMenu: () => Navigator.pop(context),
-              onNextLevel: () {
-                ref.read(currentPlayerTurnProvider.notifier).state = 0;
-                ref.read(player1ScoreProvider.notifier).state = 0;
-                ref.read(player2ScoreProvider.notifier).state = 0;
-                Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => CountingGameScreen(level: widget.level + 1)));
-              },
-            );
+          int p1Score = ref.read(player1ScoreProvider);
+          GameNotification.showWinner(
+            context: context,
+            p1Name: profiles[0].name,
+            p1Score: p1Score,
+            p2Name: profiles[1].name,
+            p2Score: _sessionScore,
+            level: widget.level,
+            hasNextLevel: widget.level < 10,
+            onMenu: () => Navigator.pop(context),
+            onNextLevel: () {
+              ref.read(currentPlayerTurnProvider.notifier).state = 0;
+              ref.read(player1ScoreProvider.notifier).state = 0;
+              ref.read(player2ScoreProvider.notifier).state = 0;
+              Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) =>
+                          CountingGameScreen(level: widget.level + 1)));
+            },
+          );
         }
       }
     });
@@ -268,7 +333,7 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen> with Ti
     final isMultiplayer = ref.watch(isMultiplayerModeProvider);
     final profiles = ref.watch(profilesProvider);
     final currentTurn = ref.watch(currentPlayerTurnProvider);
-    final currentProfile = isMultiplayer 
+    final currentProfile = isMultiplayer
         ? (profiles.isNotEmpty ? profiles[currentTurn] : null)
         : ref.watch(activeProfileProvider);
 
@@ -286,110 +351,134 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen> with Ti
         child: Scaffold(
           backgroundColor: Colors.blue.shade50,
           appBar: AppBar(
-            title: Text(isMultiplayer ? 'Cuenta y Gana – Turno de ${currentProfile?.name ?? ''}' : 'Cuenta y Gana – Nivel ${widget.level}'),
-            backgroundColor: isMultiplayer ? Colors.deepPurpleAccent : Colors.blue.shade400,
+            title: Text(isMultiplayer
+                ? 'Cuenta y Gana – Turno de ${currentProfile?.name ?? ''}'
+                : 'Cuenta y Gana – Nivel ${widget.level}'),
+            backgroundColor:
+                isMultiplayer ? Colors.deepPurpleAccent : Colors.blue.shade400,
             foregroundColor: Colors.white,
             leading: IconButton(
               icon: const Icon(Icons.arrow_back),
               onPressed: () async {
-                final shouldPop = await GameNotification.showExitConfirmation(context);
+                final shouldPop =
+                    await GameNotification.showExitConfirmation(context);
                 if (shouldPop && context.mounted) Navigator.of(context).pop();
               },
             ),
             actions: [
-              AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
+              AnimatedMultiplierBadge(
+                  multiplier: _multiplier, controller: _multiplierController),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {
-                  if (!_celebrating && _lives > 0) setState(() => _isPaused = true);
+                  if (!_celebrating && _lives > 0) {
+                    setState(() => _isPaused = true);
+                  }
                 },
               ),
               const SizedBox(width: 8),
             ],
           ),
           body: Stack(
-          children: [
-            SafeArea(
-              child: Column(
-                children: [
-                  GameTopBar(
-                    timeLeft: _timeLeft,
-                    lives: _lives,
-                    score: _sessionScore,
-                    hasTimer: _hasTimer,
-                    currentLevel: widget.level,
-                  ),
-                  const SizedBox(height: 16),
-                  const Text('¿Cuántos hay?', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 12),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: LayoutBuilder(
-                        builder: (ctx, constraints) {
-                          int cols = _correctAnswer <= 5 ? 5 : (_correctAnswer <= 10 ? 5 : 7);
-                          double itemSize = (constraints.maxWidth - (cols - 1) * 6) / cols;
-                          itemSize = itemSize.clamp(30.0, 60.0);
-                          return Wrap(
-                            spacing: 6, runSpacing: 6,
-                            alignment: WrapAlignment.center,
-                            children: List.generate(_correctAnswer, (_) => SizedBox(
-                              width: itemSize, height: itemSize,
-                              child: SvgPicture.asset(_assetPath),
-                            )),
-                          );
-                        },
+            children: [
+              SafeArea(
+                child: Column(
+                  children: [
+                    GameTopBar(
+                      timeLeft: _timeLeft,
+                      lives: _lives,
+                      score: _sessionScore,
+                      hasTimer: _hasTimer,
+                      currentLevel: widget.level,
+                    ),
+                    const SizedBox(height: 16),
+                    const Text('¿Cuántos hay?',
+                        style: TextStyle(
+                            fontSize: 26, fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 12),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: LayoutBuilder(
+                          builder: (ctx, constraints) {
+                            int cols = _correctAnswer <= 5
+                                ? 5
+                                : (_correctAnswer <= 10 ? 5 : 7);
+                            double itemSize =
+                                (constraints.maxWidth - (cols - 1) * 6) / cols;
+                            itemSize = itemSize.clamp(30.0, 60.0);
+                            return Wrap(
+                              spacing: 6,
+                              runSpacing: 6,
+                              alignment: WrapAlignment.center,
+                              children: List.generate(
+                                  _correctAnswer,
+                                  (_) => SizedBox(
+                                        width: itemSize,
+                                        height: itemSize,
+                                        child: SvgPicture.asset(_assetPath),
+                                      )),
+                            );
+                          },
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: _options.map((opt) {
-                        Color btnColor;
-                        if (!_answered) {
-                          btnColor = Colors.white;
-                        } else if (opt == _correctAnswer) {
-                          btnColor = Colors.green.shade300;
-                        } else if (opt == _selectedAnswer) {
-                          btnColor = Colors.red.shade300;
-                        } else {
-                          btnColor = Colors.white;
-                        }
-                        return Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 6.0),
-                            child: ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: btnColor,
-                                padding: const EdgeInsets.symmetric(vertical: 18),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                                elevation: 4,
+                    const SizedBox(height: 16),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20.0, vertical: 16),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: _options.map((opt) {
+                          Color btnColor;
+                          if (!_answered) {
+                            btnColor = Colors.white;
+                          } else if (opt == _correctAnswer) {
+                            btnColor = Colors.green.shade300;
+                          } else if (opt == _selectedAnswer) {
+                            btnColor = Colors.red.shade300;
+                          } else {
+                            btnColor = Colors.white;
+                          }
+                          return Expanded(
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 6.0),
+                              child: ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: btnColor,
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 18),
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(16)),
+                                  elevation: 4,
+                                ),
+                                onPressed: () => _onAnswer(opt),
+                                child: Text('$opt',
+                                    style: const TextStyle(
+                                        fontSize: 28,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black87)),
                               ),
-                              onPressed: () => _onAnswer(opt),
-                              child: Text('$opt', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Colors.black87)),
                             ),
-                          ),
-                        );
-                      }).toList(),
+                          );
+                        }).toList(),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            if (_errorCount > 0)
-              FailureFlash(key: ValueKey('cn_fail_$_errorCount')),
-            PauseOverlay(
-              isPaused: _isPaused,
-              onResume: () => setState(() => _isPaused = false),
-              onMenu: () => Navigator.pop(context),
-            ),
-          ],
+              if (_errorCount > 0)
+                FailureFlash(key: ValueKey('cn_fail_$_errorCount')),
+              PauseOverlay(
+                isPaused: _isPaused,
+                onResume: () => setState(() => _isPaused = false),
+                onMenu: () => Navigator.pop(context),
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-   );
+    );
   }
 }

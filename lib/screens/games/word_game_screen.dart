@@ -27,44 +27,106 @@ class WordGameScreen extends ConsumerStatefulWidget {
   ConsumerState<WordGameScreen> createState() => _WordGameScreenState();
 }
 
-class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProviderStateMixin {
+class _WordGameScreenState extends ConsumerState<WordGameScreen>
+    with TickerProviderStateMixin {
   final Random _rng = Random();
 
   static const List<_WordEntry> _pool = [
-    _WordEntry(AppAssets.animalCat, 'GATO'), _WordEntry(AppAssets.animalDog, 'PERRO'), _WordEntry(AppAssets.foodApple, 'MANZANA'),
-    _WordEntry(AppAssets.natureSun, 'SOL'), _WordEntry(AppAssets.natureMoon, 'LUNA'), _WordEntry(AppAssets.animalFrog, 'RANA'),
-    _WordEntry(AppAssets.animalChicken, 'POLLO'), _WordEntry(AppAssets.animalCow, 'VACA'), _WordEntry(AppAssets.animalButterfly, 'MARIPOSA'),
-    _WordEntry(AppAssets.animalFish, 'PEZ'), _WordEntry(AppAssets.animalButterfly, 'MARIPOSA'), _WordEntry(AppAssets.animalElephant, 'ELEFANTE'),
-    _WordEntry(AppAssets.foodGrapes, 'UVAS'), _WordEntry(AppAssets.objTrain, 'TREN'), _WordEntry(AppAssets.uiBalloon, 'GLOBO'),
-    _WordEntry(AppAssets.natureRainbow, 'ARCOIRIS'), _WordEntry(AppAssets.natureHouse, 'CASA'), _WordEntry(AppAssets.uiScoreStar, 'ESTRELLA'),
-    _WordEntry(AppAssets.objGuitar, 'GUITARRA'), _WordEntry(AppAssets.foodStrawberry, 'FRESA'), _WordEntry(AppAssets.animalGiraffe, 'JIRAFA'),
-    _WordEntry(AppAssets.animalZebra, 'CEBRA'), _WordEntry(AppAssets.animalLion, 'LEON'), _WordEntry(AppAssets.animalBear, 'OSO'),
-    _WordEntry(AppAssets.animalEagle, 'AGUILA'), _WordEntry(AppAssets.natureOceanWave, 'OCEANO'), _WordEntry(AppAssets.objSaxophone, 'TROMPETA'),
-    _WordEntry(AppAssets.natureMountain, 'MONTANA'), _WordEntry(AppAssets.animalPenguin, 'PINGÜINO'), _WordEntry(AppAssets.animalCrocodile, 'COCODRILO'),
-    _WordEntry(AppAssets.animalPenguin, 'PINGÜINO'), _WordEntry(AppAssets.animalTurtle, 'TORTUGA'), _WordEntry(AppAssets.animalCamel, 'CAMELLO'),
-    _WordEntry(AppAssets.animalDolphin, 'DELFIN'), _WordEntry(AppAssets.animalWhale, 'BALLENA'), _WordEntry(AppAssets.animalShark, 'TIBURON'),
-    _WordEntry(AppAssets.animalCrab, 'CANGREJO'), _WordEntry(AppAssets.animalCrab, 'LANGOSTA'), _WordEntry(AppAssets.animalOctopus, 'PULPO'),
-    _WordEntry(AppAssets.animalOwl, 'BUHO'), _WordEntry(AppAssets.animalSquirrel, 'ARDILLA'), _WordEntry(AppAssets.animalRabbit, 'CONEJO'),
-    _WordEntry(AppAssets.animalBat, 'MURCIELAGO'), _WordEntry(AppAssets.animalBee, 'ABEJA'), _WordEntry(AppAssets.animalSpider, 'ARAÑA'),
-    _WordEntry(AppAssets.animalAnt, 'HORMIGA'), _WordEntry(AppAssets.animalAnt, 'GRILLO'), _WordEntry(AppAssets.animalSnake, 'LAGARTIJA'),
-    _WordEntry(AppAssets.animalSnake, 'SERPIENTE'), _WordEntry(AppAssets.animalUnicorn, 'UNICORNIO'), _WordEntry(AppAssets.animalDragon, 'DRAGON'),
-    _WordEntry(AppAssets.objBicycle, 'BICICLETA'), _WordEntry(AppAssets.objFireTruck, 'FURGONETA'),
-    _WordEntry(AppAssets.objRocket, 'COHETE'), _WordEntry(AppAssets.objAirplane, 'CRUCERO'), _WordEntry(AppAssets.objAirplane, 'AVION'),
-    _WordEntry(AppAssets.objBicycle, 'TAXI'), _WordEntry(AppAssets.objFireTruck, 'BOMBEROS'), _WordEntry(AppAssets.objAmbulance, 'AMBULANCIA'),
-    _WordEntry(AppAssets.objTrain, 'CAMION'), _WordEntry(AppAssets.objTrain, 'TRACTOR'), _WordEntry(AppAssets.objBicycle, 'PATINETE'),
-    _WordEntry(AppAssets.objBicycle, 'PATINES'), _WordEntry(AppAssets.objAirplane, 'CANOA'),
+    _WordEntry(AppAssets.animalCat, 'GATO'),
+    _WordEntry(AppAssets.animalDog, 'PERRO'),
+    _WordEntry(AppAssets.foodApple, 'MANZANA'),
+    _WordEntry(AppAssets.natureSun, 'SOL'),
+    _WordEntry(AppAssets.natureMoon, 'LUNA'),
+    _WordEntry(AppAssets.animalFrog, 'RANA'),
+    _WordEntry(AppAssets.animalChicken, 'POLLO'),
+    _WordEntry(AppAssets.animalCow, 'VACA'),
+    _WordEntry(AppAssets.animalButterfly, 'MARIPOSA'),
+    _WordEntry(AppAssets.animalFish, 'PEZ'),
+    _WordEntry(AppAssets.animalElephant, 'ELEFANTE'),
+    _WordEntry(AppAssets.foodGrapes, 'UVAS'),
+    _WordEntry(AppAssets.objTrain, 'TREN'),
+    _WordEntry(AppAssets.uiBalloon, 'GLOBO'),
+    _WordEntry(AppAssets.natureRainbow, 'ARCOIRIS'),
+    _WordEntry(AppAssets.natureHouse, 'CASA'),
+    _WordEntry(AppAssets.uiScoreStar, 'ESTRELLA'),
+    _WordEntry(AppAssets.objGuitar, 'GUITARRA'),
+    _WordEntry(AppAssets.foodStrawberry, 'FRESA'),
+    _WordEntry(AppAssets.animalGiraffe, 'JIRAFA'),
+    _WordEntry(AppAssets.animalZebra, 'CEBRA'),
+    _WordEntry(AppAssets.animalLion, 'LEON'),
+    _WordEntry(AppAssets.animalBear, 'OSO'),
+    _WordEntry(AppAssets.animalEagle, 'AGUILA'),
+    _WordEntry(AppAssets.natureOceanWave, 'OCEANO'),
+    _WordEntry(AppAssets.objTrumpet, 'TROMPETA'),
+    _WordEntry(AppAssets.natureMountain, 'MONTANA'),
+    _WordEntry(AppAssets.animalPenguin, 'PINGÜINO'),
+    _WordEntry(AppAssets.animalCrocodile, 'COCODRILO'),
+    _WordEntry(AppAssets.animalTurtle, 'TORTUGA'),
+    _WordEntry(AppAssets.animalCamel, 'CAMELLO'),
+    _WordEntry(AppAssets.animalDolphin, 'DELFIN'),
+    _WordEntry(AppAssets.animalWhale, 'BALLENA'),
+    _WordEntry(AppAssets.animalShark, 'TIBURON'),
+    _WordEntry(AppAssets.animalCrab, 'CANGREJO'),
+    _WordEntry(AppAssets.animalLobster, 'LANGOSTA'),
+    _WordEntry(AppAssets.animalOctopus, 'PULPO'),
+    _WordEntry(AppAssets.animalOwl, 'BUHO'),
+    _WordEntry(AppAssets.animalSquirrel, 'ARDILLA'),
+    _WordEntry(AppAssets.animalRabbit, 'CONEJO'),
+    _WordEntry(AppAssets.animalBat, 'MURCIELAGO'),
+    _WordEntry(AppAssets.animalBee, 'ABEJA'),
+    _WordEntry(AppAssets.animalSpider, 'ARAÑA'),
+    _WordEntry(AppAssets.animalAnt, 'HORMIGA'),
+    _WordEntry(AppAssets.animalCricket, 'GRILLO'),
+    _WordEntry(AppAssets.animalLizard, 'LAGARTIJA'),
+    _WordEntry(AppAssets.animalSnake, 'SERPIENTE'),
+    _WordEntry(AppAssets.animalUnicorn, 'UNICORNIO'),
+    _WordEntry(AppAssets.animalDragon, 'DRAGON'),
+    _WordEntry(AppAssets.objBicycle, 'BICICLETA'),
+    _WordEntry(AppAssets.objVan, 'FURGONETA'),
+    _WordEntry(AppAssets.objRocket, 'COHETE'),
+    _WordEntry(AppAssets.objCruiser, 'CRUCERO'),
+    _WordEntry(AppAssets.objAirplane, 'AVION'),
+    _WordEntry(AppAssets.objTaxi, 'TAXI'),
+    _WordEntry(AppAssets.objFireTruck, 'BOMBEROS'),
+    _WordEntry(AppAssets.objAmbulance, 'AMBULANCIA'),
+    _WordEntry(AppAssets.objTruck, 'CAMION'),
+    _WordEntry(AppAssets.objTractor, 'TRACTOR'),
+    _WordEntry(AppAssets.objScooter, 'PATINETE'),
+    _WordEntry(AppAssets.objSkates, 'PATINES'),
+    _WordEntry(AppAssets.objCanoe, 'CANOA'),
     _WordEntry(AppAssets.objTestTube, 'PROBETA'),
-    _WordEntry(AppAssets.objPiano, 'PINTURA'), _WordEntry(AppAssets.objPiano, 'PIANO'),
-    _WordEntry(AppAssets.objViolin, 'VIOLIN'), _WordEntry(AppAssets.objDrum, 'TAMBOR'), _WordEntry(AppAssets.objSaxophone, 'SAXOFON'),
-    _WordEntry(AppAssets.objGamepad, 'DADOS'), _WordEntry(AppAssets.objPuzzlePiece, 'PUZZLE'), _WordEntry(AppAssets.objGamepad, 'CONSOLA'),
-    _WordEntry(AppAssets.foodBurger, 'HAMBURGUESA'), _WordEntry(AppAssets.foodPizza, 'PIZZA'), _WordEntry(AppAssets.foodFries, 'PATATAS'),
-    _WordEntry(AppAssets.foodDonut, 'DONA'), _WordEntry(AppAssets.foodIceCream, 'HELADO'), _WordEntry(AppAssets.foodCake, 'PASTEL'),
-    _WordEntry(AppAssets.foodCookie, 'GALLETA'), _WordEntry(AppAssets.foodChocolate, 'CHOCOLATE'), _WordEntry(AppAssets.foodBroccoli, 'BROCOLI'),
-    _WordEntry(AppAssets.foodCorn, 'MAIZ'), _WordEntry(AppAssets.foodCarrot, 'ZANAHORIA'), _WordEntry(AppAssets.foodTomato, 'TOMATE'),
-    _WordEntry(AppAssets.foodPear, 'PATATA'), _WordEntry(AppAssets.foodPeach, 'BERENJENA'), _WordEntry(AppAssets.foodAvocado, 'AGUACATE'),
-    _WordEntry(AppAssets.foodPineapple, 'PIÑA'), _WordEntry(AppAssets.foodCoconut, 'COCO'), _WordEntry(AppAssets.foodLemon, 'LIMON'),
-    _WordEntry(AppAssets.foodCherry, 'CEREZA'), _WordEntry(AppAssets.foodPeach, 'MELOCOTON'), _WordEntry(AppAssets.foodPear, 'PERA'),
-    _WordEntry(AppAssets.foodKiwi, 'KIWI'), _WordEntry(AppAssets.foodWatermelon, 'SANDIA'), _WordEntry(AppAssets.foodCorn, 'HONGO'),
+    _WordEntry(AppAssets.objPaint, 'PINTURA'),
+    _WordEntry(AppAssets.objPiano, 'PIANO'),
+    _WordEntry(AppAssets.objViolin, 'VIOLIN'),
+    _WordEntry(AppAssets.objDrum, 'TAMBOR'),
+    _WordEntry(AppAssets.objSaxophone, 'SAXOFON'),
+    _WordEntry(AppAssets.objDice, 'DADOS'),
+    _WordEntry(AppAssets.objPuzzlePiece, 'PUZZLE'),
+    _WordEntry(AppAssets.objGamepad, 'CONSOLA'),
+    _WordEntry(AppAssets.foodBurger, 'HAMBURGUESA'),
+    _WordEntry(AppAssets.foodPizza, 'PIZZA'),
+    _WordEntry(AppAssets.foodFries, 'PATATAS'),
+    _WordEntry(AppAssets.foodDonut, 'DONA'),
+    _WordEntry(AppAssets.foodIceCream, 'HELADO'),
+    _WordEntry(AppAssets.foodCake, 'PASTEL'),
+    _WordEntry(AppAssets.foodCookie, 'GALLETA'),
+    _WordEntry(AppAssets.foodChocolate, 'CHOCOLATE'),
+    _WordEntry(AppAssets.foodBroccoli, 'BROCOLI'),
+    _WordEntry(AppAssets.foodCorn, 'MAIZ'),
+    _WordEntry(AppAssets.foodCarrot, 'ZANAHORIA'),
+    _WordEntry(AppAssets.foodTomato, 'TOMATE'),
+    _WordEntry(AppAssets.foodPotato, 'PATATA'),
+    _WordEntry(AppAssets.foodEggplant, 'BERENJENA'),
+    _WordEntry(AppAssets.foodAvocado, 'AGUACATE'),
+    _WordEntry(AppAssets.foodPineapple, 'PIÑA'),
+    _WordEntry(AppAssets.foodCoconut, 'COCO'),
+    _WordEntry(AppAssets.foodLemon, 'LIMON'),
+    _WordEntry(AppAssets.foodCherry, 'CEREZA'),
+    _WordEntry(AppAssets.foodPeach, 'MELOCOTON'),
+    _WordEntry(AppAssets.foodPear, 'PERA'),
+    _WordEntry(AppAssets.foodKiwi, 'KIWI'),
+    _WordEntry(AppAssets.foodWatermelon, 'SANDIA'),
+    _WordEntry(AppAssets.natureMushroom, 'HONGO'),
   ];
 
   int get _minWordLength {
@@ -103,8 +165,10 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
   // State
   late _WordEntry _currentEntry;
   late List<int> _missingIndices; // indices in word that are missing
-  late List<String?> _userAnswers; // what user has filled per missing slot (null = empty)
+  late List<String?>
+      _userAnswers; // what user has filled per missing slot (null = empty)
   late List<String> _letterOptions;
+  int _selectedSlotIndex = 0; // The slot currently being filled
 
   int _sessionScore = 0;
   int _multiplier = 1;
@@ -113,7 +177,8 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
   int _questionsAnswered = 0;
   static const int _totalQuestions = 8;
 
-  bool _submitted = false; // true after user has filled all slots and result is shown
+  bool _submitted =
+      false; // true after user has filled all slots and result is shown
   bool _celebrating = false;
   bool _isPaused = false;
 
@@ -141,13 +206,15 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
   }
 
   void _generateQuestion({bool isNext = false}) {
-    final eligible = _pool.where((e) => e.word.length >= _minWordLength).toList();
+    final eligible =
+        _pool.where((e) => e.word.length >= _minWordLength).toList();
     _currentEntry = eligible[_rng.nextInt(eligible.length)];
     final word = _currentEntry.word;
 
     List<int> indices = List.generate(word.length, (i) => i)..shuffle(_rng);
     _missingIndices = indices.take(_missingCount).toList();
     _userAnswers = List.filled(_missingCount, null);
+    _selectedSlotIndex = 0;
     _submitted = false;
     _buildLetterOptions();
     if (_hasTimer) _startTimer(isNextQuestion: isNext);
@@ -163,7 +230,9 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
         t.cancel();
         return;
       }
-      if (_isPaused) return;
+      if (_isPaused) {
+        return;
+      }
 
       setState(() {
         if (_timeLeft > 0) _timeLeft--;
@@ -176,7 +245,9 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
   }
 
   void _onTimeUp() {
-    if (_submitted) return;
+    if (_submitted) {
+      return;
+    }
     setState(() {
       _submitted = true;
       _multiplier = 1;
@@ -211,11 +282,15 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
 
   void _onLetterTap(String letter) {
     if (_submitted || _isPaused) return;
-    final slot = _firstEmptySlot;
-    if (slot == null) return; // Already full
 
     setState(() {
-      _userAnswers[slot] = letter;
+      _userAnswers[_selectedSlotIndex] = letter;
+
+      // Move to next empty slot automatically
+      int? nextEmpty = _firstEmptySlot;
+      if (nextEmpty != null) {
+        _selectedSlotIndex = nextEmpty;
+      }
     });
 
     // If all slots filled, evaluate
@@ -238,13 +313,23 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
   }
 
   void _onClearLast() {
-    if (_submitted || _isPaused) return;
-    for (int i = _userAnswers.length - 1; i >= 0; i--) {
-      if (_userAnswers[i] != null) {
-        setState(() => _userAnswers[i] = null);
-        return;
-      }
+    if (_submitted || _isPaused) {
+      return;
     }
+
+    setState(() {
+      // Clear current slot if not null, otherwise clear previous
+      if (_userAnswers[_selectedSlotIndex] != null) {
+        _userAnswers[_selectedSlotIndex] = null;
+      } else {
+        // Find previous non-null or just previous slot
+        int prev = _selectedSlotIndex - 1;
+        if (prev >= 0) {
+          _userAnswers[prev] = null;
+          _selectedSlotIndex = prev;
+        }
+      }
+    });
   }
 
   void _evaluate() {
@@ -299,16 +384,22 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
     if (!isMultiplayer) {
       final currentProfile = ref.read(activeProfileProvider);
       if (currentProfile != null) {
-        ref.read(profilesProvider.notifier).updateScore(currentProfile.id, _sessionScore);
+        ref
+            .read(profilesProvider.notifier)
+            .updateScore(currentProfile.id, _sessionScore);
       }
     } else {
       final currentTurn = ref.read(currentPlayerTurnProvider);
       if (currentTurn == 0) {
         ref.read(player1ScoreProvider.notifier).state = _sessionScore;
-        ref.read(profilesProvider.notifier).updateScore(profiles[0].id, _sessionScore);
+        ref
+            .read(profilesProvider.notifier)
+            .updateScore(profiles[0].id, _sessionScore);
       } else {
         ref.read(player2ScoreProvider.notifier).state = _sessionScore;
-        ref.read(profilesProvider.notifier).updateScore(profiles[1].id, _sessionScore);
+        ref
+            .read(profilesProvider.notifier)
+            .updateScore(profiles[1].id, _sessionScore);
       }
     }
   }
@@ -320,7 +411,10 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
       context: context,
       level: widget.level,
       score: _sessionScore,
-      onRestart: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => WordGameScreen(level: widget.level))),
+      onRestart: () => Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+              builder: (_) => WordGameScreen(level: widget.level))),
       onMenu: () => Navigator.pop(context),
     );
   }
@@ -346,7 +440,8 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
           onMenu: () => Navigator.pop(context),
           onNextLevel: () => Navigator.pushReplacement(
               context,
-              MaterialPageRoute(builder: (_) => WordGameScreen(level: widget.level + 1))),
+              MaterialPageRoute(
+                  builder: (_) => WordGameScreen(level: widget.level + 1))),
         );
       } else {
         if (currentTurn == 0) {
@@ -361,7 +456,8 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
               ref.read(currentPlayerTurnProvider.notifier).state = 1;
               Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(builder: (_) => WordGameScreen(level: widget.level)));
+                  MaterialPageRoute(
+                      builder: (_) => WordGameScreen(level: widget.level)));
             },
           );
         } else {
@@ -381,7 +477,8 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
               ref.read(player2ScoreProvider.notifier).state = 0;
               Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(builder: (_) => WordGameScreen(level: widget.level + 1)));
+                  MaterialPageRoute(
+                      builder: (_) => WordGameScreen(level: widget.level + 1)));
             },
           );
         }
@@ -417,8 +514,10 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
               } else if (_submitted) {
                 final isCorrect = filled == word[i];
                 display = filled;
-                boxColor = isCorrect ? Colors.green.shade200 : Colors.red.shade200;
-                textColor = isCorrect ? Colors.green.shade900 : Colors.red.shade900;
+                boxColor =
+                    isCorrect ? Colors.green.shade200 : Colors.red.shade200;
+                textColor =
+                    isCorrect ? Colors.green.shade900 : Colors.red.shade900;
               } else {
                 display = filled;
                 boxColor = Colors.blue.shade100;
@@ -426,28 +525,48 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
               }
             }
 
-            return Container(
-              margin: const EdgeInsets.symmetric(horizontal: 4),
-              width: 44,
-              height: 54,
-              decoration: BoxDecoration(
-                color: boxColor,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: isMissing ? (boxColor != Colors.white ? Colors.blue.shade300 : Colors.grey.shade400) : Colors.grey.shade300,
-                  width: 2,
+            return GestureDetector(
+              onTap: !isMissing || _submitted
+                  ? null
+                  : () {
+                      setState(() {
+                        _selectedSlotIndex = missingSlot;
+                      });
+                    },
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 4),
+                width: 44,
+                height: 54,
+                decoration: BoxDecoration(
+                  color: isMissing && missingSlot == _selectedSlotIndex
+                      ? Colors.orange.shade50
+                      : boxColor,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: isMissing
+                        ? (missingSlot == _selectedSlotIndex
+                            ? Colors.orange.shade400
+                            : (boxColor != Colors.white
+                                ? Colors.blue.shade300
+                                : Colors.grey.shade400))
+                        : Colors.grey.shade300,
+                    width: isMissing && missingSlot == _selectedSlotIndex ? 3 : 2,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                        color: Colors.black.withAlpha(10),
+                        blurRadius: 4,
+                        offset: const Offset(0, 2)),
+                  ],
                 ),
-                boxShadow: [
-                  BoxShadow(color: Colors.black.withAlpha(10), blurRadius: 4, offset: const Offset(0, 2)),
-                ],
-              ),
-              child: Center(
-                child: Text(
-                  display,
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: textColor,
+                child: Center(
+                  child: Text(
+                    display,
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: textColor,
+                    ),
                   ),
                 ),
               ),
@@ -489,136 +608,148 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> with TickerProv
             leading: IconButton(
               icon: const Icon(Icons.arrow_back),
               onPressed: () async {
-                final shouldPop = await GameNotification.showExitConfirmation(context);
+                final shouldPop =
+                    await GameNotification.showExitConfirmation(context);
                 if (shouldPop && context.mounted) Navigator.of(context).pop();
               },
             ),
             actions: [
-            AnimatedMultiplierBadge(
-                multiplier: _multiplier, controller: _multiplierController),
-            IconButton(
-              icon: const Icon(Icons.pause, size: 28),
-              onPressed: () {
-                if (!_celebrating && _lives > 0) {
-                  setState(() => _isPaused = true);
-                }
-              },
-            ),
-            const SizedBox(width: 8),
-          ],
-        ),
-        body: Stack(
-          children: [
-            SafeArea(
-              child: Column(
-                children: [
-                  GameTopBar(
-                    timeLeft: _timeLeft,
-                    bonusSeconds: _bonusSeconds,
-                    bonusTriggerKey: _bonusTriggerKey,
-                    lives: _lives,
-                    score: _sessionScore,
-                    hasTimer: _hasTimer && !_submitted,
-                    currentLevel: widget.level,
-                  ),
-                  const SizedBox(height: 8),
-                  Text('Pregunta ${_questionsAnswered + 1} de $_totalQuestions',
-                      style: const TextStyle(fontSize: 14, color: Colors.black54)),
-                  const Spacer(),
-                  SvgPicture.asset(_currentEntry.assetPath, height: 120),
-                  const SizedBox(height: 14),
-                  const Text('¿Cuáles letras faltan?',
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 4),
-                  if (_missingCount > 1)
-                    const Text('Selecciona las letras en cualquier orden',
-                        style: TextStyle(fontSize: 14, color: Colors.blueGrey)),
-                  const SizedBox(height: 24),
-                  _buildWordDisplay(),
-                  if (_submitted) ...[
-                    const SizedBox(height: 20),
-                    Builder(
-                      builder: (context) {
-                        final isCorrect = _userAnswers.indexed.every((e) => _currentEntry.word[_missingIndices[e.$1]] == e.$2);
-                        return Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SvgPicture.asset(
-                              isCorrect ? AppAssets.uiFeedbackCorrect : AppAssets.uiFeedbackError,
-                              width: 28, height: 28,
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              isCorrect ? '¡Correcto!' : '¡Incorrecto!',
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                                color: isCorrect ? Colors.green : Colors.red,
-                              ),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                  ],
-                  const Spacer(),
-                  // Letter grid
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                    child: Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      alignment: WrapAlignment.center,
-                      children: _letterOptions
-                          .map((letter) => SizedBox(
-                                width: 56,
-                                height: 56,
-                                child: ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.white,
-                                    foregroundColor: Colors.black,
-                                    elevation: 5,
-                                    padding: EdgeInsets.zero,
-                                    shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(15)),
-                                  ),
-                                  onPressed: _submitted
-                                      ? null
-                                      : () => _onLetterTap(letter),
-                                  child: Text(letter,
-                                      style: const TextStyle(
-                                          fontSize: 24,
-                                          fontWeight: FontWeight.bold)),
-                                ),
-                              ))
-                          .toList(),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  if (!_submitted && _userAnswers.any((a) => a != null))
-                    TextButton.icon(
-                      onPressed: _onClearLast,
-                      icon: const Icon(Icons.backspace_outlined, size: 18),
-                      label: const Text('Borrar última'),
-                      style: TextButton.styleFrom(
-                          foregroundColor: Colors.red.shade400,
-                          textStyle: const TextStyle(fontWeight: FontWeight.bold)),
-                    ),
-                  const SizedBox(height: 24),
-                ],
+              AnimatedMultiplierBadge(
+                  multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.pause, size: 28),
+                onPressed: () {
+                  if (!_celebrating && _lives > 0) {
+                    setState(() => _isPaused = true);
+                  }
+                },
               ),
-            ),
-            PauseOverlay(
-              isPaused: _isPaused,
-              onResume: () => setState(() => _isPaused = false),
-              onMenu: () => Navigator.pop(context),
-            ),
-            if (_errorCount > 0)
-              FailureFlash(key: ValueKey('word_fail_$_errorCount')),
-          ],
+              const SizedBox(width: 8),
+            ],
+          ),
+          body: Stack(
+            children: [
+              SafeArea(
+                child: Column(
+                  children: [
+                    GameTopBar(
+                      timeLeft: _timeLeft,
+                      bonusSeconds: _bonusSeconds,
+                      bonusTriggerKey: _bonusTriggerKey,
+                      lives: _lives,
+                      score: _sessionScore,
+                      hasTimer: _hasTimer && !_submitted,
+                      currentLevel: widget.level,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                        'Pregunta ${_questionsAnswered + 1} de $_totalQuestions',
+                        style: const TextStyle(
+                            fontSize: 14, color: Colors.black54)),
+                    const Spacer(),
+                    SvgPicture.asset(_currentEntry.assetPath, height: 120),
+                    const SizedBox(height: 14),
+                    const Text('¿Cuáles letras faltan?',
+                        style: TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 4),
+                    if (_missingCount > 1)
+                      const Text('Selecciona las letras en cualquier orden',
+                          style:
+                              TextStyle(fontSize: 14, color: Colors.blueGrey)),
+                    const SizedBox(height: 24),
+                    _buildWordDisplay(),
+                    if (_submitted) ...[
+                      const SizedBox(height: 20),
+                      Builder(
+                        builder: (context) {
+                          final isCorrect = _userAnswers.indexed.every((e) =>
+                              _currentEntry.word[_missingIndices[e.$1]] ==
+                              e.$2);
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              SvgPicture.asset(
+                                isCorrect
+                                    ? AppAssets.uiFeedbackCorrect
+                                    : AppAssets.uiFeedbackError,
+                                width: 28,
+                                height: 28,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                isCorrect ? '¡Correcto!' : '¡Incorrecto!',
+                                style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                  color: isCorrect ? Colors.green : Colors.red,
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                    ],
+                    const Spacer(),
+                    // Letter grid
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                      child: Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        alignment: WrapAlignment.center,
+                        children: _letterOptions
+                            .map((letter) => SizedBox(
+                                  width: 56,
+                                  height: 56,
+                                  child: ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Colors.white,
+                                      foregroundColor: Colors.black,
+                                      elevation: 5,
+                                      padding: EdgeInsets.zero,
+                                      shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(15)),
+                                    ),
+                                    onPressed: _submitted
+                                        ? null
+                                        : () => _onLetterTap(letter),
+                                    child: Text(letter,
+                                        style: const TextStyle(
+                                            fontSize: 24,
+                                            fontWeight: FontWeight.bold)),
+                                  ),
+                                ))
+                            .toList(),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    if (!_submitted && _userAnswers.any((a) => a != null))
+                      TextButton.icon(
+                        onPressed: _onClearLast,
+                        icon: const Icon(Icons.backspace_outlined, size: 18),
+                        label: const Text('Borrar última'),
+                        style: TextButton.styleFrom(
+                            foregroundColor: Colors.red.shade400,
+                            textStyle:
+                                const TextStyle(fontWeight: FontWeight.bold)),
+                      ),
+                    const SizedBox(height: 24),
+                  ],
+                ),
+              ),
+              PauseOverlay(
+                isPaused: _isPaused,
+                onResume: () => setState(() => _isPaused = false),
+                onMenu: () => Navigator.pop(context),
+              ),
+              if (_errorCount > 0)
+                FailureFlash(key: ValueKey('word_fail_$_errorCount')),
+            ],
+          ),
         ),
       ),
-    ),
-   );
+    );
   }
 }

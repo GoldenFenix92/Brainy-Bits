@@ -35,62 +35,82 @@ class _TraceStep {
 }
 
 // Per-letter stroke guides (normalized 0-1 coords for a 300x300 canvas)
+// Tuned to stay strictly inside the silhouette of the letter.
 const Map<String, List<_TraceStep>> _traceSteps = {
   'A': [
-    _TraceStep(Offset(0.5, 0.05), Offset(0.15, 0.95), '1  Baja desde arriba-izquierda'),
-    _TraceStep(Offset(0.5, 0.05), Offset(0.85, 0.95), '2  Baja hacia abajo-derecha'),
-    _TraceStep(Offset(0.25, 0.6), Offset(0.75, 0.6), '3  Línea horizontal en medio'),
+    _TraceStep(Offset(0.5, 0.15), Offset(0.2, 0.85), '1  Baja desde el centro'),
+    _TraceStep(
+        Offset(0.5, 0.15), Offset(0.8, 0.85), '2  Baja hacia la derecha'),
+    _TraceStep(Offset(0.3, 0.55), Offset(0.7, 0.55), '3  Línea del medio'),
   ],
   'a': [
-    _TraceStep(Offset(0.7, 0.3), Offset(0.3, 0.3), '1  Curva superior izquierda'),
-    _TraceStep(Offset(0.3, 0.3), Offset(0.3, 0.75), '2  Baja por la izquierda'),
-    _TraceStep(Offset(0.7, 0.3), Offset(0.7, 0.85), '3  Baja por la derecha'),
+    _TraceStep(
+        Offset(0.65, 0.35), Offset(0.35, 0.35), '1  Curva superior izquierda'),
+    _TraceStep(
+        Offset(0.35, 0.35), Offset(0.35, 0.7), '2  Baja por la izquierda'),
+    _TraceStep(Offset(0.65, 0.35), Offset(0.65, 0.8), '3  Baja por la derecha'),
   ],
   'E': [
-    _TraceStep(Offset(0.2, 0.05), Offset(0.2, 0.95), '1  Línea vertical izquierda'),
-    _TraceStep(Offset(0.2, 0.05), Offset(0.8, 0.05), '2  Línea superior'),
-    _TraceStep(Offset(0.2, 0.5), Offset(0.7, 0.5),  '3  Línea del medio'),
-    _TraceStep(Offset(0.2, 0.95), Offset(0.8, 0.95), '4  Línea inferior'),
+    _TraceStep(
+        Offset(0.25, 0.15), Offset(0.25, 0.85), '1  Línea vertical izquierda'),
+    _TraceStep(Offset(0.25, 0.15), Offset(0.75, 0.15), '2  Línea superior'),
+    _TraceStep(Offset(0.25, 0.5), Offset(0.65, 0.5), '3  Línea del medio'),
+    _TraceStep(Offset(0.25, 0.85), Offset(0.75, 0.85), '4  Línea inferior'),
   ],
   'e': [
-    _TraceStep(Offset(0.2, 0.5), Offset(0.8, 0.5),   '1  Línea central →'),
-    _TraceStep(Offset(0.8, 0.5), Offset(0.8, 0.3),   '2  Curva superior'),
-    _TraceStep(Offset(0.8, 0.3), Offset(0.2, 0.3),   '3  Curva izquierda'),
-    _TraceStep(Offset(0.2, 0.3), Offset(0.2, 0.75),  '4  Baja a la izquierda'),
-    _TraceStep(Offset(0.2, 0.75), Offset(0.75, 0.9), '5  Curva inferior'),
+    _TraceStep(Offset(0.25, 0.5), Offset(0.75, 0.5), '1  Línea central →'),
+    _TraceStep(Offset(0.75, 0.5), Offset(0.75, 0.35), '2  Curva superior'),
+    _TraceStep(Offset(0.75, 0.35), Offset(0.25, 0.35), '3  Curva izquierda'),
+    _TraceStep(Offset(0.25, 0.35), Offset(0.25, 0.7), '4  Baja a la izquierda'),
+    _TraceStep(Offset(0.25, 0.7), Offset(0.7, 0.85), '5  Curva inferior'),
   ],
   'I': [
-    _TraceStep(Offset(0.3, 0.05), Offset(0.7, 0.05), '1  Línea superior'),
-    _TraceStep(Offset(0.5, 0.05), Offset(0.5, 0.95), '2  Línea vertical central'),
-    _TraceStep(Offset(0.3, 0.95), Offset(0.7, 0.95), '3  Línea inferior'),
+    _TraceStep(Offset(0.35, 0.15), Offset(0.65, 0.15), '1  Línea superior'),
+    _TraceStep(
+        Offset(0.5, 0.15), Offset(0.5, 0.85), '2  Línea vertical central'),
+    _TraceStep(Offset(0.35, 0.85), Offset(0.65, 0.85), '3  Línea inferior'),
   ],
   'i': [
-    _TraceStep(Offset(0.5, 0.35), Offset(0.5, 0.9), '1  Línea vertical'),
-    _TraceStep(Offset(0.5, 0.12), Offset(0.5, 0.12), '2  ¡El punto arriba!'),
+    _TraceStep(Offset(0.5, 0.4), Offset(0.5, 0.85), '1  Línea vertical'),
+    _TraceStep(Offset(0.5, 0.18), Offset(0.5, 0.18), '2  ¡El punto arriba!'),
   ],
   'O': [
-    _TraceStep(Offset(0.5, 0.05), Offset(0.05, 0.5),  '1  Curva izquierda superior'),
-    _TraceStep(Offset(0.05, 0.5), Offset(0.5, 0.95),  '2  Curva izquierda inferior'),
-    _TraceStep(Offset(0.5, 0.95), Offset(0.95, 0.5),  '3  Curva derecha inferior'),
-    _TraceStep(Offset(0.95, 0.5), Offset(0.5, 0.05),  '4  Curva derecha superior'),
+    _TraceStep(
+        Offset(0.5, 0.15), Offset(0.15, 0.5), '1  Curva izquierda superior'),
+    _TraceStep(
+        Offset(0.15, 0.5), Offset(0.5, 0.85), '2  Curva izquierda inferior'),
+    _TraceStep(
+        Offset(0.5, 0.85), Offset(0.85, 0.5), '3  Curva derecha inferior'),
+    _TraceStep(
+        Offset(0.85, 0.5), Offset(0.5, 0.15), '4  Curva derecha superior'),
   ],
   'o': [
-    _TraceStep(Offset(0.5, 0.2), Offset(0.15, 0.55),  '1  Curva superior izquierda'),
-    _TraceStep(Offset(0.15, 0.55), Offset(0.5, 0.85), '2  Curva inferior izquierda'),
-    _TraceStep(Offset(0.5, 0.85), Offset(0.85, 0.55), '3  Curva inferior derecha'),
-    _TraceStep(Offset(0.85, 0.55), Offset(0.5, 0.2),  '4  Curva superior derecha'),
+    _TraceStep(
+        Offset(0.5, 0.3), Offset(0.25, 0.55), '1  Curva superior izquierda'),
+    _TraceStep(
+        Offset(0.25, 0.55), Offset(0.5, 0.8), '2  Curva inferior izquierda'),
+    _TraceStep(
+        Offset(0.5, 0.8), Offset(0.75, 0.55), '3  Curva inferior derecha'),
+    _TraceStep(
+        Offset(0.75, 0.55), Offset(0.5, 0.3), '4  Curva superior derecha'),
   ],
   'U': [
-    _TraceStep(Offset(0.2, 0.05), Offset(0.2, 0.7),  '1  Baja por la izquierda'),
-    _TraceStep(Offset(0.2, 0.7), Offset(0.5, 0.95),  '2  Curva inferior izquierda'),
-    _TraceStep(Offset(0.5, 0.95), Offset(0.8, 0.7),  '3  Curva inferior derecha'),
-    _TraceStep(Offset(0.8, 0.7), Offset(0.8, 0.05),  '4  Sube por la derecha'),
+    _TraceStep(
+        Offset(0.25, 0.15), Offset(0.25, 0.65), '1  Baja por la izquierda'),
+    _TraceStep(
+        Offset(0.25, 0.65), Offset(0.5, 0.85), '2  Curva inferior izquierda'),
+    _TraceStep(
+        Offset(0.5, 0.85), Offset(0.75, 0.65), '3  Curva inferior derecha'),
+    _TraceStep(
+        Offset(0.75, 0.65), Offset(0.75, 0.15), '4  Sube por la derecha'),
   ],
   'u': [
-    _TraceStep(Offset(0.2, 0.2), Offset(0.2, 0.7),  '1  Baja por la izquierda'),
-    _TraceStep(Offset(0.2, 0.7), Offset(0.5, 0.9),  '2  Curva inferior'),
-    _TraceStep(Offset(0.5, 0.9), Offset(0.8, 0.7),  '3  Curva inferior derecha'),
-    _TraceStep(Offset(0.8, 0.7), Offset(0.8, 0.2),  '4  Sube y termina'),
+    _TraceStep(
+        Offset(0.25, 0.3), Offset(0.25, 0.65), '1  Baja por la izquierda'),
+    _TraceStep(Offset(0.25, 0.65), Offset(0.5, 0.85), '2  Curva inferior'),
+    _TraceStep(
+        Offset(0.5, 0.85), Offset(0.75, 0.65), '3  Curva inferior derecha'),
+    _TraceStep(Offset(0.75, 0.65), Offset(0.75, 0.3), '4  Sube y termina'),
   ],
 };
 
@@ -106,13 +126,15 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
   void initState() {
     super.initState();
     _steps = _traceSteps[widget.letter] ??
-        [const _TraceStep(Offset(0.2, 0.1), Offset(0.8, 0.9), 'Traza la letra')];
+        [
+          const _TraceStep(Offset(0.2, 0.1), Offset(0.8, 0.9), 'Traza la letra')
+        ];
     _arrowBounce = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 600),
     )..repeat(reverse: true);
-    _bounce = Tween<double>(begin: 0, end: 8)
-        .animate(CurvedAnimation(parent: _arrowBounce, curve: Curves.easeInOut));
+    _bounce = Tween<double>(begin: 0, end: 8).animate(
+        CurvedAnimation(parent: _arrowBounce, curve: Curves.easeInOut));
   }
 
   @override
@@ -121,8 +143,46 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
     super.dispose();
   }
 
-  void _tapStep() {
+  void _onDrag(Offset localPos) {
     if (_done) return;
+
+    final active = _steps[_activeStep];
+    const w = 300.0;
+    const h = 300.0;
+
+    // Convert normalized coordinates to actual canvas coordinates
+    final start = Offset(active.start.dx * w, active.start.dy * h);
+    final end = Offset(active.end.dx * w, active.end.dy * h);
+
+    // Check if the current point is a dot (start == end)
+    if ((start - end).distance < 1.0) {
+      if ((localPos - start).distance < 45.0) {
+        _advanceStep();
+      }
+      return;
+    }
+
+    // For lines: Calculate the distance from localPos to the line segment
+    final l2 = (end - start).distanceSquared;
+    double t = 0.0;
+    if (l2 > 0.0) {
+      t = max(
+          0,
+          min(
+              1,
+              (localPos - start).dy * (end - start).dy / l2 +
+                  (localPos - start).dx * (end - start).dx / l2));
+    }
+    final projection = start + (end - start) * t;
+    final distanceToLine = (localPos - projection).distance;
+
+    // If the trace is close enough to the line, complete the step
+    if (distanceToLine < 45.0) {
+      _advanceStep();
+    }
+  }
+
+  void _advanceStep() {
     setState(() {
       _activeStep++;
       if (_activeStep >= _steps.length) {
@@ -146,7 +206,7 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
           const SizedBox(height: 8),
           Text(
             _done
-                ? '¡Perfecto! Trazaste la letra correctamente 🎉'
+                ? '¡Perfecto! Trazaste la letra correctamente'
                 : 'Sigue las flechas en orden. ¡Toca cada flecha!',
             style: TextStyle(
               fontSize: 14,
@@ -162,7 +222,8 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
               width: 300,
               height: 300,
               child: GestureDetector(
-                onTapDown: (_) => _tapStep(),
+                onPanDown: (details) => _onDrag(details.localPosition),
+                onPanUpdate: (details) => _onDrag(details.localPosition),
                 child: CustomPaint(
                   painter: _TracingPainter(
                     letter: widget.letter,
@@ -192,8 +253,7 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
           // ── Step hint ──────────────────────────────────────────────────
           if (!_done && _activeStep < _steps.length)
             Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               decoration: BoxDecoration(
                 color: widget.vowel.color.withAlpha(30),
                 borderRadius: BorderRadius.circular(14),

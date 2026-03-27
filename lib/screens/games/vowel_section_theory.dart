@@ -110,14 +110,28 @@ class _VowelTheorySectionState extends State<VowelTheorySection>
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: v.color.withAlpha(80)),
             ),
-            child: Text(
-              v.sound,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
-                color: v.color.withAlpha(230),
-              ),
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 6,
+              children: v.sound.split('||').map((part) {
+                if (part.startsWith('assets/') && part.endsWith('.svg')) {
+                  return SvgPicture.asset(
+                    part,
+                    width: 24,
+                    height: 24,
+                  );
+                }
+                return Text(
+                  part,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600,
+                    color: v.color.withAlpha(230),
+                  ),
+                );
+              }).toList(),
             ),
           ),
           const SizedBox(height: 24),

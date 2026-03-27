@@ -12,12 +12,12 @@ class VowelAssetExample {
 }
 
 class VowelData {
-  final String letter;       // e.g. 'A'
-  final String sound;        // e.g. 'como en ✨AVIÓN✨'
+  final String letter; // e.g. 'A'
+  final String sound; // e.g. 'como en ✨AVIÓN✨'
   final Color color;
   final Color colorLight;
   final List<VowelAssetExample> examples;
-  final String tracingPath;  // SVG path data for the uppercase letter shape
+  final String tracingPath; // SVG path data for the uppercase letter shape
 
   const VowelData({
     required this.letter,
@@ -36,19 +36,20 @@ const Map<String, List<String>> kVowelStartAssets = {
     AppAssets.animalAnt,
     AppAssets.objAstronaut,
     AppAssets.objAlien,
-    AppAssets.animalEagle,   // Águila
+    AppAssets.animalEagle, // Águila
   ],
   'E': [
     AppAssets.animalElephant,
     AppAssets.animalEagle,
     AppAssets.objEgyptJar,
-    AppAssets.objAlarmClock, // Estrella (reloj de alarma no aplica — usado como distractor)
-    AppAssets.animalScorpion,// Escorpión
+    AppAssets
+        .objAlarmClock, // Estrella (reloj de alarma no aplica — usado como distractor)
+    AppAssets.animalScorpion, // Escorpión
   ],
   'I': [
     AppAssets.objIceCube,
     AppAssets.natureIsland,
-    AppAssets.animalLizard,  // Iguana (lizard proxy)
+    AppAssets.animalLizard, // Iguana (lizard proxy)
     AppAssets.objPictureFrame,
     AppAssets.naturePlanetEarth,
   ],
@@ -62,16 +63,17 @@ const Map<String, List<String>> kVowelStartAssets = {
   'U': [
     AppAssets.animalUnicorn,
     AppAssets.objUfoSpaceship,
-    AppAssets.objBeachUmbrella,  // Umbrella/Paraguas
-    AppAssets.animalDragon,   // used as distractor label
-    AppAssets.objRocket,      // distractor
+    AppAssets.objBeachUmbrella, // Umbrella/Paraguas
+    AppAssets.animalDragon, // used as distractor label
+    AppAssets.objRocket, // distractor
   ],
 };
 
 final List<VowelData> kVowels = [
   VowelData(
     letter: 'A',
-    sound: 'como en 🛩️ Avión y 🐜 Hormiga',
+    sound:
+        'como en ||${AppAssets.objAirplane}|| Avión y ||${AppAssets.objAstronaut}|| Astronauta',
     color: Colors.red.shade500,
     colorLight: Colors.red.shade50,
     examples: const [
@@ -84,20 +86,23 @@ final List<VowelData> kVowels = [
   ),
   VowelData(
     letter: 'E',
-    sound: 'como en 🐘 Elefante y 🦅 Águila',
+    sound:
+        'como en ||${AppAssets.animalElephant}|| Elefante y ||${AppAssets.animalScorpion}|| Escorpión',
     color: Colors.orange.shade600,
     colorLight: Colors.orange.shade50,
     examples: const [
       VowelAssetExample(assetPath: AppAssets.animalElephant, label: 'Elefante'),
       VowelAssetExample(assetPath: AppAssets.animalEagle, label: 'Águila'),
       VowelAssetExample(assetPath: AppAssets.objEgyptJar, label: 'Egipcio'),
-      VowelAssetExample(assetPath: AppAssets.animalScorpion, label: 'Escorpión'),
+      VowelAssetExample(
+          assetPath: AppAssets.animalScorpion, label: 'Escorpión'),
     ],
     tracingPath: 'E',
   ),
   VowelData(
     letter: 'I',
-    sound: 'como en 🧊 Iceberg y 🏝️ Isla',
+    sound:
+        'como en ||${AppAssets.objIceCube}|| Iceberg y ||${AppAssets.natureIsland}|| Isla',
     color: Colors.green.shade600,
     colorLight: Colors.green.shade50,
     examples: const [
@@ -110,26 +115,30 @@ final List<VowelData> kVowels = [
   ),
   VowelData(
     letter: 'O',
-    sound: 'como en 🐙 Pulpo y 🦉 Búho',
+    sound:
+        'como en ||${AppAssets.animalBear}|| Oso y ||${AppAssets.animalSheep}|| Oveja',
     color: Colors.blue.shade600,
     colorLight: Colors.blue.shade50,
     examples: const [
-      VowelAssetExample(assetPath: AppAssets.animalOctopus, label: 'Pulpo'),
-      VowelAssetExample(assetPath: AppAssets.animalOwl, label: 'Búho'),
-      VowelAssetExample(assetPath: AppAssets.animalOrangutan, label: 'Orangután'),
-      VowelAssetExample(assetPath: AppAssets.animalOstrich, label: 'Avestruz'),
+      VowelAssetExample(assetPath: AppAssets.animalBear, label: 'Oso'),
+      VowelAssetExample(assetPath: AppAssets.animalSheep, label: 'Oveja'),
+      VowelAssetExample(
+          assetPath: AppAssets.animalOrangutan, label: 'Orangután'),
+      VowelAssetExample(assetPath: AppAssets.animalCaterpillar, label: 'Oruga'),
     ],
     tracingPath: 'O',
   ),
   VowelData(
     letter: 'U',
-    sound: 'como en 🦄 Unicornio y 🛸 OVNI',
+    sound:
+        'como en ||${AppAssets.animalUnicorn}|| Unicornio y ||${AppAssets.foodGrapes}|| Uvas',
     color: Colors.purple.shade600,
     colorLight: Colors.purple.shade50,
     examples: const [
       VowelAssetExample(assetPath: AppAssets.animalUnicorn, label: 'Unicornio'),
-      VowelAssetExample(assetPath: AppAssets.objUfoSpaceship, label: 'OVNI'),
-      VowelAssetExample(assetPath: AppAssets.objBeachUmbrella, label: 'Umbrella'),
+      VowelAssetExample(assetPath: AppAssets.foodGrapes, label: 'Uvas'),
+      VowelAssetExample(
+          assetPath: AppAssets.objBeachUmbrella, label: 'Umbrella'),
       VowelAssetExample(assetPath: AppAssets.objTools, label: 'Útiles'),
     ],
     tracingPath: 'U',
@@ -153,7 +162,8 @@ class AlphabetGameScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF8E1),
       appBar: AppBar(
-        title: Text(isVowelsOnly ? '🔤 Aprende las Vocales' : '🔤 El Abecedario'),
+        title:
+            Text(isVowelsOnly ? '🔤 Aprende las Vocales' : '🔤 El Abecedario'),
         backgroundColor: Colors.red.shade400,
         foregroundColor: Colors.white,
         elevation: 0,
@@ -209,7 +219,7 @@ class AlphabetGameScreen extends StatelessWidget {
                           .take(3)
                           .map((v) => Expanded(
                                 child: Padding(
-                                  padding: const EdgeInsets.all(6),
+                                  padding: const EdgeInsets.all(1),
                                   child: _VowelCard(vowel: v),
                                 ),
                               ))
@@ -224,7 +234,7 @@ class AlphabetGameScreen extends StatelessWidget {
                           .map((v) => SizedBox(
                                 width: MediaQuery.of(context).size.width * 0.3,
                                 child: Padding(
-                                  padding: const EdgeInsets.all(6),
+                                  padding: const EdgeInsets.all(1),
                                   child: _VowelCard(vowel: v),
                                 ),
                               ))
@@ -241,7 +251,8 @@ class AlphabetGameScreen extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.info_outline, size: 16, color: Colors.grey.shade500),
+                  Icon(Icons.info_outline,
+                      size: 16, color: Colors.grey.shade500),
                   const SizedBox(width: 6),
                   Text(
                     'Cada vocal tiene 5 actividades divertidas',

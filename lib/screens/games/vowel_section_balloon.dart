@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'alphabet_game_screen.dart';
+import '../../utils/app_assets.dart';
 
 /// Section 3 – Balloon Hunt: physics balloons, pop the correct ones.
 class VowelBalloonSection extends StatefulWidget {
@@ -43,8 +45,26 @@ class _Balloon {
 }
 
 const double _kBalloonSize = 68.0;
-const _wrongLetters = ['B', 'C', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'M',
-                       'N', 'P', 'R', 'S', 'T', 'X', 'Y', 'Z'];
+const _wrongLetters = [
+  'B',
+  'C',
+  'D',
+  'F',
+  'G',
+  'H',
+  'J',
+  'K',
+  'L',
+  'M',
+  'N',
+  'P',
+  'R',
+  'S',
+  'T',
+  'X',
+  'Y',
+  'Z'
+];
 
 class _VowelBalloonSectionState extends State<VowelBalloonSection> {
   final Random _rng = Random();
@@ -55,6 +75,7 @@ class _VowelBalloonSectionState extends State<VowelBalloonSection> {
   bool _done = false;
   bool _failed = false; // flash on wrong pop
   int _wrongPops = 0;
+  Size _playAreaSize = Size.zero;
 
   @override
   void initState() {
@@ -103,26 +124,25 @@ class _VowelBalloonSectionState extends State<VowelBalloonSection> {
           (1.2 + _rng.nextDouble()) * (_rng.nextBool() ? 1 : -1),
           (-1.2 - _rng.nextDouble()),
         ),
-        color: Colors.primaries[_rng.nextInt(Colors.primaries.length)],
+        color: Colors.grey.shade400,
       ));
     }
   }
 
   void _tick() {
-    if (!mounted || _done) return;
-    final size = MediaQuery.of(context).size;
+    if (!mounted || _done || _playAreaSize == Size.zero) return;
     setState(() {
       for (final b in _balloons) {
         if (b.popped) continue;
         b.pos = b.pos + b.vel;
         // Bounce off left/right
         if (b.pos.dx < _kBalloonSize / 2 ||
-            b.pos.dx > size.width - _kBalloonSize / 2) {
+            b.pos.dx > _playAreaSize.width - _kBalloonSize / 2) {
           b.vel = Offset(-b.vel.dx, b.vel.dy);
         }
         // Bounce off top/bottom
         if (b.pos.dy < _kBalloonSize / 2 ||
-            b.pos.dy > size.height * 0.72 - _kBalloonSize / 2) {
+            b.pos.dy > _playAreaSize.height - _kBalloonSize / 2) {
           b.vel = Offset(b.vel.dx, -b.vel.dy);
         }
 
@@ -189,8 +209,7 @@ class _VowelBalloonSectionState extends State<VowelBalloonSection> {
                 const SizedBox(height: 4),
                 Text(
                   'Toca solo los globos con la letra correcta',
-                  style:
-                      TextStyle(fontSize: 13, color: Colors.grey.shade600),
+                  style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
                 ),
               ],
             ),
@@ -216,48 +235,66 @@ class _VowelBalloonSectionState extends State<VowelBalloonSection> {
 
           // balloon stage
           Expanded(
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 300),
-              color: _failed
-                  ? Colors.red.withAlpha(30)
-                  : widget.vowel.colorLight,
-              child: _done
-                  ? Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Text('🎉',
-                              style: TextStyle(fontSize: 64)),
-                          const SizedBox(height: 8),
-                          Text(
-                            '¡Atrapaste todos los globos!',
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                              color: widget.vowel.color,
+            child: LayoutBuilder(builder: (ctx, constraints) {
+              // Keep tracking the current size so physics engine knows bounds
+              if (_playAreaSize.width != constraints.maxWidth ||
+                  _playAreaSize.height != constraints.maxHeight) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) {
+                    setState(() {
+                      _playAreaSize =
+                          Size(constraints.maxWidth, constraints.maxHeight);
+                    });
+                  }
+                });
+              }
+
+              return AnimatedContainer(
+                duration: const Duration(milliseconds: 300),
+                color: _failed
+                    ? Colors.red.withAlpha(30)
+                    : widget.vowel.colorLight,
+                child: _done
+                    ? Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SvgPicture.asset(
+                              AppAssets.uiConfettiFan,
+                              width: 80,
+                              height: 80,
                             ),
-                          ),
-                        ],
-                      ),
-                    )
-                  : Stack(
-                      children: _balloons
-                          .where((b) => !b.popped)
-                          .map((b) => Positioned(
-                                left: b.pos.dx - _kBalloonSize / 2,
-                                top: b.pos.dy - _kBalloonSize / 2,
-                                child: GestureDetector(
-                                  onTap: () => _onBalloonTap(b),
-                                  child: _BalloonWidget(
-                                    letter: b.letter,
-                                    color: b.color,
-                                    size: _kBalloonSize,
+                            const SizedBox(height: 8),
+                            Text(
+                              '¡Atrapaste todos los globos!',
+                              style: TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                                color: widget.vowel.color,
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    : Stack(
+                        children: _balloons
+                            .where((b) => !b.popped)
+                            .map((b) => Positioned(
+                                  left: b.pos.dx - _kBalloonSize / 2,
+                                  top: b.pos.dy - _kBalloonSize / 2,
+                                  child: GestureDetector(
+                                    onTap: () => _onBalloonTap(b),
+                                    child: _BalloonWidget(
+                                      letter: b.letter,
+                                      color: b.color,
+                                      size: _kBalloonSize,
+                                    ),
                                   ),
-                                ),
-                              ))
-                          .toList(),
-                    ),
-            ),
+                                ))
+                            .toList(),
+                      ),
+              );
+            }),
           ),
 
           // next button
@@ -278,8 +315,7 @@ class _VowelBalloonSectionState extends State<VowelBalloonSection> {
                 icon: const Icon(Icons.arrow_forward_rounded),
                 label: const Text(
                   '¡Siguiente: Arrastra la letra!',
-                  style:
-                      TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -289,8 +325,7 @@ class _VowelBalloonSectionState extends State<VowelBalloonSection> {
               padding: const EdgeInsets.only(bottom: 14),
               child: Text(
                 'Captura todos los globos correctos',
-                style:
-                    TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
               ),
             ),
         ],
@@ -378,8 +413,8 @@ class _Chip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(
-            fontWeight: FontWeight.bold, color: color, fontSize: 13),
+        style:
+            TextStyle(fontWeight: FontWeight.bold, color: color, fontSize: 13),
       ),
     );
   }

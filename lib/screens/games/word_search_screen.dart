@@ -26,7 +26,8 @@ class _FoundWord {
   _FoundWord(this.word, this.positions);
 }
 
-class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with TickerProviderStateMixin {
+class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
+    with TickerProviderStateMixin {
   final Random _rng = Random();
   int _sessionScore = 0;
   int _multiplier = 1;
@@ -39,7 +40,7 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
   late List<List<String>> _grid;
   late List<String> _wordsToFind;
   List<_FoundWord> _foundWords = [];
-  
+
   // Selection tracking
   List<Point<int>> _currentSelection = [];
   Offset? _startPos;
@@ -48,16 +49,46 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
   late AnimationController _multiplierController;
 
   final Map<String, List<String>> _categories = {
-    'Colores': ['ROJO', 'AZUL', 'VERDE', 'AMARILLO', 'ROSA', 'CAFE', 'GRIS', 'NEGRO', 'BLANCO', 'MORADO'],
-    'Países': ['MEXICO', 'ESPAÑA', 'PERU', 'CHILE', 'BRASIL', 'ITALIA', 'FRANCIA', 'CANADÁ', 'JAPÓN', 'CHINA'],
-    'Animales': ['PERRO', 'GATO', 'LEON', 'TIGRE', 'CEBRA', 'MONO', 'VACA', 'PATO', 'LOBO', 'ZORRO'],
-    'Frutas': ['MANZANA', 'PERA', 'UVA', 'COCO', 'PIÑA', 'FRESA', 'MANGO', 'LIMON', 'CEREZA', 'SANDIA'],
-    'Objetos': ['MESA', 'SILLA', 'LIBRO', 'LAPIZ', 'RELOJ', 'CAMARA', 'LAMPARA', 'MALETA', 'PELOTA', 'DADO'],
-    'Clima': ['SOL', 'LLUVIA', 'NIEVE', 'VIENTO', 'NUBE', 'RAYO', 'TRUENO', 'NIEBLA', 'CALOR', 'FRIO'],
-    'Espacio': ['LUNA', 'MARTE', 'SOL', 'ASTRO', 'COMETA', 'COHETE', 'NAVIO', 'GALAXIA', 'ESTRELLA', 'ORBITA'],
-    'Océano': ['DELFIN', 'BALLENA', 'TIBURON', 'PULPO', 'CORAL', 'ARENA', 'CONCHA', 'PERLA', 'OLAS', 'PECES'],
-    'Escuela': ['AULA', 'LIBRO', 'FORO', 'TAREA', 'MAPA', 'REGLA', 'PLUMA', 'HOJA', 'NOTAS', 'BECAS'],
-    'Cuerpo': ['BRAZO', 'MANO', 'PIERNA', 'PIE', 'DEDO', 'OJO', 'BOCA', 'NARIZ', 'PELO', 'OREJA'],
+    'Colores': [
+      'ROJO', 'AZUL', 'VERDE', 'AMARILLO', 'ROSA', 'CAFE', 'GRIS', 'NEGRO', 'BLANCO', 'MORADO',
+      'VIOLETA', 'NARANJA', 'TURQUESA', 'DORADO', 'PLATEADO'
+    ],
+    'Países': [
+      'MEXICO', 'ESPAÑA', 'PERU', 'CHILE', 'BRASIL', 'ITALIA', 'FRANCIA', 'CANADA', 'JAPON', 'CHINA',
+      'ALEMANIA', 'EGIPTO', 'INDIA', 'RUSIA', 'SUECIA'
+    ],
+    'Animales': [
+      'PERRO', 'GATO', 'LEON', 'TIGRE', 'CEBRA', 'MONO', 'VACA', 'PATO', 'LOBO', 'ZORRO',
+      'GORILA', 'JIRAFA', 'PANTERA', 'CONEJO', 'ARDILLA'
+    ],
+    'Frutas': [
+      'MANZANA', 'PERA', 'UVA', 'COCO', 'PIÑA', 'FRESA', 'MANGO', 'LIMON', 'CEREZA', 'SANDIA',
+      'PLATANO', 'NARANJA', 'DURAZNO', 'CIRUELA', 'GRANADA'
+    ],
+    'Objetos': [
+      'MESA', 'SILLA', 'LIBRO', 'LAPIZ', 'RELOJ', 'CAMARA', 'LAMPARA', 'MALETA', 'PELOTA', 'DADO',
+      'TELEFONO', 'CUADERNO', 'MOCHILA', 'VENTANA', 'PUERTA'
+    ],
+    'Clima': [
+      'SOL', 'LLUVIA', 'NIEVE', 'VIENTO', 'NUBE', 'RAYO', 'TRUENO', 'NIEBLA', 'CALOR', 'FRIO',
+      'TORMENTA', 'GRANIZO', 'HUMEDAD', 'ARCOIRIS', 'TORNADO'
+    ],
+    'Espacio': [
+      'LUNA', 'MARTE', 'SOL', 'ASTRO', 'COMETA', 'COHETE', 'NAVIO', 'GALAXIA', 'ESTRELLA', 'ORBITA',
+      'PLANETA', 'NEBULOSA', 'METEORO', 'UNIVERSO', 'ECLIPSE'
+    ],
+    'Océano': [
+      'DELFIN', 'BALLENA', 'TIBURON', 'PULPO', 'CORAL', 'ARENA', 'CONCHA', 'PERLA', 'OLAS', 'PECES',
+      'MEDUSA', 'TORTUGA', 'CALAMAR', 'LANGOSTA', 'ESTRELLA'
+    ],
+    'Escuela': [
+      'AULA', 'LIBRO', 'FORO', 'TAREA', 'MAPA', 'REGLA', 'PLUMA', 'HOJA', 'NOTAS', 'BECAS',
+      'RECREO', 'LECTURA', 'CIENCIAS', 'EXAMEN', 'DIBUJO'
+    ],
+    'Cuerpo': [
+      'BRAZO', 'MANO', 'PIERNA', 'PIE', 'DEDO', 'OJO', 'BOCA', 'NARIZ', 'PELO', 'OREJA',
+      'CABEZA', 'HOMBRO', 'RODILLA', 'ESPALDA', 'CUELLO'
+    ],
   };
 
   @override
@@ -76,19 +107,23 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
   }
 
   void _setupLevel() {
-    _gridSize = 6 + (widget.level ~/ 2);
-    if (_gridSize > 12) _gridSize = 12;
+    // Start with grid 8x8 at level 1, grow with level
+    _gridSize = 7 + (widget.level);
+    if (_gridSize > 14) _gridSize = 14;
 
-    int wordCount = 3 + (widget.level ~/ 2);
-    if (wordCount > 10) wordCount = 10;
+    // Words count: 5 at level 1, +2 each level
+    int wordCount = 5 + (widget.level - 1) * 2;
+    if (wordCount > 15) wordCount = 15;
 
     // Pick a random category
-    String categoryKey = _categories.keys.elementAt(_rng.nextInt(_categories.length));
+    String categoryKey =
+        _categories.keys.elementAt(_rng.nextInt(_categories.length));
     List<String> pool = List.from(_categories[categoryKey]!);
     pool.shuffle(_rng);
-    
+
     // Select words that fit in grid
-    _wordsToFind = pool.where((w) => w.length <= _gridSize).take(wordCount).toList();
+    _wordsToFind =
+        pool.where((w) => w.length <= _gridSize).take(wordCount).toList();
 
     _generateGrid();
     _foundWords = [];
@@ -98,7 +133,8 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
 
   void _generateGrid() {
     // Fill with empty placeholders
-    _grid = List.generate(_gridSize, (_) => List.generate(_gridSize, (_) => ''));
+    _grid =
+        List.generate(_gridSize, (_) => List.generate(_gridSize, (_) => ''));
 
     for (String word in _wordsToFind) {
       bool placed = false;
@@ -112,7 +148,8 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
         int dy = dirX == 1 ? 1 : 0;
 
         // Check if fits
-        if (row + dy * (word.length - 1) < _gridSize && col + dx * (word.length - 1) < _gridSize) {
+        if (row + dy * (word.length - 1) < _gridSize &&
+            col + dx * (word.length - 1) < _gridSize) {
           bool conflict = false;
           for (int i = 0; i < word.length; i++) {
             String charAt = _grid[row + i * dy][col + i * dx];
@@ -143,7 +180,8 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
     }
   }
 
-  void _onPanStart(DragStartDetails details, BoxConstraints constraints, double cellSize) {
+  void _onPanStart(
+      DragStartDetails details, BoxConstraints constraints, double cellSize) {
     if (_celebrating || _isPaused) return;
     setState(() {
       _startPos = details.localPosition;
@@ -152,7 +190,8 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
     });
   }
 
-  void _onPanUpdate(DragUpdateDetails details, BoxConstraints constraints, double cellSize) {
+  void _onPanUpdate(
+      DragUpdateDetails details, BoxConstraints constraints, double cellSize) {
     if (_celebrating || _startPos == null || _isPaused) return;
     setState(() {
       _currentPos = details.localPosition;
@@ -169,10 +208,12 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
     bool found = false;
     String matchedWord = "";
 
-    if (_wordsToFind.contains(selectedText) && !_foundWords.any((f) => f.word == selectedText)) {
+    if (_wordsToFind.contains(selectedText) &&
+        !_foundWords.any((f) => f.word == selectedText)) {
       matchedWord = selectedText;
       found = true;
-    } else if (_wordsToFind.contains(reversedSelectedText) && !_foundWords.any((f) => f.word == reversedSelectedText)) {
+    } else if (_wordsToFind.contains(reversedSelectedText) &&
+        !_foundWords.any((f) => f.word == reversedSelectedText)) {
       matchedWord = reversedSelectedText;
       found = true;
     }
@@ -184,7 +225,7 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
         _sessionScore += (matchedWord.length * 5) * _multiplier;
         if (_multiplier < 5) _multiplier++;
       });
-      
+
       if (_foundWords.length == _wordsToFind.length) {
         _onLevelComplete();
       }
@@ -207,8 +248,10 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
 
     int startCol = (_startPos!.dx / cellSize).floor().clamp(0, _gridSize - 1);
     int startRow = (_startPos!.dy / cellSize).floor().clamp(0, _gridSize - 1);
-    int currentCol = (_currentPos!.dx / cellSize).floor().clamp(0, _gridSize - 1);
-    int currentRow = (_currentPos!.dy / cellSize).floor().clamp(0, _gridSize - 1);
+    int currentCol =
+        (_currentPos!.dx / cellSize).floor().clamp(0, _gridSize - 1);
+    int currentRow =
+        (_currentPos!.dy / cellSize).floor().clamp(0, _gridSize - 1);
 
     List<Point<int>> newSelection = [];
 
@@ -216,17 +259,20 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
     int dx = (currentCol - startCol).abs();
     int dy = (currentRow - startRow).abs();
 
-    if (currentRow == startRow) { // Horizontal
+    if (currentRow == startRow) {
+      // Horizontal
       int step = currentCol >= startCol ? 1 : -1;
       for (int c = startCol; c != currentCol + step; c += step) {
         newSelection.add(Point(c, startRow));
       }
-    } else if (currentCol == startCol) { // Vertical
+    } else if (currentCol == startCol) {
+      // Vertical
       int step = currentRow >= startRow ? 1 : -1;
       for (int r = startRow; r != currentRow + step; r += step) {
         newSelection.add(Point(startCol, r));
       }
-    } else if (dx == dy) { // Diagonal
+    } else if (dx == dy) {
+      // Diagonal
       int stepX = currentCol >= startCol ? 1 : -1;
       int stepY = currentRow >= startRow ? 1 : -1;
       for (int i = 0; i <= dx; i++) {
@@ -254,15 +300,23 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
     final profiles = ref.read(profilesProvider);
     if (!isMultiplayer) {
       final currentProfile = ref.read(activeProfileProvider);
-      if (currentProfile != null) ref.read(profilesProvider.notifier).updateScore(currentProfile.id, _sessionScore);
+      if (currentProfile != null) {
+        ref
+            .read(profilesProvider.notifier)
+            .updateScore(currentProfile.id, _sessionScore);
+      }
     } else {
       final currentTurn = ref.read(currentPlayerTurnProvider);
       if (currentTurn == 0) {
         ref.read(player1ScoreProvider.notifier).state = _sessionScore;
-        ref.read(profilesProvider.notifier).updateScore(profiles[0].id, _sessionScore);
+        ref
+            .read(profilesProvider.notifier)
+            .updateScore(profiles[0].id, _sessionScore);
       } else {
         ref.read(player2ScoreProvider.notifier).state = _sessionScore;
-        ref.read(profilesProvider.notifier).updateScore(profiles[1].id, _sessionScore);
+        ref
+            .read(profilesProvider.notifier)
+            .updateScore(profiles[1].id, _sessionScore);
       }
     }
   }
@@ -273,7 +327,8 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
       context: context,
       level: widget.level,
       score: _sessionScore,
-      onRestart: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const WordSearchScreen(level: 1))),
+      onRestart: () => Navigator.pushReplacement(context,
+          MaterialPageRoute(builder: (_) => const WordSearchScreen(level: 1))),
       onMenu: () => Navigator.pop(context),
     );
   }
@@ -281,7 +336,7 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
   void _onLevelComplete() {
     setState(() => _celebrating = true);
     _addPointsToProfile();
-    
+
     final isMultiplayer = ref.read(isMultiplayerModeProvider);
     final currentTurn = ref.read(currentPlayerTurnProvider);
     final profiles = ref.read(profilesProvider);
@@ -291,46 +346,56 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
       setState(() => _celebrating = false);
 
       if (!isMultiplayer) {
-         GameNotification.showLevelComplete(
-            context: context,
-            level: widget.level,
-            score: _sessionScore,
-            hasNextLevel: widget.level < 10,
-            onMenu: () => Navigator.pop(context),
-            onNextLevel: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => WordSearchScreen(level: widget.level + 1))),
-          );
+        GameNotification.showLevelComplete(
+          context: context,
+          level: widget.level,
+          score: _sessionScore,
+          hasNextLevel: widget.level < 10,
+          onMenu: () => Navigator.pop(context),
+          onNextLevel: () => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => WordSearchScreen(level: widget.level + 1))),
+        );
       } else {
         if (currentTurn == 0) {
-           GameNotification.showTurnChange(
-              context: context,
-              p1Name: profiles[0].name,
-              sessionScore: _sessionScore,
-              p2Name: profiles[1].name,
-              p2AvatarPath: profiles[1].localAvatarPath,
-              p2AvatarUrl: profiles[1].avatarUrl,
-              onNextTurn: () {
-                ref.read(currentPlayerTurnProvider.notifier).state = 1;
-                Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => WordSearchScreen(level: widget.level)));
-              },
-            );
+          GameNotification.showTurnChange(
+            context: context,
+            p1Name: profiles[0].name,
+            sessionScore: _sessionScore,
+            p2Name: profiles[1].name,
+            p2AvatarPath: profiles[1].localAvatarPath,
+            p2AvatarUrl: profiles[1].avatarUrl,
+            onNextTurn: () {
+              ref.read(currentPlayerTurnProvider.notifier).state = 1;
+              Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) => WordSearchScreen(level: widget.level)));
+            },
+          );
         } else {
-           int p1Score = ref.read(player1ScoreProvider);
-           GameNotification.showWinner(
-              context: context,
-              p1Name: profiles[0].name,
-              p1Score: p1Score,
-              p2Name: profiles[1].name,
-              p2Score: _sessionScore,
-              level: widget.level,
-              hasNextLevel: widget.level < 10,
-              onMenu: () => Navigator.pop(context),
-              onNextLevel: () {
-                ref.read(currentPlayerTurnProvider.notifier).state = 0;
-                ref.read(player1ScoreProvider.notifier).state = 0;
-                ref.read(player2ScoreProvider.notifier).state = 0;
-                Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => WordSearchScreen(level: widget.level + 1)));
-              },
-            );
+          int p1Score = ref.read(player1ScoreProvider);
+          GameNotification.showWinner(
+            context: context,
+            p1Name: profiles[0].name,
+            p1Score: p1Score,
+            p2Name: profiles[1].name,
+            p2Score: _sessionScore,
+            level: widget.level,
+            hasNextLevel: widget.level < 10,
+            onMenu: () => Navigator.pop(context),
+            onNextLevel: () {
+              ref.read(currentPlayerTurnProvider.notifier).state = 0;
+              ref.read(player1ScoreProvider.notifier).state = 0;
+              ref.read(player2ScoreProvider.notifier).state = 0;
+              Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) =>
+                          WordSearchScreen(level: widget.level + 1)));
+            },
+          );
         }
       }
     });
@@ -341,7 +406,7 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
     final isMultiplayer = ref.watch(isMultiplayerModeProvider);
     final profiles = ref.watch(profilesProvider);
     final currentTurn = ref.watch(currentPlayerTurnProvider);
-    final currentProfile = isMultiplayer 
+    final currentProfile = isMultiplayer
         ? (profiles.isNotEmpty ? profiles[currentTurn] : null)
         : ref.watch(activeProfileProvider);
 
@@ -356,63 +421,67 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
       },
       child: CelebrationOverlay(
         celebrating: _celebrating,
-      child: Scaffold(
-        backgroundColor: Colors.blue.shade50,
-        appBar: AppBar(
-          title: Text(isMultiplayer ? 'Sopa – ${currentProfile?.name ?? ''}' : 'Sopa de Letras – Niv ${widget.level}'),
-          backgroundColor: Colors.blue.shade600,
-          foregroundColor: Colors.white,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () async {
-              final shouldPop = await GameNotification.showExitConfirmation(context);
-              if (shouldPop && context.mounted) Navigator.of(context).pop();
-            },
-          ),
-          actions: [
-            AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
-            IconButton(
-              icon: const Icon(Icons.pause, size: 28),
-              onPressed: () {
-                if (!_celebrating && _lives > 0) {
-                  setState(() => _isPaused = true);
-                }
+        child: Scaffold(
+          backgroundColor: Colors.blue.shade50,
+          appBar: AppBar(
+            title: Text(isMultiplayer
+                ? 'Sopa – ${currentProfile?.name ?? ''}'
+                : 'Sopa de Letras – Niv ${widget.level}'),
+            backgroundColor: Colors.blue.shade600,
+            foregroundColor: Colors.white,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () async {
+                final shouldPop =
+                    await GameNotification.showExitConfirmation(context);
+                if (shouldPop && context.mounted) Navigator.of(context).pop();
               },
             ),
-            const SizedBox(width: 8),
-          ],
-        ),
-        body: Stack(
-          children: [
-            SafeArea(
-              child: Column(
-                children: [
-                  GameTopBar(
-                    timeLeft: 0,
-                    lives: _lives,
-                    score: _sessionScore,
-                    hasTimer: false,
-                    currentLevel: widget.level,
-                  ),
-                  _buildWordList(),
-                  Expanded(
-                    child: _buildGridArea(),
-                  ),
-                ],
+            actions: [
+              AnimatedMultiplierBadge(
+                  multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.pause, size: 28),
+                onPressed: () {
+                  if (!_celebrating && _lives > 0) {
+                    setState(() => _isPaused = true);
+                  }
+                },
               ),
-            ),
-            PauseOverlay(
-              isPaused: _isPaused,
-              onResume: () => setState(() => _isPaused = false),
-              onMenu: () => Navigator.pop(context),
-            ),
-            if (_errorCount > 0)
-              FailureFlash(key: ValueKey('wordsearch_fail_$_errorCount')),
-          ],
+              const SizedBox(width: 8),
+            ],
+          ),
+          body: Stack(
+            children: [
+              SafeArea(
+                child: Column(
+                  children: [
+                    GameTopBar(
+                      timeLeft: 0,
+                      lives: _lives,
+                      score: _sessionScore,
+                      hasTimer: false,
+                      currentLevel: widget.level,
+                    ),
+                    _buildWordList(),
+                    Expanded(
+                      child: _buildGridArea(),
+                    ),
+                  ],
+                ),
+              ),
+              PauseOverlay(
+                isPaused: _isPaused,
+                onResume: () => setState(() => _isPaused = false),
+                onMenu: () => Navigator.pop(context),
+              ),
+              if (_errorCount > 0)
+                FailureFlash(key: ValueKey('wordsearch_fail_$_errorCount')),
+            ],
+          ),
         ),
       ),
-    ),
-   );
+    );
   }
 
   Widget _buildWordList() {
@@ -432,11 +501,12 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
                 color: isFound ? Colors.grey : Colors.blue.shade100,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Text(w, style: TextStyle(
-                fontSize: 14, 
-                fontWeight: FontWeight.bold,
-                decoration: isFound ? TextDecoration.lineThrough : null,
-              )),
+              child: Text(w,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    decoration: isFound ? TextDecoration.lineThrough : null,
+                  )),
             ),
           );
         }).toList(),
@@ -457,7 +527,9 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(16),
-            boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10, spreadRadius: 2)],
+            boxShadow: const [
+              BoxShadow(color: Colors.black12, blurRadius: 10, spreadRadius: 2)
+            ],
           ),
           child: GestureDetector(
             onPanStart: (d) => _onPanStart(d, constraints, cellSize),
@@ -466,12 +538,14 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
             child: Stack(
               children: [
                 // Highlight found words with different colors
-                ..._foundWords.map((f) => _buildSelectionLine(f.positions, cellSize, Colors.green.withAlpha(80), true)),
-                
+                ..._foundWords.map((f) => _buildSelectionLine(
+                    f.positions, cellSize, Colors.green.withAlpha(80), true)),
+
                 // Highlight current selection
                 if (_currentSelection.isNotEmpty)
-                  _buildSelectionLine(_currentSelection, cellSize, Colors.blue.withAlpha(120), false),
-                
+                  _buildSelectionLine(_currentSelection, cellSize,
+                      Colors.blue.withAlpha(120), false),
+
                 // Letters
                 GridView.builder(
                   physics: const NeverScrollableScrollPhysics(),
@@ -482,14 +556,17 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
                   itemBuilder: (context, index) {
                     int r = index ~/ _gridSize;
                     int c = index % _gridSize;
-                    bool isSelected = _currentSelection.any((p) => p.x == c && p.y == r);
+                    bool isSelected =
+                        _currentSelection.any((p) => p.x == c && p.y == r);
                     return Center(
                       child: Text(
                         _grid[r][c],
                         style: TextStyle(
                           fontSize: cellSize * 0.5,
                           fontWeight: FontWeight.bold,
-                          color: isSelected ? Colors.blue.shade800 : Colors.black87,
+                          color: isSelected
+                              ? Colors.blue.shade800
+                              : Colors.black87,
                         ),
                       ),
                     );
@@ -503,9 +580,10 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> with Ticker
     });
   }
 
-  Widget _buildSelectionLine(List<Point<int>> spots, double cellSize, Color color, bool permanent) {
+  Widget _buildSelectionLine(
+      List<Point<int>> spots, double cellSize, Color color, bool permanent) {
     if (spots.isEmpty) return Container();
-    
+
     // Find if it's horizontal, vertical or diagonal
     Point<int> start = spots.first;
     Point<int> end = spots.last;
@@ -529,7 +607,8 @@ class _LinePainter extends CustomPainter {
   final double x1, y1, x2, y2, thickness;
   final Color actualColor;
 
-  _LinePainter(this.x1, this.y1, this.x2, this.y2, this.thickness, this.actualColor);
+  _LinePainter(
+      this.x1, this.y1, this.x2, this.y2, this.thickness, this.actualColor);
 
   @override
   void paint(Canvas canvas, Size size) {

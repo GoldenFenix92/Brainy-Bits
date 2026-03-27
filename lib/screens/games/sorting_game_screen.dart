@@ -68,26 +68,35 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
   // ── Item pools ─────────────────────────────────────────────────────────────
   final _colorItems = [
     // Red
-    _SortItem(AppAssets.foodApple, _SortCategory.red), _SortItem(AppAssets.natureFlowerRose, _SortCategory.red),
-    _SortItem(AppAssets.foodStrawberry, _SortCategory.red), _SortItem(AppAssets.objShapeCircleRed, _SortCategory.red),
+    _SortItem(AppAssets.foodApple, _SortCategory.red),
+    _SortItem(AppAssets.natureFlowerRose, _SortCategory.red),
+    _SortItem(AppAssets.foodStrawberry, _SortCategory.red),
+    _SortItem(AppAssets.objShapeCircleRed, _SortCategory.red),
     // Blue
-    _SortItem(AppAssets.animalWhale, _SortCategory.blue), _SortItem(AppAssets.uiHeartBlue, _SortCategory.blue),
-    _SortItem(AppAssets.objIceCube, _SortCategory.blue), _SortItem(AppAssets.objShapeCircleBlue, _SortCategory.blue),
+    _SortItem(AppAssets.animalWhale, _SortCategory.blue),
+    _SortItem(AppAssets.uiHeartBlue, _SortCategory.blue),
+    _SortItem(AppAssets.objIceCube, _SortCategory.blue),
+    _SortItem(AppAssets.objShapeCircleBlue, _SortCategory.blue),
     // Yellow
-    _SortItem(AppAssets.foodLemon, _SortCategory.yellow), _SortItem(AppAssets.uiScoreStar, _SortCategory.yellow),
+    _SortItem(AppAssets.foodLemon, _SortCategory.yellow),
+    _SortItem(AppAssets.uiScoreStar, _SortCategory.yellow),
     _SortItem(AppAssets.natureFlowerSunflower, _SortCategory.yellow),
     _SortItem(AppAssets.objShapeCircleYellow, _SortCategory.yellow),
     // Green
-    _SortItem(AppAssets.natureLeafGreen, _SortCategory.green), _SortItem(AppAssets.animalTurtle, _SortCategory.green),
-    _SortItem(AppAssets.foodBroccoli, _SortCategory.green), _SortItem(AppAssets.objShapeCircleGreen, _SortCategory.green),
+    _SortItem(AppAssets.natureLeafGreen, _SortCategory.green),
+    _SortItem(AppAssets.animalTurtle, _SortCategory.green),
+    _SortItem(AppAssets.foodBroccoli, _SortCategory.green),
+    _SortItem(AppAssets.objShapeCircleGreen, _SortCategory.green),
     // Orange
     _SortItem(AppAssets.foodOrange, _SortCategory.orange),
     _SortItem(AppAssets.foodCarrot, _SortCategory.orange),
     _SortItem(AppAssets.foodPumpkin, _SortCategory.orange),
     _SortItem(AppAssets.objShapeCircleOrange, _SortCategory.orange),
     // Pink
-    _SortItem(AppAssets.natureFlowerCherry, _SortCategory.pink), _SortItem(AppAssets.uiHeartPink, _SortCategory.pink),
-    _SortItem(AppAssets.uiRibbonBow, _SortCategory.pink), _SortItem(AppAssets.natureFlowerTulip, _SortCategory.pink),
+    _SortItem(AppAssets.natureFlowerCherry, _SortCategory.pink),
+    _SortItem(AppAssets.uiHeartPink, _SortCategory.pink),
+    _SortItem(AppAssets.uiRibbonBow, _SortCategory.pink),
+    _SortItem(AppAssets.natureFlowerTulip, _SortCategory.pink),
   ];
 
   final _shapeItems = [
@@ -466,193 +475,211 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
       },
       child: CelebrationOverlay(
         celebrating: _celebrating,
-      child: Scaffold(
-        backgroundColor: Colors.purple.shade50,
-        appBar: AppBar(
-          title: Text(isMultiplayer
-              ? 'Clasifica – ${currentProfile?.name ?? ''}'
-              : 'Clasifica – Niv ${widget.level}'),
-          backgroundColor: Colors.purple.shade600,
-          foregroundColor: Colors.white,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () async {
-              final shouldPop = await GameNotification.showExitConfirmation(context);
-              if (shouldPop && context.mounted) Navigator.of(context).pop();
-            },
-          ),
-          actions: [
-            AnimatedMultiplierBadge(
-                multiplier: _multiplier, controller: _multiplierController),
-            IconButton(
-              icon: const Icon(Icons.pause, size: 28),
-              onPressed: () {
-                if (!_celebrating && _lives > 0) {
-                  setState(() => _isPaused = true);
-                }
+        child: Scaffold(
+          backgroundColor: Colors.purple.shade50,
+          appBar: AppBar(
+            title: Text(isMultiplayer
+                ? 'Clasifica – ${currentProfile?.name ?? ''}'
+                : 'Clasifica – Niv ${widget.level}'),
+            backgroundColor: Colors.purple.shade600,
+            foregroundColor: Colors.white,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () async {
+                final shouldPop =
+                    await GameNotification.showExitConfirmation(context);
+                if (shouldPop && context.mounted) Navigator.of(context).pop();
               },
             ),
-            const SizedBox(width: 8),
-          ],
-        ),
-        body: Stack(
-          children: [
-            SafeArea(
-              child: Column(
-                children: [
-                  GameTopBar(
-                    timeLeft: 0,
-                    lives: _lives,
-                    score: _sessionScore,
-                    hasTimer: false,
-                    currentLevel: widget.level,
-                  ),
-                  Padding(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('Categoría: $criterion',
-                            style: const TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.bold)),
-                        Text('Ronda ${_roundsCompleted + 1}/$_totalRounds',
-                            style: const TextStyle(color: Colors.black54)),
-                      ],
+            actions: [
+              AnimatedMultiplierBadge(
+                  multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.pause, size: 28),
+                onPressed: () {
+                  if (!_celebrating && _lives > 0) {
+                    setState(() => _isPaused = true);
+                  }
+                },
+              ),
+              const SizedBox(width: 8),
+            ],
+          ),
+          body: Stack(
+            children: [
+              SafeArea(
+                child: Column(
+                  children: [
+                    GameTopBar(
+                      timeLeft: 0,
+                      lives: _lives,
+                      score: _sessionScore,
+                      hasTimer: false,
+                      currentLevel: widget.level,
                     ),
-                  ),
-                  Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 12),
-                    padding: const EdgeInsets.all(10),
-                    constraints: const BoxConstraints(minHeight: 80),
-                    decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(16),
-                        boxShadow: const [
-                          BoxShadow(color: Colors.black12, blurRadius: 6)
-                        ]),
-                    child: Wrap(
-                      spacing: 12,
-                      runSpacing: 10,
-                      alignment: WrapAlignment.center,
-                      children: _itemsToSort
-                          .map((item) => Draggable<_SortItem>(
-                                data: item,
-                                feedback: Material(
-                                    color: Colors.transparent,
-                                    child: SvgPicture.asset(item.assetPath, width: 60, height: 60)),
-                                childWhenDragging: Opacity(
-                                    opacity: 0.3,
-                                    child: SvgPicture.asset(item.assetPath, width: 60, height: 60)),
-                                child: SvgPicture.asset(item.assetPath, width: 60, height: 60),
-                              ))
-                          .toList(),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 8, horizontal: 16),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text('Categoría: $criterion',
+                              style: const TextStyle(
+                                  fontSize: 16, fontWeight: FontWeight.bold)),
+                          Text('Ronda ${_roundsCompleted + 1}/$_totalRounds',
+                              style: const TextStyle(color: Colors.black54)),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final isWide = constraints.maxWidth > 800;
-                        int crossCount = (widget.level <= 2 && !isWide)
-                            ? 2
-                            : (isWide ? _targetCategories.length : 2);
-                        if (crossCount < 1) crossCount = 2;
-                        double aspect = isWide ? 1.0 : 0.85;
+                    Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.all(10),
+                      constraints: const BoxConstraints(minHeight: 80),
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: const [
+                            BoxShadow(color: Colors.black12, blurRadius: 6)
+                          ]),
+                      child: Wrap(
+                        spacing: 12,
+                        runSpacing: 10,
+                        alignment: WrapAlignment.center,
+                        children: _itemsToSort
+                            .map((item) => Draggable<_SortItem>(
+                                  data: item,
+                                  feedback: Material(
+                                      color: Colors.transparent,
+                                      child: SvgPicture.asset(item.assetPath,
+                                          width: 60, height: 60)),
+                                  childWhenDragging: Opacity(
+                                      opacity: 0.3,
+                                      child: SvgPicture.asset(item.assetPath,
+                                          width: 60, height: 60)),
+                                  child: SvgPicture.asset(item.assetPath,
+                                      width: 60, height: 60),
+                                ))
+                            .toList(),
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final isWide = constraints.maxWidth > 800;
+                          int crossCount = (widget.level <= 2 && !isWide)
+                              ? 2
+                              : (isWide ? _targetCategories.length : 2);
+                          if (crossCount < 1) crossCount = 2;
+                          double aspect = isWide ? 1.0 : 0.85;
 
-                        return GridView.count(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          crossAxisCount: crossCount,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: aspect,
-                          children: _targetCategories
-                              .map((cat) => DragTarget<_SortItem>(
-                                    onAcceptWithDetails: (d) =>
-                                        _onDrop(d.data, cat),
-                                    builder: (context, candidates, _) {
-                                      final hovering = candidates.isNotEmpty;
-                                      return AnimatedContainer(
-                                        duration:
-                                            const Duration(milliseconds: 200),
-                                        decoration: BoxDecoration(
-                                          color: hovering
-                                              ? _categoryColor(cat)
-                                                  .withAlpha(200)
-                                              : _categoryColor(cat)
-                                                  .withAlpha(100),
-                                          borderRadius:
-                                              BorderRadius.circular(20),
-                                          border: Border.all(
-                                              color: hovering
-                                                  ? Colors.purple
-                                                  : Colors.grey.shade300,
-                                              width: hovering ? 4 : 2),
-                                        ),
-                                        child: Column(children: [
-                                          Container(
-                                            width: double.infinity,
-                                            padding: const EdgeInsets.symmetric(
-                                                vertical: 8),
-                                            decoration: BoxDecoration(
-                                              color: Colors.white.withAlpha(50),
-                                              borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
-                                            ),
-                                            child: Text(_categoryLabel(cat),
-                                                textAlign: TextAlign.center,
-                                                style: const TextStyle(
-                                                    fontSize: 16,
-                                                    fontWeight:
-                                                        FontWeight.bold)),
+                          return GridView.count(
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            crossAxisCount: crossCount,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                            childAspectRatio: aspect,
+                            children: _targetCategories
+                                .map((cat) => DragTarget<_SortItem>(
+                                      onAcceptWithDetails: (d) =>
+                                          _onDrop(d.data, cat),
+                                      builder: (context, candidates, _) {
+                                        final hovering = candidates.isNotEmpty;
+                                        return AnimatedContainer(
+                                          duration:
+                                              const Duration(milliseconds: 200),
+                                          decoration: BoxDecoration(
+                                            color: hovering
+                                                ? _categoryColor(cat)
+                                                    .withAlpha(200)
+                                                : _categoryColor(cat)
+                                                    .withAlpha(100),
+                                            borderRadius:
+                                                BorderRadius.circular(20),
+                                            border: Border.all(
+                                                color: hovering
+                                                    ? Colors.purple
+                                                    : Colors.grey.shade300,
+                                                width: hovering ? 4 : 2),
                                           ),
-                                          Expanded(
-                                            child: Padding(
-                                              padding: const EdgeInsets.all(8.0),
-                                              child: Wrap(
-                                                alignment: WrapAlignment.center,
-                                                spacing: 6,
-                                                runSpacing: 6,
-                                                children: (_buckets[cat] ?? [])
-                                                    .map((item) {
-                                                  return Stack(
-                                                      alignment:
-                                                          Alignment.bottomRight,
-                                                      children: [
-                                                        SvgPicture.asset(item.assetPath, width: 40, height: 40),
-                                                        Positioned(
-                                                          right: -2,
-                                                          bottom: -2,
-                                                          child: SvgPicture.asset(AppAssets.uiTextCorrect, width: 16, height: 16),
-                                                        ),
-                                                      ]);
-                                                }).toList(),
+                                          child: Column(children: [
+                                            Container(
+                                              width: double.infinity,
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      vertical: 8),
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    Colors.white.withAlpha(50),
+                                                borderRadius: const BorderRadius
+                                                    .vertical(
+                                                    top: Radius.circular(18)),
+                                              ),
+                                              child: Text(_categoryLabel(cat),
+                                                  textAlign: TextAlign.center,
+                                                  style: const TextStyle(
+                                                      fontSize: 16,
+                                                      fontWeight:
+                                                          FontWeight.bold)),
+                                            ),
+                                            Expanded(
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.all(8.0),
+                                                child: Wrap(
+                                                  alignment:
+                                                      WrapAlignment.center,
+                                                  spacing: 6,
+                                                  runSpacing: 6,
+                                                  children:
+                                                      (_buckets[cat] ?? [])
+                                                          .map((item) {
+                                                    return Stack(
+                                                        alignment: Alignment
+                                                            .bottomRight,
+                                                        children: [
+                                                          SvgPicture.asset(
+                                                              item.assetPath,
+                                                              width: 40,
+                                                              height: 40),
+                                                          Positioned(
+                                                            right: -2,
+                                                            bottom: -2,
+                                                            child: SvgPicture.asset(
+                                                                AppAssets
+                                                                    .uiTextCorrect,
+                                                                width: 16,
+                                                                height: 16),
+                                                          ),
+                                                        ]);
+                                                  }).toList(),
+                                                ),
                                               ),
                                             ),
-                                          ),
-                                        ]),
-                                      );
-                                    },
-                                  ))
-                              .toList(),
-                        );
-                      },
+                                          ]),
+                                        );
+                                      },
+                                    ))
+                                .toList(),
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 10),
-                ],
+                    const SizedBox(height: 10),
+                  ],
+                ),
               ),
-            ),
-            PauseOverlay(
-              isPaused: _isPaused,
-              onResume: () => setState(() => _isPaused = false),
-              onMenu: () => Navigator.pop(context),
-            ),
-            if (_errorCount > 0)
-              FailureFlash(key: ValueKey('sort_fail_$_errorCount')),
-          ],
+              PauseOverlay(
+                isPaused: _isPaused,
+                onResume: () => setState(() => _isPaused = false),
+                onMenu: () => Navigator.pop(context),
+              ),
+              if (_errorCount > 0)
+                FailureFlash(key: ValueKey('sort_fail_$_errorCount')),
+            ],
+          ),
         ),
       ),
-    ),
-   );
+    );
   }
 }
