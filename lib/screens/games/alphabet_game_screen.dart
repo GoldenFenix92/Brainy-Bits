@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../utils/app_assets.dart';
 import 'vowel_journey_screen.dart';
+import 'alphabet_data.dart';
 
 // ─── Data model ────────────────────────────────────────────────────────────
 
@@ -177,9 +178,11 @@ class AlphabetGameScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  const Text(
-                    '¡Elige una vocal para aprender!',
-                    style: TextStyle(
+                  Text(
+                    isVowelsOnly
+                        ? '¡Elige una vocal para aprender!'
+                        : '¡Elige una letra para aprender!',
+                    style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
@@ -203,38 +206,49 @@ class AlphabetGameScreen extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(20),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // Top row: A, E, I
-                    Row(
-                      children: kVowels
-                          .take(3)
-                          .map((v) => Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.all(1),
-                                  child: _VowelCard(vowel: v),
-                                ),
-                              ))
-                          .toList(),
-                    ),
-                    const SizedBox(height: 8),
-                    // Bottom row: O, U (centered)
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: kVowels
-                          .skip(3)
-                          .map((v) => SizedBox(
-                                width: MediaQuery.of(context).size.width * 0.3,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(1),
-                                  child: _VowelCard(vowel: v),
-                                ),
-                              ))
-                          .toList(),
-                    ),
-                  ],
-                ),
+                child: isVowelsOnly
+                    ? Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Row(
+                            children: kVowels
+                                .take(3)
+                                .map((v) => Expanded(
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(1),
+                                        child: _VowelCard(vowel: v),
+                                      ),
+                                    ))
+                                .toList(),
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: kVowels
+                                .skip(3)
+                                .map((v) => SizedBox(
+                                      width: MediaQuery.of(context).size.width * 0.3,
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(1),
+                                        child: _VowelCard(vowel: v),
+                                      ),
+                                    ))
+                                .toList(),
+                          ),
+                        ],
+                      )
+                    : GridView.builder(
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3,
+                          childAspectRatio: 0.85,
+                          crossAxisSpacing: 8,
+                          mainAxisSpacing: 8,
+                        ),
+                        itemCount: kAlphabetDataOrdered.length,
+                        itemBuilder: (context, index) {
+                          return _VowelCard(vowel: kAlphabetDataOrdered[index]);
+                        },
+                      ),
               ),
             ),
 
@@ -248,7 +262,9 @@ class AlphabetGameScreen extends StatelessWidget {
                       size: 16, color: Colors.grey.shade500),
                   const SizedBox(width: 6),
                   Text(
-                    'Cada vocal tiene 5 actividades divertidas',
+                    isVowelsOnly
+                        ? 'Cada vocal tiene 5 actividades divertidas'
+                        : 'Cada letra tiene 5 actividades divertidas',
                     style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                   ),
                 ],

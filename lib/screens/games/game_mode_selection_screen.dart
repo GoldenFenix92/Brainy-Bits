@@ -98,6 +98,18 @@ class GameModeSelectionScreen extends ConsumerWidget {
                     const AlphabetGameScreen(level: 1, isVowelsOnly: true))),
       ),
       _GameModeData(
+        iconPath: AppAssets.uiIconBcd,
+        title: 'Abecedario',
+        subtitle: 'Descubre todas las letras hasta la Z',
+        ageLabel: '4 – 7 años',
+        color: Colors.pink.shade500,
+        onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (_) =>
+                    const AlphabetGameScreen(level: 1, isVowelsOnly: false))),
+      ),
+      _GameModeData(
         iconPath: AppAssets.uiIconColors,
         title: 'Aprende los Colores',
         subtitle: 'Arrastra, colorea y descubre colores',

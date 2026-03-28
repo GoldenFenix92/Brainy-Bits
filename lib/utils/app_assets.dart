@@ -24,6 +24,7 @@ class AppAssets {
   static const String uiIconMath = 'assets/images/ui/icon_math.svg';
   static const String uiIconPlus = 'assets/images/ui/icon_plus.svg';
   static const String uiIconAbc = 'assets/images/ui/icon_abc.svg';
+  static const String uiIconBcd = 'assets/images/ui/icon_bcd.svg';
   static const String uiIconSort = 'assets/images/ui/icon_sort.svg';
   static const String uiIconWords = 'assets/images/ui/icon_words.svg';
   static const String uiIconColors = 'assets/images/ui/icon_colors.svg';

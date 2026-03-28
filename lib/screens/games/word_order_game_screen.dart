@@ -64,7 +64,7 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
     _WordEntry(AppAssets.animalButterfly, 'MARIPOSA'),
     _WordEntry(AppAssets.animalElephant, 'ELEFANTE'),
     _WordEntry(AppAssets.objTrumpet, 'TROMPETA'),
-    _WordEntry(AppAssets.natureMountain, 'MONTANA'),
+    _WordEntry(AppAssets.natureMountain, 'MONTAÑA'),
     _WordEntry(AppAssets.natureOceanWave, 'OCEANO'),
     _WordEntry(AppAssets.animalCrocodile, 'COCODRILO'),
     _WordEntry(AppAssets.animalPenguin, 'PINGÜINO'),

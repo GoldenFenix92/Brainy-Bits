@@ -46,26 +46,7 @@ class _Balloon {
 }
 
 const double _kBalloonSize = 68.0;
-const _wrongLetters = [
-  'B',
-  'C',
-  'D',
-  'F',
-  'G',
-  'H',
-  'J',
-  'K',
-  'L',
-  'M',
-  'N',
-  'P',
-  'R',
-  'S',
-  'T',
-  'X',
-  'Y',
-  'Z'
-];
+// wrongLetters generated dynamically during spawn
 
 class _VowelBalloonSectionState extends State<VowelBalloonSection> {
   final Random _rng = Random();
@@ -96,7 +77,10 @@ class _VowelBalloonSectionState extends State<VowelBalloonSection> {
     _correctLeft = correctCount;
     _balloons = [];
 
-    final wrongPool = List<String>.from(_wrongLetters)..shuffle(_rng);
+    const alphabet = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
+    final wrongPool = List<String>.generate(alphabet.length, (i) => alphabet[i])
+      ..remove(widget.letter)
+      ..shuffle(_rng);
 
     for (int i = 0; i < correctCount; i++) {
       _balloons.add(_Balloon(

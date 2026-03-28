@@ -63,7 +63,9 @@ class _VowelDragSectionState extends State<VowelDragSection> {
     final correctPick = correctExamples.take(3).toList(); // 3 correct
     _totalCorrect = correctPick.length;
 
-    final distractors = List.of(_kDistractorAssets)..shuffle(_rng);
+    final distractors = List.of(_kDistractorAssets)
+      ..removeWhere((d) => correctExamples.any((e) => e.assetPath == d))
+      ..shuffle(_rng);
     final distractorPick = distractors.take(2).toList(); // 2 wrong
 
     _slots = [

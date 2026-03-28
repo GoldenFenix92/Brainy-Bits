@@ -58,7 +58,7 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
     _WordEntry(AppAssets.animalEagle, 'AGUILA'),
     _WordEntry(AppAssets.natureOceanWave, 'OCEANO'),
     _WordEntry(AppAssets.objTrumpet, 'TROMPETA'),
-    _WordEntry(AppAssets.natureMountain, 'MONTANA'),
+    _WordEntry(AppAssets.natureMountain, 'MONTAÑA'),
     _WordEntry(AppAssets.animalPenguin, 'PINGÜINO'),
     _WordEntry(AppAssets.animalCrocodile, 'COCODRILO'),
     _WordEntry(AppAssets.animalTurtle, 'TORTUGA'),
@@ -263,7 +263,7 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
   void _buildLetterOptions() {
     final word = _currentEntry.word;
     final correctLetters = _missingIndices.map((i) => word[i]).toSet();
-    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const alphabet = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
     final Set<String> opts = {...correctLetters};
     while (opts.length < 8) {
       opts.add(alphabet[_rng.nextInt(alphabet.length)]);

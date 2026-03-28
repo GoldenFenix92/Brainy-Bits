@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import '../../widgets/failure_flash.dart';
 import 'alphabet_game_screen.dart';
+import 'alphabet_tracing_data.dart';
 
 /// Section 2 – Letter Tracing:
 /// Shows the letter silhouette in the background, arrow guides overlaid.
@@ -42,96 +43,12 @@ Path _buildPath(void Function(Path) builder) {
 
 // Per-letter stroke paths (normalized 0-1 coords for a 300x300 canvas)
 // Tuned to stay strictly inside the silhouette of the letter.
-final Map<String, List<_TraceStep>> _traceSteps = {
-  'A': [
-    _TraceStep(
-        _buildPath((p) => p..moveTo(0.5, 0.15)..lineTo(0.18, 0.85)), '1  Baja por la izquierda'),
-    _TraceStep(
-        _buildPath((p) => p..moveTo(0.5, 0.15)..lineTo(0.82, 0.85)), '2  Baja por la derecha'),
-    _TraceStep(
-        _buildPath((p) => p..moveTo(0.3, 0.60)..lineTo(0.7, 0.60)), '3  Línea del medio'),
-  ],
-  'a': [
-    _TraceStep(
-        _buildPath((p) => p
-          ..moveTo(0.75, 0.40)
-          ..arcToPoint(const Offset(0.35, 0.40), radius: const Radius.circular(0.25), clockwise: false)
-          ..arcToPoint(const Offset(0.35, 0.75), radius: const Radius.circular(0.25), clockwise: false)
-          ..arcToPoint(const Offset(0.75, 0.75), radius: const Radius.circular(0.25), clockwise: false)),
-        '1  El círculo'),
-    _TraceStep(
-        _buildPath((p) => p..moveTo(0.75, 0.30)..lineTo(0.75, 0.85)), '2  Baja por la derecha'),
-  ],
-  'E': [
-    _TraceStep(
-        _buildPath((p) => p..moveTo(0.25, 0.15)..lineTo(0.25, 0.85)), '1  Línea vertical'),
-    _TraceStep(
-        _buildPath((p) => p..moveTo(0.25, 0.15)..lineTo(0.75, 0.15)), '2  Línea superior'),
-    _TraceStep(
-        _buildPath((p) => p..moveTo(0.25, 0.50)..lineTo(0.65, 0.50)), '3  Línea del medio'),
-    _TraceStep(
-        _buildPath((p) => p..moveTo(0.25, 0.85)..lineTo(0.75, 0.85)), '4  Línea inferior'),
-  ],
-  'e': [
-    _TraceStep(
-        _buildPath((p) => p
-          ..moveTo(0.3, 0.55)
-          ..lineTo(0.7, 0.55)
-          ..arcToPoint(const Offset(0.5, 0.35), radius: const Radius.circular(0.22), clockwise: false)
-          ..arcToPoint(const Offset(0.3, 0.55), radius: const Radius.circular(0.22), clockwise: false)
-          ..arcToPoint(const Offset(0.7, 0.82), radius: const Radius.circular(0.22), clockwise: false)),
-        '1  Del centro y gira'),
-  ],
-  'I': [
-    _TraceStep(
-        _buildPath((p) => p..moveTo(0.35, 0.15)..lineTo(0.65, 0.15)), '1  Línea superior'),
-    _TraceStep(
-        _buildPath((p) => p..moveTo(0.5, 0.15)..lineTo(0.5, 0.85)), '2  Línea vertical'),
-    _TraceStep(
-        _buildPath((p) => p..moveTo(0.35, 0.85)..lineTo(0.65, 0.85)), '3  Línea inferior'),
-  ],
-  'i': [
-    _TraceStep(
-        _buildPath((p) => p..moveTo(0.5, 0.40)..lineTo(0.5, 0.85)), '1  Línea vertical'),
-    _TraceStep(
-        _buildPath((p) => p..moveTo(0.5, 0.18)..lineTo(0.5, 0.22)), '2  ¡El punto arriba!'),
-  ],
-  'O': [
-    _TraceStep(
-        _buildPath((p) => p
-          ..moveTo(0.5, 0.15)
-          ..arcToPoint(const Offset(0.5, 0.85), radius: const Radius.circular(0.35), clockwise: false)
-          ..arcToPoint(const Offset(0.5, 0.15), radius: const Radius.circular(0.35), clockwise: false)),
-        '1  Círculo grande'),
-  ],
-  'o': [
-    _TraceStep(
-        _buildPath((p) => p
-          ..moveTo(0.5, 0.35)
-          ..arcToPoint(const Offset(0.5, 0.80), radius: const Radius.circular(0.25), clockwise: false)
-          ..arcToPoint(const Offset(0.5, 0.35), radius: const Radius.circular(0.25), clockwise: false)),
-        '1  Círculo pequeño'),
-  ],
-  'U': [
-    _TraceStep(
-        _buildPath((p) => p
-          ..moveTo(0.25, 0.15)
-          ..lineTo(0.25, 0.60)
-          ..arcToPoint(const Offset(0.75, 0.60), radius: const Radius.circular(0.25), clockwise: false)
-          ..lineTo(0.75, 0.15)),
-        '1  Baja, da vuelta y sube'),
-  ],
-  'u': [
-    _TraceStep(
-        _buildPath((p) => p
-          ..moveTo(0.25, 0.35)
-          ..lineTo(0.25, 0.65)
-          ..arcToPoint(const Offset(0.75, 0.65), radius: const Radius.circular(0.25), clockwise: false)),
-        '1  Baja y gira'),
-    _TraceStep(
-        _buildPath((p) => p..moveTo(0.75, 0.35)..lineTo(0.75, 0.85)), '2  Baja'),
-  ],
-};
+final Map<String, List<_TraceStep>> _traceSteps = kAlphabetTracingPaths.map(
+  (key, value) => MapEntry(
+    key,
+    value.map((def) => _TraceStep(def.path, def.instruction)).toList(),
+  ),
+);
 
 class _VowelTracingSectionState extends State<VowelTracingSection>
     with TickerProviderStateMixin {
