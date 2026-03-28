@@ -317,7 +317,8 @@ class _TracingPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    final matrix = Matrix4.diagonal3Values(w, h, 1.0);
+    final matrix = Matrix4.translationValues(0.0, -h * 0.042, 0.0)
+      ..multiply(Matrix4.diagonal3Values(w, h, 1.0));
 
     // ── Letter silhouette background ──────────────────────────────────
     final bgPaint = Paint()

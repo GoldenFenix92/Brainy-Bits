@@ -20,11 +20,16 @@ final Map<String, List<TraceStepDef>> kAlphabetTracingPaths = {
   ],
   'a': [
     TraceStepDef(_build((p) => p
-      ..moveTo(0.70, 0.45)
-      ..arcToPoint(const Offset(0.30, 0.85), radius: const Radius.circular(0.25), clockwise: false)
-      ..arcToPoint(const Offset(0.70, 0.85), radius: const Radius.circular(0.25), clockwise: false)),
-      '1  Círculo'),
-    TraceStepDef(_build((p) => p..moveTo(0.70, 0.45)..lineTo(0.70, 0.85)), '2  Línea hacia abajo'),
+      ..moveTo(0.70, 0.40)
+      ..cubicTo(0.60, 0.25, 0.35, 0.25, 0.30, 0.50) // Gancho superior y lado izquierdo
+      ..cubicTo(0.25, 0.70, 0.35, 0.90, 0.55, 0.85) // Barriga inferior
+      ..cubicTo(0.65, 0.82, 0.70, 0.75, 0.70, 0.60) // Cierre de barriga al bastón
+    ), '1  La curva'),
+    TraceStepDef(_build((p) => p
+      ..moveTo(0.70, 0.35)
+      ..lineTo(0.70, 0.85)
+      ..quadraticBezierTo(0.70, 0.95, 0.80, 0.95) // Colita inferior derecha
+    ), '2  Línea y colita'),
   ],
   'B': [
     TraceStepDef(_build((p) => p..moveTo(0.25, 0.15)..lineTo(0.25, 0.85)), '1  Línea vertical baja'),
@@ -191,7 +196,7 @@ final Map<String, List<TraceStepDef>> kAlphabetTracingPaths = {
     TraceStepDef(_build((p) => p..moveTo(0.25, 0.85)..lineTo(0.25, 0.25)), '1  Sube izquierda'),
     TraceStepDef(_build((p) => p..moveTo(0.25, 0.25)..lineTo(0.75, 0.85)), '2  Diagonal derecha'),
     TraceStepDef(_build((p) => p..moveTo(0.75, 0.85)..lineTo(0.75, 0.25)), '3  Sube derecha'),
-    TraceStepDef(_build((p) => p..moveTo(0.25, 0.10)..quadraticBezierTo(0.5, -0.05, 0.75, 0.10)), '4  ¡La virguniña!'),
+    TraceStepDef(_build((p) => p..moveTo(0.25, 0.12)..cubicTo(0.40, 0.02, 0.60, 0.22, 0.75, 0.12)), '4  ¡La virguniña!'),
   ],
   'ñ': [
     TraceStepDef(_build((p) => p..moveTo(0.3, 0.45)..lineTo(0.3, 0.85)), '1  Vertical'),
@@ -199,7 +204,7 @@ final Map<String, List<TraceStepDef>> kAlphabetTracingPaths = {
       ..moveTo(0.3, 0.55)
       ..arcToPoint(const Offset(0.7, 0.55), radius: const Radius.circular(0.2), clockwise: true)
       ..lineTo(0.7, 0.85)), '2  Curva a la derecha'),
-    TraceStepDef(_build((p) => p..moveTo(0.3, 0.25)..quadraticBezierTo(0.5, 0.15, 0.7, 0.25)), '3  ¡La virguniña!'),
+    TraceStepDef(_build((p) => p..moveTo(0.30, 0.25)..cubicTo(0.45, 0.15, 0.55, 0.35, 0.70, 0.25)), '3  ¡La virguniña!'),
   ],
   'O': [
     TraceStepDef(_build((p) => p

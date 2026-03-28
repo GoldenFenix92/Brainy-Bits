@@ -36,7 +36,7 @@ const Map<String, List<String>> kVowelStartAssets = {
     AppAssets.objAirplane,
     AppAssets.animalSpider,
     AppAssets.natureTree,
-    AppAssets.animalSquirrel,
+    AppAssets.animalOstrich,
     AppAssets.animalBee, 
   ],
   'E': [
@@ -77,7 +77,7 @@ final List<VowelData> kVowels = [
       VowelAssetExample(assetPath: AppAssets.objAirplane, label: 'Avión'),
       VowelAssetExample(assetPath: AppAssets.animalSpider, label: 'Araña'),
       VowelAssetExample(assetPath: AppAssets.natureTree, label: 'Árbol'),
-      VowelAssetExample(assetPath: AppAssets.animalSquirrel, label: 'Ardilla'),
+      VowelAssetExample(assetPath: AppAssets.animalOstrich, label: 'Avestruz'),
     ],
     tracingPath: 'A',
   ),

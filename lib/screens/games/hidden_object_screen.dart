@@ -293,10 +293,10 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
       context: context,
       level: widget.level,
       score: _sessionScore,
-      onRestart: () => Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-              builder: (_) => const HiddenObjectScreen(level: 1))),
+      onRestartLevel: () => Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => HiddenObjectScreen(level: widget.level))),
+      onRestartFromStart: () => Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => const HiddenObjectScreen(level: 1))),
       onMenu: () => Navigator.pop(context),
     );
   }

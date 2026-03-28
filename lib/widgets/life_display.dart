@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'heart_widget.dart';
 
 class LifeDisplay extends StatefulWidget {
-  final int lives;
+  final num lives;
   final int maxLives;
 
   const LifeDisplay({super.key, required this.lives, this.maxLives = 5});
@@ -12,7 +12,7 @@ class LifeDisplay extends StatefulWidget {
 }
 
 class _LifeDisplayState extends State<LifeDisplay> {
-  late int _oldLives;
+  late num _oldLives;
 
   @override
   void initState() {
@@ -33,12 +33,23 @@ class _LifeDisplayState extends State<LifeDisplay> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: List.generate(widget.maxLives, (index) {
-        bool isAlive = index < widget.lives;
-        bool wasAlive = index < _oldLives;
-        
+        double fill = 0.0;
+        if (widget.lives >= index + 1) {
+          fill = 1.0;
+        } else if (widget.lives > index) {
+          fill = 0.5;
+        }
+
+        double oldFill = 0.0;
+        if (_oldLives >= index + 1) {
+          oldFill = 1.0;
+        } else if (_oldLives > index) {
+          oldFill = 0.5;
+        }
+
         return HeartWidget(
-          isAlive: isAlive,
-          wasAlive: wasAlive,
+          fill: fill,
+          oldFill: oldFill,
         );
       }),
     );

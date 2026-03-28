@@ -183,7 +183,10 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
       context: context,
       level: widget.level,
       score: _sessionScore,
-      onRestart: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const ShellGameScreen(level: 1))),
+      onRestartLevel: () => Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => ShellGameScreen(level: widget.level))),
+      onRestartFromStart: () => Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => const ShellGameScreen(level: 1))),
       onMenu: () => Navigator.pop(context),
     );
   }

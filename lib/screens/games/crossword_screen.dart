@@ -316,7 +316,10 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
       context: context,
       level: widget.level,
       score: _sessionScore,
-      onRestart: () {
+      onRestartLevel: () {
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => CrosswordScreen(level: widget.level)));
+      },
+      onRestartFromStart: () {
         Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const CrosswordScreen(level: 1)));
       },
       onMenu: () => Navigator.pop(context),

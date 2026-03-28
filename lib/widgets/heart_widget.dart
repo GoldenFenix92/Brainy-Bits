@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
 class HeartWidget extends StatefulWidget {
-  final bool isAlive;
-  final bool wasAlive;
+  final double fill; // 1.0 = full, 0.5 = half, 0.0 = broken
+  final double oldFill;
 
-  const HeartWidget({super.key, required this.isAlive, required this.wasAlive});
+  const HeartWidget({super.key, required this.fill, required this.oldFill});
 
   @override
   State<HeartWidget> createState() => _HeartWidgetState();
@@ -25,7 +25,7 @@ class _HeartWidgetState extends State<HeartWidget> with SingleTickerProviderStat
     );
     _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
 
-    if (widget.wasAlive && !widget.isAlive) {
+    if (widget.oldFill > widget.fill) {
       _startBreaking();
     }
   }
@@ -33,10 +33,9 @@ class _HeartWidgetState extends State<HeartWidget> with SingleTickerProviderStat
   @override
   void didUpdateWidget(HeartWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.isAlive && !widget.isAlive) {
+    if (oldWidget.fill > widget.fill) {
       _startBreaking();
-    } else if (widget.isAlive && !oldWidget.isAlive) {
-      // Reset if it becomes alive again (e.g. game restart)
+    } else if (widget.fill > oldWidget.fill) {
       setState(() {
         _isBreaking = false;
         _controller.reset();
@@ -46,7 +45,11 @@ class _HeartWidgetState extends State<HeartWidget> with SingleTickerProviderStat
 
   void _startBreaking() {
     setState(() => _isBreaking = true);
-    _controller.forward();
+    _controller.forward(from: 0.0).then((_) {
+      if (mounted) {
+        setState(() => _isBreaking = false);
+      }
+    });
   }
 
   @override
@@ -57,14 +60,34 @@ class _HeartWidgetState extends State<HeartWidget> with SingleTickerProviderStat
 
   @override
   Widget build(BuildContext context) {
-    if (widget.isAlive) {
+    if (widget.fill == 1.0 && !_isBreaking) {
       return const Padding(
         padding: EdgeInsets.symmetric(horizontal: 2),
         child: Icon(Icons.favorite, color: Colors.red, size: 28),
       );
     }
 
-    if (!_isBreaking) {
+    if (widget.fill == 0.5 && !_isBreaking) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2),
+        child: SizedBox(
+          width: 32,
+          height: 32,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Icon(Icons.favorite_border, color: Colors.grey.shade400, size: 28),
+              ClipRect(
+                clipper: _HalfClipper(isLeft: true),
+                child: const Icon(Icons.favorite, color: Colors.red, size: 28),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    if (widget.fill == 0.0 && !_isBreaking) {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 2),
         child: Icon(Icons.favorite_border, color: Colors.grey.shade400, size: 28),
@@ -85,29 +108,34 @@ class _HeartWidgetState extends State<HeartWidget> with SingleTickerProviderStat
             clipBehavior: Clip.none,
             alignment: Alignment.center,
             children: [
-              // Show the empty heart behind during animation or after
+              // Background outline
               Opacity(
                 opacity: _animation.value,
                 child: Icon(Icons.favorite_border, color: Colors.grey.shade400, size: 28),
               ),
-              // Left half
-              if (opacity > 0)
-                Positioned(
-                  left: -offset,
-                  top: offset * 0.5,
-                  child: Transform.rotate(
-                    angle: -angle,
-                    child: Opacity(
-                      opacity: opacity,
-                      child: ClipRect(
+              // Left half logic
+              if (widget.oldFill > 0)
+                widget.fill == 0.5
+                    ? ClipRect(
                         clipper: _HalfClipper(isLeft: true),
                         child: const Icon(Icons.favorite, color: Colors.red, size: 28),
+                      )
+                    : Positioned(
+                        left: -offset,
+                        top: offset * 0.5,
+                        child: Transform.rotate(
+                          angle: -angle,
+                          child: Opacity(
+                            opacity: opacity,
+                            child: ClipRect(
+                              clipper: _HalfClipper(isLeft: true),
+                              child: const Icon(Icons.favorite, color: Colors.red, size: 28),
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                ),
-              // Right half
-              if (opacity > 0)
+              // Right half logic
+              if (widget.oldFill == 1.0)
                 Positioned(
                   right: -offset,
                   top: offset * 0.5,

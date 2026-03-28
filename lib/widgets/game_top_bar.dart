@@ -7,7 +7,7 @@ class GameTopBar extends StatelessWidget {
   final int timeLeft;
   final int bonusSeconds;
   final Key? bonusTriggerKey;
-  final int lives;
+  final num lives;
   final int maxLives;
   final int score;
   final Color? timeColor;

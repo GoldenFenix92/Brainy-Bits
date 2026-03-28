@@ -217,14 +217,12 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
     _selectedSlotIndex = 0;
     _submitted = false;
     _buildLetterOptions();
-    if (_hasTimer) _startTimer(isNextQuestion: isNext);
+    if (_hasTimer) _startTimer();
   }
 
-  void _startTimer({bool isNextQuestion = false}) {
+  void _startTimer() {
     _timer?.cancel();
-    if (!isNextQuestion) {
-      _timeLeft = _timerLimit;
-    }
+    _timeLeft = _timerLimit;
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
       if (!mounted) {
         t.cancel();
@@ -411,10 +409,14 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
       context: context,
       level: widget.level,
       score: _sessionScore,
-      onRestart: () => Navigator.pushReplacement(
+      onRestartLevel: () => Navigator.pushReplacement(
           context,
           MaterialPageRoute(
               builder: (_) => WordGameScreen(level: widget.level))),
+      onRestartFromStart: () => Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+              builder: (_) => const WordGameScreen(level: 1))),
       onMenu: () => Navigator.pop(context),
     );
   }

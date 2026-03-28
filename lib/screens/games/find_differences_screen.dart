@@ -231,7 +231,10 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
       context: context,
       level: widget.level,
       score: _sessionScore,
-      onRestart: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const FindDifferencesScreen(level: 1))),
+      onRestartLevel: () => Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => FindDifferencesScreen(level: widget.level))),
+      onRestartFromStart: () => Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => const FindDifferencesScreen(level: 1))),
       onMenu: () => Navigator.pop(context),
     );
   }

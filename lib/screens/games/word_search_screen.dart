@@ -327,8 +327,10 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
       context: context,
       level: widget.level,
       score: _sessionScore,
-      onRestart: () => Navigator.pushReplacement(context,
-          MaterialPageRoute(builder: (_) => const WordSearchScreen(level: 1))),
+      onRestartLevel: () => Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => WordSearchScreen(level: widget.level))),
+      onRestartFromStart: () => Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => const WordSearchScreen(level: 1))),
       onMenu: () => Navigator.pop(context),
     );
   }

@@ -254,10 +254,10 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
       context: context,
       level: widget.level,
       score: _sessionScore,
-      onRestart: () => Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-              builder: (_) => const CountingGameScreen(level: 1))),
+      onRestartLevel: () => Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => CountingGameScreen(level: widget.level))),
+      onRestartFromStart: () => Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => const CountingGameScreen(level: 1))),
       onMenu: () => Navigator.pop(context),
     );
   }

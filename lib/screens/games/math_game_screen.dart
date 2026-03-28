@@ -97,11 +97,9 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
     super.dispose();
   }
 
-  void _startTimer({bool isNextQuestion = false}) {
+  void _startTimer() {
     _timer?.cancel();
-    if (!isNextQuestion) {
-      _timeLeft = _timeLimit;
-    }
+    _timeLeft = _timeLimit;
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
       if (!mounted) {
         t.cancel();
@@ -176,7 +174,7 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
     _options = opts.toList()..shuffle(_rng);
     _answered = false;
     _selectedAnswer = null;
-    _startTimer(isNextQuestion: isNext);
+    _startTimer();
   }
 
   void _next() {
@@ -238,7 +236,10 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
       context: context,
       level: widget.level,
       score: _sessionScore,
-      onRestart: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const MathGameScreen(level: 1))),
+      onRestartLevel: () => Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => MathGameScreen(level: widget.level))),
+      onRestartFromStart: () => Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => const MathGameScreen(level: 1))),
       onMenu: () => Navigator.pop(context),
     );
   }

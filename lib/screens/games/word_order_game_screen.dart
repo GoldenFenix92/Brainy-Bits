@@ -386,10 +386,10 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
       context: context,
       level: widget.level,
       score: _sessionScore,
-      onRestart: () => Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-              builder: (_) => const WordOrderGameScreen(level: 1))),
+      onRestartLevel: () => Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => WordOrderGameScreen(level: widget.level))),
+      onRestartFromStart: () => Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => const WordOrderGameScreen(level: 1))),
       onMenu: () => Navigator.pop(context),
     );
   }

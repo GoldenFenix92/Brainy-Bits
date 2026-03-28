@@ -121,14 +121,21 @@ class _VowelBalloonSectionState extends State<VowelBalloonSection> {
         if (b.popped) continue;
         b.pos = b.pos + b.vel;
         // Bounce off left/right
-        if (b.pos.dx < _kBalloonSize / 2 ||
-            b.pos.dx > _playAreaSize.width - _kBalloonSize / 2) {
-          b.vel = Offset(-b.vel.dx, b.vel.dy);
+        if (b.pos.dx < _kBalloonSize / 2) {
+          b.pos = Offset(_kBalloonSize / 2, b.pos.dy);
+          b.vel = Offset(b.vel.dx.abs(), b.vel.dy);
+        } else if (b.pos.dx > _playAreaSize.width - _kBalloonSize / 2) {
+          b.pos = Offset(_playAreaSize.width - _kBalloonSize / 2, b.pos.dy);
+          b.vel = Offset(-b.vel.dx.abs(), b.vel.dy);
         }
+
         // Bounce off top/bottom
-        if (b.pos.dy < _kBalloonSize / 2 ||
-            b.pos.dy > _playAreaSize.height - _kBalloonSize / 2) {
-          b.vel = Offset(b.vel.dx, -b.vel.dy);
+        if (b.pos.dy < _kBalloonSize / 2) {
+          b.pos = Offset(b.pos.dx, _kBalloonSize / 2);
+          b.vel = Offset(b.vel.dx, b.vel.dy.abs());
+        } else if (b.pos.dy > _playAreaSize.height - _kBalloonSize / 2) {
+          b.pos = Offset(b.pos.dx, _playAreaSize.height - _kBalloonSize / 2);
+          b.vel = Offset(b.vel.dx, -b.vel.dy.abs());
         }
 
         // Balloon–balloon collisions

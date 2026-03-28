@@ -32,7 +32,7 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
   
   int sessionScore = 0;
   int multiplier = 1;
-  int lives = 5;
+  double lives = 5.0;
 
   late AnimationController _multiplierController;
 
@@ -88,7 +88,7 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
     flipped = List<bool>.filled(cards.length, true);
     matched = List<bool>.filled(cards.length, false);
     isPreviewing = true;
-    lives = 5;
+    lives = 5.0;
     multiplier = 1;
 
     int previewSecs = widget.level <= 3 ? 3 : widget.level <= 7 ? 4 : 5;
@@ -140,9 +140,15 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
       setState(() {
         multiplier = 1;
         _errorCount++;
-        if (lives > 0) lives--;
+        if (lives > 0) {
+          if (pairsCount >= 5) {
+            lives -= 0.5;
+          } else {
+            lives -= 1.0;
+          }
+        }
       });
-      if (lives == 0) {
+      if (lives <= 0) {
         _handleGameOver();
         return;
       }
@@ -169,7 +175,10 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
       context: context,
       level: widget.level,
       score: sessionScore,
-      onRestart: () {
+      onRestartLevel: () {
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => GameScreen(level: widget.level)));
+      },
+      onRestartFromStart: () {
         Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const GameScreen(level: 1)));
       },
       onMenu: () {

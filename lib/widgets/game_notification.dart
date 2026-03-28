@@ -10,7 +10,8 @@ class GameNotification {
     required BuildContext context,
     required int level,
     required int score,
-    required VoidCallback onRestart,
+    required VoidCallback onRestartLevel,
+    required VoidCallback onRestartFromStart,
     required VoidCallback onMenu,
   }) {
     SoundManager.playGameOver();
@@ -30,23 +31,61 @@ class GameNotification {
           ],
         ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        actionsAlignment: MainAxisAlignment.center,
+        actionsPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
         actions: [
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.blue, padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10)),
-            onPressed: () {
-              Navigator.pop(context);
-              onMenu();
-            },
-            child: const Text('Menú', style: TextStyle(fontSize: 18, color: Colors.white)),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.green, padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10)),
-            onPressed: () {
-              Navigator.pop(context);
-              onRestart();
-            },
-            child: const Text('Reiniciar Juego', style: TextStyle(fontSize: 18, color: Colors.white)),
+          SizedBox(
+            width: double.maxFinite,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  ),
+                  onPressed: () {
+                    Navigator.pop(context);
+                    onRestartLevel();
+                  },
+                  child: const Text('Reintentar Nivel', style: TextStyle(fontSize: 22, color: Colors.white, fontWeight: FontWeight.bold)),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.orange,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
+                        onPressed: () {
+                          Navigator.pop(context);
+                          onRestartFromStart();
+                        },
+                        child: const Text('Reiniciar Todo', textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: Colors.white, fontWeight: FontWeight.bold)),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.blueGrey,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
+                        onPressed: () {
+                          Navigator.pop(context);
+                          onMenu();
+                        },
+                        child: const Text('Menú', textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: Colors.white, fontWeight: FontWeight.bold)),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           )
         ],
       ),
@@ -87,15 +126,22 @@ class GameNotification {
           ],
         ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        actionsAlignment: MainAxisAlignment.center,
+        actionsPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
         actions: [
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.orange, padding: const EdgeInsets.all(15)),
-            onPressed: () {
-              Navigator.pop(context);
-              onNextTurn();
-            },
-            child: Text('Jugar $p2Name', style: const TextStyle(fontSize: 20, color: Colors.white)),
+          SizedBox(
+            width: double.maxFinite,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.orange, 
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              ),
+              onPressed: () {
+                Navigator.pop(context);
+                onNextTurn();
+              },
+              child: Text('¡Jugar $p2Name!', style: const TextStyle(fontSize: 24, color: Colors.white, fontWeight: FontWeight.bold)),
+            ),
           )
         ],
       )
@@ -143,35 +189,50 @@ class GameNotification {
           ],
         ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        actionsAlignment: MainAxisAlignment.center,
+        actionsPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
         actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              onMenu();
-            },
-            child: const Text('Menú Principal', style: TextStyle(fontSize: 16)),
-          ),
-          if (hasNextLevel)
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.green, 
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              ),
-              onPressed: () {
-                Navigator.pop(context);
-                onNextLevel();
-              },
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text('Siguiente', style: TextStyle(fontSize: 18, color: Colors.white)),
-                  SizedBox(width: 8),
-                  Icon(Icons.arrow_forward, color: Colors.white, size: 20),
+          SizedBox(
+            width: double.maxFinite,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (hasNextLevel) ...[
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.green, 
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    ),
+                    onPressed: () {
+                      Navigator.pop(context);
+                      onNextLevel();
+                    },
+                    child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text('Siguiente', style: TextStyle(fontSize: 22, color: Colors.white, fontWeight: FontWeight.bold)),
+                        SizedBox(width: 8),
+                        Icon(Icons.arrow_forward, color: Colors.white, size: 28),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
                 ],
-              ),
-            )
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blueAccent,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                  onPressed: () {
+                    Navigator.pop(context);
+                    onMenu();
+                  },
+                  child: const Text('Menú Principal', style: TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.bold)),
+                ),
+              ],
+            ),
+          )
         ],
       )
     );
@@ -236,32 +297,50 @@ class GameNotification {
           ],
         ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        actionsAlignment: MainAxisAlignment.center,
+        actionsPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
         actions: [
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.blue, padding: const EdgeInsets.all(15)),
-            onPressed: () {
-              Navigator.pop(context);
-              onMenu();
-            },
-            child: const Text('Menú', style: TextStyle(fontSize: 20, color: Colors.white)),
-          ),
-          if (hasNextLevel)
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.green, padding: const EdgeInsets.all(15)),
-              onPressed: () {
-                Navigator.pop(context);
-                onNextLevel();
-              },
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text('Siguiente', style: TextStyle(fontSize: 20, color: Colors.white)),
-                  const SizedBox(width: 8),
-                  SvgPicture.asset(AppAssets.uiArrowNext, width: 24, height: 24),
+          SizedBox(
+            width: double.maxFinite,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (hasNextLevel) ...[
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.green, 
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))
+                    ),
+                    onPressed: () {
+                      Navigator.pop(context);
+                      onNextLevel();
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text('Siguiente Nivel', style: TextStyle(fontSize: 22, color: Colors.white, fontWeight: FontWeight.bold)),
+                        const SizedBox(width: 8),
+                        SvgPicture.asset(AppAssets.uiArrowNext, width: 28, height: 28),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
                 ],
-              ),
-            )
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blueGrey, 
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))
+                  ),
+                  onPressed: () {
+                    Navigator.pop(context);
+                    onMenu();
+                  },
+                  child: const Text('Volver al Menú', style: TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.bold)),
+                ),
+              ],
+            ),
+          )
         ],
       )
     );
@@ -274,19 +353,35 @@ class GameNotification {
         title: const Text('¿Cerrar Juego?', style: TextStyle(fontWeight: FontWeight.bold)),
         content: const Text('Se perderá tu progreso en este nivel si sales ahora.'),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        actionsPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Continuar Jugando'),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.redAccent,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          SizedBox(
+            width: double.maxFinite,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  ),
+                  onPressed: () => Navigator.pop(context, false),
+                  child: const Text('Continuar Jugando', style: TextStyle(fontSize: 22, color: Colors.white, fontWeight: FontWeight.bold)),
+                ),
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  onPressed: () => Navigator.pop(context, true),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.redAccent,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                  child: const Text('Salir al Menú', style: TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.bold)),
+                ),
+              ],
             ),
-            child: const Text('Salir al Menú', style: TextStyle(color: Colors.white)),
-          ),
+          )
         ],
       ),
     ) ?? false;

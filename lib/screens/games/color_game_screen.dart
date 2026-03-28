@@ -217,14 +217,12 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
       _reverseMixSelected = null;
       _reverseMixAnswered = false;
     }
-    if (_hasTimer) _startTimer(isNextQuestion: isNext);
+    if (_hasTimer) _startTimer();
   }
 
-  void _startTimer({bool isNextQuestion = false}) {
+  void _startTimer() {
     _timer?.cancel();
-    if (!isNextQuestion) {
-      _timeLeft = _timerLimit;
-    }
+    _timeLeft = _timerLimit;
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
       if (!mounted) {
         t.cancel();
@@ -317,10 +315,14 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
       context: context,
       level: widget.level,
       score: _sessionScore,
-      onRestart: () => Navigator.pushReplacement(
+      onRestartLevel: () => Navigator.pushReplacement(
           context,
           MaterialPageRoute(
               builder: (_) => ColorGameScreen(level: widget.level))),
+      onRestartFromStart: () => Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+              builder: (_) => const ColorGameScreen(level: 1))),
       onMenu: () => Navigator.pop(context),
     );
   }

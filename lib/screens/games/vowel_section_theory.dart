@@ -27,7 +27,7 @@ class _VowelTheorySectionState extends State<VowelTheorySection>
     with SingleTickerProviderStateMixin {
   late AnimationController _pulseCtrl;
   late Animation<double> _pulseAnim;
-  int _revealedCount = 0;   // examples tapped so far
+  final Set<int> _revealedIndices = {};
   bool _allRevealed = false;
 
   @override
@@ -47,11 +47,11 @@ class _VowelTheorySectionState extends State<VowelTheorySection>
     super.dispose();
   }
 
-  void _onExampleTap() {
-    if (_revealedCount < widget.vowel.examples.length) {
+  void _onExampleTap(int index) {
+    if (!_revealedIndices.contains(index)) {
       setState(() {
-        _revealedCount++;
-        if (_revealedCount >= widget.vowel.examples.length) {
+        _revealedIndices.add(index);
+        if (_revealedIndices.length >= widget.vowel.examples.length) {
           _allRevealed = true;
           if (!widget.isCompleted) widget.onComplete();
         }
@@ -157,9 +157,9 @@ class _VowelTheorySectionState extends State<VowelTheorySection>
             ),
             itemCount: examples.length,
             itemBuilder: (_, i) {
-              final revealed = i < _revealedCount;
+              final revealed = _revealedIndices.contains(i);
               return GestureDetector(
-                onTap: revealed ? null : _onExampleTap,
+                onTap: revealed ? null : () => _onExampleTap(i),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 300),
                   decoration: BoxDecoration(
