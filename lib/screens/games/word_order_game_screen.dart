@@ -9,6 +9,7 @@ import '../../widgets/animated_multiplier_badge.dart';
 import '../../widgets/game_notification.dart';
 import '../../widgets/pause_overlay.dart';
 import '../../widgets/failure_flash.dart';
+import '../../widgets/game_instructions_dialog.dart';
 import '../../utils/sound_manager.dart';
 import '../../widgets/game_top_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -206,6 +207,49 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
         vsync: this, duration: const Duration(milliseconds: 600))
       ..repeat(reverse: true);
     _generateQuestion();
+
+    if (widget.level == 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          final hasShown = activeProfile.tutorialsShown['word_order'] ?? false;
+          if (!hasShown) {
+            _showInstructions(isFirstTime: true);
+          }
+        } else {
+           _showInstructions();
+        }
+      });
+    }
+  }
+
+  void _showInstructions({bool isFirstTime = false}) {
+    if (_celebrating) return;
+    
+    setState(() => _isPaused = true);
+    GameInstructionsDialog.show(
+      context: context,
+      steps: [
+        const InstructionStep(
+          title: '¡Ordena la Palabra!',
+          description: 'Mira la imagen y las letras que están desordenadas.',
+          visual: Icon(Icons.sort_by_alpha, size: 80, color: Colors.indigo),
+        ),
+        const InstructionStep(
+          title: 'Toca las Letras',
+          description: 'Toca cada letra en el orden correcto para formar la palabra.',
+          visual: Icon(Icons.touch_app, size: 80, color: Colors.green),
+        ),
+      ]
+    ).then((_) {
+      if (mounted) setState(() => _isPaused = false);
+      if (isFirstTime) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          ref.read(profilesProvider.notifier).markTutorialShown(activeProfile.id, 'word_order');
+        }
+      }
+    });
   }
 
   @override
@@ -399,6 +443,11 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
     setState(() => _celebrating = true);
     _addPointsToProfile();
 
+    final activeProfile = ref.read(activeProfileProvider);
+    if (activeProfile != null) {
+      ref.read(profilesProvider.notifier).updateMaxLevel(activeProfile.id, 'word_order', widget.level + 1);
+    }
+
     final isMultiplayer = ref.read(isMultiplayerModeProvider);
     final currentTurn = ref.read(currentPlayerTurnProvider);
     final profiles = ref.read(profilesProvider);
@@ -511,6 +560,10 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
             actions: [
               AnimatedMultiplierBadge(
                   multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.help_outline, size: 28),
+                onPressed: _showInstructions,
+              ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {

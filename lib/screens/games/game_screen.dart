@@ -10,6 +10,7 @@ import '../../widgets/failure_flash.dart';
 import '../../widgets/game_top_bar.dart';
 import '../../utils/sound_manager.dart';
 import '../../utils/app_assets.dart';
+import '../../widgets/game_instructions_dialog.dart';
 
 class GameScreen extends ConsumerStatefulWidget {
   final int level;
@@ -62,6 +63,50 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
         vsync: this, duration: const Duration(milliseconds: 600))
       ..repeat(reverse: true);
     _setupGame();
+
+    if (widget.level == 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          final hasShown = activeProfile.tutorialsShown['memory'] ?? false;
+          if (!hasShown) {
+            _showInstructions(isFirstTime: true);
+          }
+        } else {
+           _showInstructions();
+        }
+      });
+    }
+  }
+
+  void _showInstructions({bool isFirstTime = false}) {
+    // If the game has already progressed or is checking cards, don't interrupt
+    if (sessionScore > 0 && !isFirstTime) return; 
+    
+    setState(() => isPaused = true);
+    GameInstructionsDialog.show(
+      context: context,
+      steps: [
+        const InstructionStep(
+          title: 'Memorama',
+          description: '¡Fíjate bien! Tienes unos segundos para memorizar dónde están los dibujos.',
+          visual: Icon(Icons.visibility, size: 80, color: Colors.blueAccent),
+        ),
+        const InstructionStep(
+          title: 'Encuentra las Parejas',
+          description: 'Toca dos tarjetas buscando encontrar las que son exactamente iguales.',
+          visual: Icon(Icons.content_copy, size: 80, color: Colors.orangeAccent),
+        ),
+      ]
+    ).then((_) {
+      if (mounted) setState(() => isPaused = false);
+      if (isFirstTime) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          ref.read(profilesProvider.notifier).markTutorialShown(activeProfile.id, 'memory');
+        }
+      }
+    });
   }
 
   @override
@@ -209,6 +254,12 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
 
   void _handleWin() {
     _addPointsToProfile();
+    
+    final activeProfile = ref.read(activeProfileProvider);
+    if (activeProfile != null) {
+      ref.read(profilesProvider.notifier).updateMaxLevel(activeProfile.id, 'memory', widget.level + 1);
+    }
+
     final isMultiplayer = ref.read(isMultiplayerModeProvider);
     final currentTurn = ref.read(currentPlayerTurnProvider);
     final profiles = ref.read(profilesProvider);
@@ -293,6 +344,10 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
           ),
         actions: [
           AnimatedMultiplierBadge(multiplier: multiplier, controller: _multiplierController),
+          IconButton(
+            icon: const Icon(Icons.help_outline, size: 28),
+            onPressed: _showInstructions,
+          ),
           const SizedBox(width: 8),
           IconButton(
             icon: const Icon(Icons.pause, size: 28),

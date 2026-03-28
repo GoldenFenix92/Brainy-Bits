@@ -12,6 +12,7 @@ import '../../widgets/failure_flash.dart';
 import '../../utils/sound_manager.dart';
 import '../../widgets/game_top_bar.dart';
 import '../../utils/app_assets.dart';
+import '../../widgets/game_instructions_dialog.dart';
 
 class ShellGameScreen extends ConsumerStatefulWidget {
   final int level;
@@ -67,9 +68,54 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
         vsync: this, duration: const Duration(milliseconds: 600))
       ..repeat(reverse: true);
     _setupDifficulty();
-    // Use addPostFrameCallback to ensure the first build happens then start the game
+    
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (widget.level == 1) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          final hasShown = activeProfile.tutorialsShown['shell'] ?? false;
+          if (!hasShown) {
+             _showInstructions(isFirstTime: true);
+             return;
+          }
+        } else {
+           _showInstructions(isFirstTime: true);
+           return;
+        }
+      }
       _startRound();
+    });
+  }
+
+  void _showInstructions({bool isFirstTime = false}) {
+    if (_celebrating) return;
+    
+    setState(() => _isPaused = true);
+    GameInstructionsDialog.show(
+      context: context,
+      steps: [
+        const InstructionStep(
+          title: '¿Dónde está?',
+          description: 'Fíjate bien en qué sombrero mágico se esconde el conejo.',
+          visual: Icon(Icons.visibility, size: 80, color: Colors.indigoAccent),
+        ),
+        const InstructionStep(
+          title: 'Sigue el Sombrero',
+          description: '¡Los sombreros darán vueltas! No le quites el ojo de encima al correcto y tócalo cuando se detengan.',
+          visual: Icon(Icons.swap_horiz, size: 80, color: Colors.orangeAccent),
+        ),
+      ]
+    ).then((_) {
+      if (mounted) setState(() => _isPaused = false);
+      if (isFirstTime) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          ref.read(profilesProvider.notifier).markTutorialShown(activeProfile.id, 'shell');
+        }
+      }
+      if (_gameState == ShellGameState.idle) {
+        _startRound();
+      }
     });
   }
 
@@ -236,6 +282,11 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
   void _onLevelComplete() {
     setState(() => _celebrating = true);
     _addPointsToProfile();
+    
+    final activeProfile = ref.read(activeProfileProvider);
+    if (activeProfile != null) {
+      ref.read(profilesProvider.notifier).updateMaxLevel(activeProfile.id, 'shell', widget.level + 1);
+    }
 
     final isMultiplayer = ref.read(isMultiplayerModeProvider);
     final currentTurn = ref.read(currentPlayerTurnProvider);
@@ -339,6 +390,10 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
             ),
             actions: [
               AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.help_outline, size: 28),
+                onPressed: _showInstructions,
+              ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {

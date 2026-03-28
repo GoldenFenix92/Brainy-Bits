@@ -291,31 +291,35 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
             icon: const Icon(Icons.arrow_back_ios_new),
             onPressed: () => Navigator.maybePop(context),
           ),
-          title: Row(
-            children: [
-              const Text(
-                'Vocal  ',
-                style: TextStyle(fontSize: 16),
-              ),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                decoration: BoxDecoration(
-                  color: Colors.white.withAlpha(60),
-                  borderRadius: BorderRadius.circular(12),
+          title: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'Vocal  ',
+                  style: TextStyle(fontSize: 16),
                 ),
-                child: Text(
-                  _currentLetter,
-                  style: const TextStyle(
-                      fontSize: 22, fontWeight: FontWeight.bold),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withAlpha(60),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    _currentLetter,
+                    style: const TextStyle(
+                        fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
                 ),
-              ),
-              const Spacer(),
-              Text(
-                _isUppercase ? 'MAYÚSCULA' : 'minúscula',
-                style: const TextStyle(fontSize: 12),
-              ),
-            ],
+                const SizedBox(width: 8),
+                Text(
+                  _isUppercase ? 'MAYÚSCULA' : 'minúscula',
+                  style: const TextStyle(fontSize: 12),
+                ),
+              ],
+            ),
           ),
         ),
         body: Column(
@@ -414,12 +418,14 @@ class _ProgressDots extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 3),
-                Text(
-                  _labels[i],
-                  style: TextStyle(
-                    fontSize: 9,
-                    fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
-                    color: isCurrent ? color : Colors.grey.shade500,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    _labels[i],
+                    style: TextStyle(
+                      fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
+                      color: isCurrent ? color : Colors.grey.shade500,
+                    ),
                   ),
                 ),
               ],

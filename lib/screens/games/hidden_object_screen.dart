@@ -13,6 +13,7 @@ import '../../widgets/game_top_bar.dart';
 import '../../utils/sound_manager.dart';
 import '../../utils/app_assets.dart';
 import '../../utils/responsive_utils.dart';
+import '../../widgets/game_instructions_dialog.dart';
 
 class HiddenObjectScreen extends ConsumerStatefulWidget {
   final int level;
@@ -173,6 +174,49 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
     )..repeat(reverse: true);
     _setupLevel();
     _startTimer();
+
+    if (widget.level == 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          final hasShown = activeProfile.tutorialsShown['hidden_object'] ?? false;
+          if (!hasShown) {
+            _showInstructions(isFirstTime: true);
+          }
+        } else {
+           _showInstructions();
+        }
+      });
+    }
+  }
+
+  void _showInstructions({bool isFirstTime = false}) {
+    if (_celebrating) return;
+    
+    setState(() => _isPaused = true);
+    GameInstructionsDialog.show(
+      context: context,
+      steps: [
+        const InstructionStep(
+          title: 'Objetos Perdidos',
+          description: 'Busca los objetos descritos en la caja inferior dentro del escenario.',
+          visual: Icon(Icons.saved_search, size: 80, color: Colors.indigoAccent),
+        ),
+        const InstructionStep(
+          title: 'El Tiempo Corre',
+          description: '¡Tócalos cuando los descubras! Encuéntralos todos antes de que se agote el tiempo.',
+          visual: Icon(Icons.timer, size: 80, color: Colors.redAccent),
+        ),
+      ]
+    ).then((_) {
+      if (mounted) setState(() => _isPaused = false);
+      if (isFirstTime) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          ref.read(profilesProvider.notifier).markTutorialShown(activeProfile.id, 'hidden_object');
+        }
+      }
+    });
   }
 
   @override
@@ -348,6 +392,11 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
     setState(() => _celebrating = true);
     _addPointsToProfile();
 
+    final activeProfile = ref.read(activeProfileProvider);
+    if (activeProfile != null) {
+      ref.read(profilesProvider.notifier).updateMaxLevel(activeProfile.id, 'hidden_object', widget.level + 1);
+    }
+
     final isMultiplayer = ref.read(isMultiplayerModeProvider);
     final currentTurn = ref.read(currentPlayerTurnProvider);
     final profiles = ref.read(profilesProvider);
@@ -450,6 +499,10 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
             actions: [
               AnimatedMultiplierBadge(
                   multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.help_outline, size: 28),
+                onPressed: _showInstructions,
+              ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {

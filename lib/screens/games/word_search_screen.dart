@@ -11,6 +11,7 @@ import '../../widgets/pause_overlay.dart';
 import '../../widgets/failure_flash.dart';
 import '../../utils/sound_manager.dart';
 import '../../widgets/game_top_bar.dart';
+import '../../widgets/game_instructions_dialog.dart';
 
 class WordSearchScreen extends ConsumerStatefulWidget {
   final int level;
@@ -98,6 +99,49 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
         vsync: this, duration: const Duration(milliseconds: 600))
       ..repeat(reverse: true);
     _setupLevel();
+
+    if (widget.level == 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          final hasShown = activeProfile.tutorialsShown['word_search'] ?? false;
+          if (!hasShown) {
+            _showInstructions(isFirstTime: true);
+          }
+        } else {
+           _showInstructions();
+        }
+      });
+    }
+  }
+
+  void _showInstructions({bool isFirstTime = false}) {
+    if (_celebrating) return;
+    
+    setState(() => _isPaused = true);
+    GameInstructionsDialog.show(
+      context: context,
+      steps: [
+        const InstructionStep(
+          title: '¡A Buscar Palabras!',
+          description: 'Busca las palabras de la lista roja escondidas en la cuadrícula.',
+          visual: Icon(Icons.search, size: 80, color: Colors.blueAccent),
+        ),
+        const InstructionStep(
+          title: 'Desliza para Seleccionar',
+          description: 'Toca la primera letra y arrastra tu dedo hasta dibujar una línea sobre toda la palabra.',
+          visual: Icon(Icons.swipe, size: 80, color: Colors.green),
+        ),
+      ]
+    ).then((_) {
+      if (mounted) setState(() => _isPaused = false);
+      if (isFirstTime) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          ref.read(profilesProvider.notifier).markTutorialShown(activeProfile.id, 'word_search');
+        }
+      }
+    });
   }
 
   @override
@@ -339,6 +383,11 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
     setState(() => _celebrating = true);
     _addPointsToProfile();
 
+    final activeProfile = ref.read(activeProfileProvider);
+    if (activeProfile != null) {
+      ref.read(profilesProvider.notifier).updateMaxLevel(activeProfile.id, 'word_search', widget.level + 1);
+    }
+
     final isMultiplayer = ref.read(isMultiplayerModeProvider);
     final currentTurn = ref.read(currentPlayerTurnProvider);
     final profiles = ref.read(profilesProvider);
@@ -442,6 +491,10 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
             actions: [
               AnimatedMultiplierBadge(
                   multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.help_outline, size: 28),
+                onPressed: _showInstructions,
+              ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {

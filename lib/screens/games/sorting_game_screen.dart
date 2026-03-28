@@ -12,6 +12,7 @@ import '../../widgets/failure_flash.dart';
 import '../../widgets/animated_multiplier_badge.dart';
 import '../../utils/sound_manager.dart';
 import '../../utils/app_assets.dart';
+import '../../widgets/game_instructions_dialog.dart';
 
 enum _SortCategory {
   red,
@@ -173,6 +174,49 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
         vsync: this, duration: const Duration(milliseconds: 600))
       ..repeat(reverse: true);
     _setupRound();
+
+    if (widget.level == 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          final hasShown = activeProfile.tutorialsShown['sorting'] ?? false;
+          if (!hasShown) {
+            _showInstructions(isFirstTime: true);
+          }
+        } else {
+           _showInstructions();
+        }
+      });
+    }
+  }
+
+  void _showInstructions({bool isFirstTime = false}) {
+    if (_celebrating) return;
+    
+    setState(() => _isPaused = true);
+    GameInstructionsDialog.show(
+      context: context,
+      steps: [
+        const InstructionStep(
+          title: '¡A Clasificar!',
+          description: 'Observa la categoría en la parte superior y decide a qué caja pertenece cada objeto.',
+          visual: Icon(Icons.category, size: 80, color: Colors.purple),
+        ),
+        const InstructionStep(
+          title: 'Arrastra y Suelta',
+          description: 'Arrastra con tu dedo cada objeto a su grupo correcto. ¡Hazlo rápido para multiplicar tus puntos!',
+          visual: Icon(Icons.drag_indicator, size: 80, color: Colors.orange),
+        ),
+      ]
+    ).then((_) {
+      if (mounted) setState(() => _isPaused = false);
+      if (isFirstTime) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          ref.read(profilesProvider.notifier).markTutorialShown(activeProfile.id, 'sorting');
+        }
+      }
+    });
   }
 
   @override
@@ -314,6 +358,11 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
   void _onLevelComplete() {
     setState(() => _celebrating = true);
     _addPointsToProfile();
+
+    final activeProfile = ref.read(activeProfileProvider);
+    if (activeProfile != null) {
+      ref.read(profilesProvider.notifier).updateMaxLevel(activeProfile.id, 'sorting', widget.level + 1);
+    }
 
     final isMultiplayer = ref.read(isMultiplayerModeProvider);
     final currentTurn = ref.read(currentPlayerTurnProvider);
@@ -496,6 +545,10 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
             actions: [
               AnimatedMultiplierBadge(
                   multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.help_outline, size: 28),
+                onPressed: _showInstructions,
+              ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {

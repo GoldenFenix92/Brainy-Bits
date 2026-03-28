@@ -43,7 +43,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
         onTap: () => Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (_) => const CountingGameScreen(level: 1))),
+                builder: (_) => CountingGameScreen(level: currentProfile?.unlockedLevels['counting'] ?? 1))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconPlus,
@@ -52,7 +52,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
         ageLabel: '5 – 10 años',
         color: Colors.orange.shade600,
         onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const MathGameScreen(level: 1))),
+            MaterialPageRoute(builder: (_) => MathGameScreen(level: currentProfile?.unlockedLevels['math'] ?? 1))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconCompleteWord,
@@ -61,7 +61,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
         ageLabel: '4 – 8 años',
         color: Colors.green.shade500,
         onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const WordGameScreen(level: 1))),
+            MaterialPageRoute(builder: (_) => WordGameScreen(level: currentProfile?.unlockedLevels['word_complete'] ?? 1))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconSort,
@@ -72,7 +72,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
         onTap: () => Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (_) => const SortingGameScreen(level: 1))),
+                builder: (_) => SortingGameScreen(level: currentProfile?.unlockedLevels['sorting'] ?? 1))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconWords,
@@ -83,7 +83,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
         onTap: () => Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (_) => const WordOrderGameScreen(level: 1))),
+                builder: (_) => WordOrderGameScreen(level: currentProfile?.unlockedLevels['word_order'] ?? 1))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconAbc,
@@ -95,7 +95,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
             context,
             MaterialPageRoute(
                 builder: (_) =>
-                    const AlphabetGameScreen(level: 1, isVowelsOnly: true))),
+                    AlphabetGameScreen(level: currentProfile?.unlockedLevels['vowels'] ?? 1, isVowelsOnly: true))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconBcd,
@@ -107,7 +107,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
             context,
             MaterialPageRoute(
                 builder: (_) =>
-                    const AlphabetGameScreen(level: 1, isVowelsOnly: false))),
+                    AlphabetGameScreen(level: currentProfile?.unlockedLevels['alphabet'] ?? 1, isVowelsOnly: false))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconColors,
@@ -116,7 +116,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
         ageLabel: '2 – 5 años',
         color: Colors.pink.shade400,
         onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const ColorGameScreen(level: 1))),
+            MaterialPageRoute(builder: (_) => ColorGameScreen(level: currentProfile?.unlockedLevels['colors'] ?? 1))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconMemory,
@@ -125,7 +125,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
         ageLabel: '3 – 12 años',
         color: Colors.teal.shade500,
         onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const GameScreen(level: 1))),
+            MaterialPageRoute(builder: (_) => GameScreen(level: currentProfile?.unlockedLevels['memory'] ?? 1))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconMagic,
@@ -134,7 +134,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
         ageLabel: '4 – 12 años',
         color: Colors.red.shade500,
         onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const ShellGameScreen(level: 1))),
+            MaterialPageRoute(builder: (_) => ShellGameScreen(level: currentProfile?.unlockedLevels['shell'] ?? 1))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconDiff,
@@ -145,7 +145,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
         onTap: () => Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (_) => const FindDifferencesScreen(level: 1))),
+                builder: (_) => FindDifferencesScreen(level: currentProfile?.unlockedLevels['find_differences'] ?? 1))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconWordSearch, // Reusing Words for Search
@@ -156,7 +156,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
         onTap: () => Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (_) => const WordSearchScreen(level: 1))),
+                builder: (_) => WordSearchScreen(level: currentProfile?.unlockedLevels['word_search'] ?? 1))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconCrossword,
@@ -165,7 +165,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
         ageLabel: '6 – 12 años',
         color: Colors.purple.shade500,
         onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const CrosswordScreen(level: 1))),
+            MaterialPageRoute(builder: (_) => CrosswordScreen(level: currentProfile?.unlockedLevels['crossword'] ?? 1))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconSearch,
@@ -176,7 +176,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
         onTap: () => Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (_) => const HiddenObjectScreen(level: 1))),
+                builder: (_) => HiddenObjectScreen(level: currentProfile?.unlockedLevels['hidden_object'] ?? 1))),
       ),
     ];
 

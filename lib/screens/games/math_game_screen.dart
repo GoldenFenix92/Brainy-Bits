@@ -8,6 +8,7 @@ import '../../widgets/celebration_overlay.dart';
 import '../../widgets/animated_multiplier_badge.dart';
 import '../../widgets/game_top_bar.dart';
 import '../../widgets/game_notification.dart';
+import '../../widgets/game_instructions_dialog.dart';
 import '../../widgets/pause_overlay.dart';
 import '../../widgets/failure_flash.dart';
 import '../../utils/sound_manager.dart';
@@ -88,6 +89,89 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
         vsync: this, duration: const Duration(milliseconds: 600))
       ..repeat(reverse: true);
     _generateQuestion();
+
+    if (widget.level == 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        // Obtenemos el perfil activo de manera sincrónica usando read
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          final hasShown = activeProfile.tutorialsShown['math'] ?? false;
+          if (!hasShown) {
+            _showInstructions(isFirstTime: true);
+          }
+        } else {
+           _showInstructions();
+        }
+      });
+    }
+  }
+
+  void _showInstructions({bool isFirstTime = false}) {
+    if (_celebrating) return;
+    
+    setState(() => _isPaused = true);
+    GameInstructionsDialog.show(
+      context: context,
+      steps: [
+        const InstructionStep(
+          title: '¡Resuelve la Operación!',
+          description: 'Observa los números en el centro de tu pantalla.',
+          visual: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text('2 + 3 = ?', style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold, color: Colors.blueAccent)),
+              SizedBox(height: 10),
+              Icon(Icons.visibility, size: 40, color: Colors.blueAccent),
+            ],
+          ),
+        ),
+        InstructionStep(
+          title: 'Elige la Respuesta',
+          description: 'Revisa las opciones abajo y toca el número correcto.',
+          visual: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+               Container(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.grey.shade300)),
+                child: const Text('4', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold))),
+               const SizedBox(width: 10),
+               Stack(
+                 alignment: Alignment.center,
+                 children: [
+                   Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    decoration: BoxDecoration(color: Colors.green.shade300, borderRadius: BorderRadius.circular(10)),
+                    child: const Text('5', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white))),
+                   const Positioned(bottom: -10, right: -10, child: Icon(Icons.touch_app, size: 30, color: Colors.amber)),
+                 ],
+               ),
+            ],
+          ),
+        ),
+        const InstructionStep(
+          title: '¡No dejes que el tiempo acabe!',
+          description: 'Si tienes dudas, no tardes tanto o perderás una vida.',
+          visual: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.timer, size: 50, color: Colors.redAccent),
+              SizedBox(width: 20),
+              Icon(Icons.favorite, size: 40, color: Colors.red),
+              Icon(Icons.favorite_border, size: 40, color: Colors.grey),
+            ],
+          ),
+        ),
+      ]
+    ).then((_) {
+      if (mounted) setState(() => _isPaused = false);
+      if (isFirstTime) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          ref.read(profilesProvider.notifier).markTutorialShown(activeProfile.id, 'math');
+        }
+      }
+    });
   }
 
   @override
@@ -249,6 +333,11 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
     _addPointsToProfile();
     setState(() => _celebrating = true);
 
+    final activeProfile = ref.read(activeProfileProvider);
+    if (activeProfile != null) {
+      ref.read(profilesProvider.notifier).updateMaxLevel(activeProfile.id, 'math', widget.level + 1);
+    }
+
     final isMultiplayer = ref.read(isMultiplayerModeProvider);
     final currentTurn = ref.read(currentPlayerTurnProvider);
     final profiles = ref.read(profilesProvider);
@@ -354,6 +443,10 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
             ),
             actions: [
             AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
+            IconButton(
+              icon: const Icon(Icons.help_outline, size: 28),
+              onPressed: _showInstructions,
+            ),
             IconButton(
               icon: const Icon(Icons.pause, size: 28),
               onPressed: () {

@@ -13,6 +13,7 @@ import '../../utils/sound_manager.dart';
 import '../../widgets/game_top_bar.dart';
 import '../../utils/app_assets.dart';
 import '../../utils/responsive_utils.dart';
+import '../../widgets/game_instructions_dialog.dart';
 
 class FindDifferencesScreen extends ConsumerStatefulWidget {
   final int level;
@@ -165,6 +166,49 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
     super.initState();
     _multiplierController = AnimationController(vsync: this, duration: const Duration(milliseconds: 600))..repeat(reverse: true);
     _setupLevel();
+
+    if (widget.level == 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          final hasShown = activeProfile.tutorialsShown['find_differences'] ?? false;
+          if (!hasShown) {
+            _showInstructions(isFirstTime: true);
+          }
+        } else {
+           _showInstructions();
+        }
+      });
+    }
+  }
+
+  void _showInstructions({bool isFirstTime = false}) {
+    if (_celebrating) return;
+    
+    setState(() => _isPaused = true);
+    GameInstructionsDialog.show(
+      context: context,
+      steps: [
+        const InstructionStep(
+          title: 'Observa Atentamente',
+          description: 'Revisa cuidadosamente ambas imágenes. ¡Parecen idénticas pero tienen secretos!',
+          visual: Icon(Icons.visibility, size: 80, color: Colors.blueAccent),
+        ),
+        const InstructionStep(
+          title: 'Atrapa las Diferencias',
+          description: 'Cuando encuentres un objeto diferente, tócalo rápidamente. Usa todo el tiempo que necesites.',
+          visual: Icon(Icons.touch_app, size: 80, color: Colors.orangeAccent),
+        ),
+      ]
+    ).then((_) {
+      if (mounted) setState(() => _isPaused = false);
+      if (isFirstTime) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          ref.read(profilesProvider.notifier).markTutorialShown(activeProfile.id, 'find_differences');
+        }
+      }
+    });
   }
 
   @override
@@ -280,6 +324,12 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
   void _onLevelComplete() {
     setState(() => _celebrating = true);
     _addPointsToProfile();
+    
+    final activeProfile = ref.read(activeProfileProvider);
+    if (activeProfile != null) {
+      ref.read(profilesProvider.notifier).updateMaxLevel(activeProfile.id, 'find_differences', widget.level + 1);
+    }
+
     final isMultiplayer = ref.read(isMultiplayerModeProvider);
     final currentTurn = ref.read(currentPlayerTurnProvider);
     final profiles = ref.read(profilesProvider);
@@ -367,6 +417,10 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
             ),
             actions: [
               AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.help_outline, size: 28),
+                onPressed: _showInstructions,
+              ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {

@@ -12,6 +12,7 @@ import '../../utils/sound_manager.dart';
 import '../../utils/app_assets.dart';
 import '../../widgets/pause_overlay.dart';
 import '../../widgets/failure_flash.dart';
+import '../../widgets/game_instructions_dialog.dart';
 
 class _WordEntry {
   final String assetPath;
@@ -196,6 +197,49 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
         vsync: this, duration: const Duration(milliseconds: 600))
       ..repeat(reverse: true);
     _generateQuestion();
+
+    if (widget.level == 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          final hasShown = activeProfile.tutorialsShown['word_complete'] ?? false;
+          if (!hasShown) {
+            _showInstructions(isFirstTime: true);
+          }
+        } else {
+           _showInstructions();
+        }
+      });
+    }
+  }
+
+  void _showInstructions({bool isFirstTime = false}) {
+    if (_celebrating) return;
+    
+    setState(() => _isPaused = true);
+    GameInstructionsDialog.show(
+      context: context,
+      steps: [
+        const InstructionStep(
+          title: '¡Completa la Palabra!',
+          description: 'Adivina qué letras faltan para completar el nombre de la imagen.',
+          visual: Icon(Icons.spellcheck, size: 80, color: Colors.blueAccent),
+        ),
+        const InstructionStep(
+          title: 'Elige la Letra Correcta',
+          description: 'Revisa las opciones abajo y toca la letra que falta.',
+          visual: Icon(Icons.touch_app, size: 80, color: Colors.green),
+        ),
+      ]
+    ).then((_) {
+      if (mounted) setState(() => _isPaused = false);
+      if (isFirstTime) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          ref.read(profilesProvider.notifier).markTutorialShown(activeProfile.id, 'word_complete');
+        }
+      }
+    });
   }
 
   @override
@@ -426,6 +470,11 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
     setState(() => _celebrating = true);
     _addPointsToProfile();
 
+    final activeProfile = ref.read(activeProfileProvider);
+    if (activeProfile != null) {
+      ref.read(profilesProvider.notifier).updateMaxLevel(activeProfile.id, 'word_complete', widget.level + 1);
+    }
+
     final isMultiplayer = ref.read(isMultiplayerModeProvider);
     final currentTurn = ref.read(currentPlayerTurnProvider);
     final profiles = ref.read(profilesProvider);
@@ -618,6 +667,10 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
             actions: [
               AnimatedMultiplierBadge(
                   multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.help_outline, size: 28),
+                onPressed: _showInstructions,
+              ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {

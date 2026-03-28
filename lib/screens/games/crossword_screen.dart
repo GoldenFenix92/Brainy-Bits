@@ -10,6 +10,7 @@ import '../../widgets/pause_overlay.dart';
 import '../../widgets/failure_flash.dart';
 import '../../widgets/game_top_bar.dart';
 import '../../utils/sound_manager.dart';
+import '../../widgets/game_instructions_dialog.dart';
 
 class CrosswordScreen extends ConsumerStatefulWidget {
   final int level;
@@ -75,6 +76,49 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
       duration: const Duration(milliseconds: 600),
     )..repeat(reverse: true);
     _setupLevel();
+
+    if (widget.level == 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          final hasShown = activeProfile.tutorialsShown['crossword'] ?? false;
+          if (!hasShown) {
+            _showInstructions(isFirstTime: true);
+          }
+        } else {
+           _showInstructions();
+        }
+      });
+    }
+  }
+
+  void _showInstructions({bool isFirstTime = false}) {
+    if (_celebrating) return;
+    
+    setState(() => _isPaused = true);
+    GameInstructionsDialog.show(
+      context: context,
+      steps: [
+        const InstructionStep(
+          title: 'Sigue las Pistas',
+          description: 'Lee las descripciones en la parte inferior para descubrir la palabra secreta.',
+          visual: Icon(Icons.wb_incandescent_outlined, size: 80, color: Colors.amber),
+        ),
+        const InstructionStep(
+          title: 'Arrastra y Suelta',
+          description: 'Arrastra la palabra correcta desde las opciones debajo hasta su lugar en la cuadrícula.',
+          visual: Icon(Icons.drag_indicator, size: 80, color: Colors.purple),
+        ),
+      ]
+    ).then((_) {
+      if (mounted) setState(() => _isPaused = false);
+      if (isFirstTime) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          ref.read(profilesProvider.notifier).markTutorialShown(activeProfile.id, 'crossword');
+        }
+      }
+    });
   }
 
   @override
@@ -329,6 +373,12 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
   void _onLevelComplete() {
     setState(() => _celebrating = true);
     _addPointsToProfile();
+
+    final activeProfile = ref.read(activeProfileProvider);
+    if (activeProfile != null) {
+      ref.read(profilesProvider.notifier).updateMaxLevel(activeProfile.id, 'crossword', widget.level + 1);
+    }
+
     final isMultiplayer = ref.read(isMultiplayerModeProvider);
     final currentTurn = ref.read(currentPlayerTurnProvider);
     final profiles = ref.read(profilesProvider);
@@ -420,6 +470,10 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
             ),
             actions: [
               AnimatedMultiplierBadge(multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.help_outline, size: 28),
+                onPressed: _showInstructions,
+              ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {

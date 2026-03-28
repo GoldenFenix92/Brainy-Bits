@@ -12,6 +12,7 @@ import '../../widgets/failure_flash.dart';
 import '../../widgets/game_top_bar.dart';
 import '../../utils/sound_manager.dart';
 import '../../utils/app_assets.dart';
+import '../../widgets/game_instructions_dialog.dart';
 
 // ── Color data ──────────────────────────────────────────────────────────────
 
@@ -173,6 +174,49 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
       TweenSequenceItem(tween: Tween(begin: 1.0, end: 0.0), weight: 20),
     ]).animate(_handCtrl);
     if (_isDragMode && widget.level == 1) _handCtrl.repeat();
+
+    if (widget.level == 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          final hasShown = activeProfile.tutorialsShown['colors'] ?? false;
+          if (!hasShown) {
+             _showInstructions(isFirstTime: true);
+          }
+        } else {
+           _showInstructions();
+        }
+      });
+    }
+  }
+
+  void _showInstructions({bool isFirstTime = false}) {
+    if (_celebrating) return;
+    
+    setState(() => _isPaused = true);
+    GameInstructionsDialog.show(
+      context: context,
+      steps: [
+        const InstructionStep(
+          title: 'Aprende los Colores',
+          description: 'Observa el objeto dibujado y arrastra la cubeta del color correcto para pintarlo.',
+          visual: Icon(Icons.palette, size: 80, color: Colors.blueAccent),
+        ),
+        const InstructionStep(
+          title: '¡A Mezclar!',
+          description: 'En niveles avanzados, tendrás que mezclar colores para conseguir uno nuevo. ¡Inténtalo!',
+          visual: Icon(Icons.color_lens, size: 80, color: Colors.orangeAccent),
+        ),
+      ]
+    ).then((_) {
+      if (mounted) setState(() => _isPaused = false);
+      if (isFirstTime) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          ref.read(profilesProvider.notifier).markTutorialShown(activeProfile.id, 'colors');
+        }
+      }
+    });
   }
 
   @override
@@ -675,6 +719,12 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
     _timer?.cancel();
     _addPointsToProfile();
     setState(() => _celebrating = true);
+
+    final activeProfile = ref.read(activeProfileProvider);
+    if (activeProfile != null) {
+      ref.read(profilesProvider.notifier).updateMaxLevel(activeProfile.id, 'colors', widget.level + 1);
+    }
+
     final isMultiplayer = ref.read(isMultiplayerModeProvider);
     final currentTurn = ref.read(currentPlayerTurnProvider);
     final profiles = ref.read(profilesProvider);
@@ -774,6 +824,10 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
             actions: [
               AnimatedMultiplierBadge(
                   multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.help_outline, size: 28),
+                onPressed: _showInstructions,
+              ),
               IconButton(
                   icon: const Icon(Icons.pause, size: 28),
                   onPressed: () {

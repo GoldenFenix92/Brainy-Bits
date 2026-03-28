@@ -8,6 +8,7 @@ import '../../widgets/celebration_overlay.dart';
 import '../../widgets/animated_multiplier_badge.dart';
 import '../../widgets/game_top_bar.dart';
 import '../../widgets/game_notification.dart';
+import '../../widgets/game_instructions_dialog.dart';
 import '../../widgets/pause_overlay.dart';
 import '../../widgets/failure_flash.dart';
 import '../../utils/sound_manager.dart';
@@ -107,6 +108,102 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
         vsync: this, duration: const Duration(milliseconds: 600))
       ..repeat(reverse: true);
     _generateQuestion();
+
+    if (widget.level == 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        // Obtenemos el perfil activo de manera sincrónica usando read
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          final hasShown = activeProfile.tutorialsShown['counting'] ?? false;
+          if (!hasShown) {
+            _showInstructions(isFirstTime: true);
+          }
+        } else {
+           // Fallback en caso de no haber perfil cargado aún
+           _showInstructions();
+        }
+      });
+    }
+  }
+
+  void _showInstructions({bool isFirstTime = false}) {
+    if (_celebrating) return;
+    
+    setState(() => _isPaused = true);
+    GameInstructionsDialog.show(
+      context: context,
+      steps: [
+        InstructionStep(
+          title: '¿Qué ves?',
+          description: 'Busca los objetos iguales a la figura del centro.',
+          visual: Stack(
+            alignment: Alignment.center,
+            children: [
+              const Icon(Icons.search, size: 100, color: Colors.blueAccent),
+              Positioned(
+                top: 40,
+                child: SvgPicture.asset(AppAssets.foodApple, width: 40),
+              ),
+            ],
+          ),
+        ),
+        InstructionStep(
+          title: '¡Cuéntalos!',
+          description: 'Señala uno por uno para saber cuántos hay.',
+          visual: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _buildInstructionApple('1', Colors.red),
+              const SizedBox(width: 10),
+              _buildInstructionApple('2', Colors.orange),
+              const SizedBox(width: 10),
+              _buildInstructionApple('3', Colors.green),
+            ],
+          ),
+        ),
+        InstructionStep(
+          title: 'Toca la respuesta',
+          description: 'Selecciona el número correcto en los botones de abajo.',
+          visual: Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                decoration: BoxDecoration(
+                  color: Colors.green.shade300,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: const Text('3', style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold, color: Colors.white)),
+              ),
+              const Positioned(
+                bottom: -20,
+                right: -20,
+                child: Icon(Icons.touch_app, size: 60, color: Colors.amber),
+              ),
+            ],
+          ),
+        ),
+      ]
+    ).then((_) {
+      if (mounted) setState(() => _isPaused = false);
+      if (isFirstTime) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          ref.read(profilesProvider.notifier).markTutorialShown(activeProfile.id, 'counting');
+        }
+      }
+    });
+  }
+
+  Widget _buildInstructionApple(String number, Color color) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SvgPicture.asset(AppAssets.foodApple, width: 40),
+        const SizedBox(height: 4),
+        Text(number, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: color)),
+      ],
+    );
   }
 
   @override
@@ -266,6 +363,12 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
     _timer?.cancel();
     _addPointsToProfile();
     setState(() => _celebrating = true);
+
+    final activeProfile = ref.read(activeProfileProvider);
+    if (activeProfile != null) {
+      ref.read(profilesProvider.notifier).updateMaxLevel(activeProfile.id, 'counting', widget.level + 1);
+    }
+
     final isMultiplayer = ref.read(isMultiplayerModeProvider);
     final currentTurn = ref.read(currentPlayerTurnProvider);
     final profiles = ref.read(profilesProvider);
@@ -368,6 +471,10 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
             actions: [
               AnimatedMultiplierBadge(
                   multiplier: _multiplier, controller: _multiplierController),
+              IconButton(
+                icon: const Icon(Icons.help_outline, size: 28),
+                onPressed: _showInstructions,
+              ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {

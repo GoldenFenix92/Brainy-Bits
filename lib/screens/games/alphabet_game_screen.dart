@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../../providers/app_state_provider.dart';
 import '../../utils/app_assets.dart';
+import '../../widgets/game_instructions_dialog.dart';
 import 'vowel_journey_screen.dart';
 import 'alphabet_data.dart';
 
@@ -141,7 +144,7 @@ final List<VowelData> kVowels = [
 
 // ─── Main Screen: Vowel Selector ─────────────────────────────────────────
 
-class AlphabetGameScreen extends StatelessWidget {
+class AlphabetGameScreen extends ConsumerStatefulWidget {
   final int level;
   final bool isVowelsOnly;
 
@@ -152,15 +155,68 @@ class AlphabetGameScreen extends StatelessWidget {
   });
 
   @override
+  ConsumerState<AlphabetGameScreen> createState() => _AlphabetGameScreenState();
+}
+
+class _AlphabetGameScreenState extends ConsumerState<AlphabetGameScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (widget.level == 1) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          final hasShown = activeProfile.tutorialsShown[widget.isVowelsOnly ? 'vowels' : 'alphabet'] ?? false;
+          if (!hasShown) {
+             _showInstructions(isFirstTime: true);
+          }
+        } else {
+           _showInstructions();
+        }
+      }
+    });
+  }
+
+  void _showInstructions({bool isFirstTime = false}) {
+    GameInstructionsDialog.show(
+      context: context,
+      steps: [
+        InstructionStep(
+          title: widget.isVowelsOnly ? 'Aprende las Vocales' : 'El Abecedario',
+          description: 'Selecciona una letra tocándola para iniciar un emocionante viaje de 5 actividades divertidas.',
+          visual: const Icon(Icons.touch_app, size: 80, color: Colors.redAccent),
+        ),
+      ]
+    ).then((_) {
+      if (isFirstTime) {
+        final activeProfile = ref.read(activeProfileProvider);
+        if (activeProfile != null) {
+          ref.read(profilesProvider.notifier).markTutorialShown(activeProfile.id, widget.isVowelsOnly ? 'vowels' : 'alphabet');
+        }
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF8E1),
       appBar: AppBar(
-        title:
-            Text(isVowelsOnly ? '🔤 Aprende las Vocales' : '🔤 El Abecedario'),
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(widget.isVowelsOnly ? '🔤 Aprende las Vocales' : '🔤 El Abecedario'),
+        ),
         backgroundColor: Colors.red.shade400,
         foregroundColor: Colors.white,
         elevation: 0,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.help_outline, size: 28),
+            onPressed: () => _showInstructions(),
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: SafeArea(
         child: Column(
@@ -178,16 +234,19 @@ class AlphabetGameScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  Text(
-                    isVowelsOnly
-                        ? '¡Elige una vocal para aprender!'
-                        : '¡Elige una letra para aprender!',
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      widget.isVowelsOnly
+                          ? '¡Elige una vocal para aprender!'
+                          : '¡Elige una letra para aprender!',
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                      textAlign: TextAlign.center,
                     ),
-                    textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -213,9 +272,9 @@ class AlphabetGameScreen extends StatelessWidget {
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
                   ),
-                  itemCount: isVowelsOnly ? kVowels.length : kAlphabetDataOrdered.length,
+                  itemCount: widget.isVowelsOnly ? kVowels.length : kAlphabetDataOrdered.length,
                   itemBuilder: (context, index) {
-                    final vowel = isVowelsOnly ? kVowels[index] : kAlphabetDataOrdered[index];
+                    final vowel = widget.isVowelsOnly ? kVowels[index] : kAlphabetDataOrdered[index];
                     return _VowelCard(vowel: vowel);
                   },
                 ),
@@ -231,11 +290,15 @@ class AlphabetGameScreen extends StatelessWidget {
                   Icon(Icons.info_outline,
                       size: 16, color: Colors.grey.shade500),
                   const SizedBox(width: 6),
-                  Text(
-                    isVowelsOnly
-                        ? 'Cada vocal tiene 5 actividades divertidas'
-                        : 'Cada letra tiene 5 actividades divertidas',
-                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                  Expanded(
+                    child: Text(
+                      widget.isVowelsOnly
+                          ? 'Cada vocal tiene 5 actividades divertidas'
+                          : 'Cada letra tiene 5 actividades divertidas',
+                      style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.visible,
+                    ),
                   ),
                 ],
               ),
@@ -320,34 +383,48 @@ class _VowelCardState extends State<_VowelCard>
                 ),
               ],
             ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  v.letter,
-                  style: const TextStyle(
-                    fontSize: 56,
-                    fontWeight: FontWeight.w900,
-                    color: Colors.white,
-                    fontFamily: 'Nunito',
-                    letterSpacing: -2,
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: FittedBox(
+                      fit: BoxFit.contain,
+                      child: Text(
+                        v.letter,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                          fontFamily: 'Nunito',
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-                Text(
-                  v.letter.toLowerCase(),
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white.withAlpha(200),
+                  Expanded(
+                    flex: 1,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        v.letter.toLowerCase(),
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white.withAlpha(200),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                SvgPicture.asset(
-                  v.examples.first.assetPath,
-                  width: 32,
-                  height: 32,
-                ),
-              ],
+                  const SizedBox(height: 4),
+                  Expanded(
+                    flex: 2,
+                    child: SvgPicture.asset(
+                      v.examples.first.assetPath,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

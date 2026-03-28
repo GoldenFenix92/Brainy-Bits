@@ -8,6 +8,8 @@ class Profile {
   final String avatarUrl; // Usaremos emojis como avatares simples al principio
   final String? localAvatarPath; // Ruta local de la imagen seleccionada
   final int score;
+  final Map<String, int> unlockedLevels;
+  final Map<String, bool> tutorialsShown;
 
   Profile({
     String? id,
@@ -16,7 +18,11 @@ class Profile {
     this.avatarUrl = 'assets/images/game/objects/baby.svg',
     this.localAvatarPath,
     this.score = 0,
-  }) : id = id ?? const Uuid().v4(); // Genera un ID único si no se provee
+    Map<String, int>? unlockedLevels,
+    Map<String, bool>? tutorialsShown,
+  })  : id = id ?? const Uuid().v4(),
+        unlockedLevels = unlockedLevels ?? {},
+        tutorialsShown = tutorialsShown ?? {};
 
   // Permite copiar el perfil modificando solo los parámetros que necesites
   Profile copyWith({
@@ -25,6 +31,8 @@ class Profile {
     String? avatarUrl,
     String? localAvatarPath,
     int? score,
+    Map<String, int>? unlockedLevels,
+    Map<String, bool>? tutorialsShown,
   }) {
     return Profile(
       id: id,
@@ -33,6 +41,8 @@ class Profile {
       avatarUrl: avatarUrl ?? this.avatarUrl,
       localAvatarPath: localAvatarPath ?? this.localAvatarPath,
       score: score ?? this.score,
+      unlockedLevels: unlockedLevels ?? Map.from(this.unlockedLevels),
+      tutorialsShown: tutorialsShown ?? Map.from(this.tutorialsShown),
     );
   }
 
@@ -45,6 +55,8 @@ class Profile {
       'avatarUrl': avatarUrl,
       'localAvatarPath': localAvatarPath,
       'score': score,
+      'unlockedLevels': unlockedLevels,
+      'tutorialsShown': tutorialsShown,
     };
   }
 
@@ -57,6 +69,8 @@ class Profile {
       avatarUrl: map['avatarUrl'] ?? 'assets/images/game/objects/baby.svg',
       localAvatarPath: map['localAvatarPath'],
       score: map['score']?.toInt() ?? 0,
+      unlockedLevels: Map<String, int>.from(map['unlockedLevels'] ?? {}),
+      tutorialsShown: Map<String, bool>.from(map['tutorialsShown'] ?? {}),
     );
   }
 

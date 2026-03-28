@@ -64,6 +64,38 @@ class ProfilesNotifier extends StateNotifier<List<Profile>> {
     _saveProfiles(state);
   }
 
+  void updateMaxLevel(String profileId, String gameId, int level) {
+    state = [
+      for (final p in state)
+        if (p.id == profileId)
+          p.copyWith(
+            unlockedLevels: {
+              ...p.unlockedLevels,
+              gameId: (p.unlockedLevels[gameId] ?? 1) < level ? level : p.unlockedLevels[gameId]!,
+            },
+          )
+        else
+          p
+    ];
+    _saveProfiles(state);
+  }
+
+  void markTutorialShown(String profileId, String gameId) {
+    state = [
+      for (final p in state)
+        if (p.id == profileId)
+          p.copyWith(
+            tutorialsShown: {
+              ...p.tutorialsShown,
+              gameId: true,
+            },
+          )
+        else
+          p
+    ];
+    _saveProfiles(state);
+  }
+
   void deleteProfile(String profileId) {
     state = state.where((p) => p.id != profileId).toList();
     _saveProfiles(state);
