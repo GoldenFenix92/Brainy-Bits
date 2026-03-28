@@ -55,7 +55,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
             MaterialPageRoute(builder: (_) => const MathGameScreen(level: 1))),
       ),
       _GameModeData(
-        iconPath: AppAssets.uiIconAbc,
+        iconPath: AppAssets.uiIconCompleteWord,
         title: 'Completa la Palabra',
         subtitle: 'Escoge la letra que falta',
         ageLabel: '4 – 8 años',
@@ -94,7 +94,8 @@ class GameModeSelectionScreen extends ConsumerWidget {
         onTap: () => Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (_) => const AlphabetGameScreen(level: 1, isVowelsOnly: true))),
+                builder: (_) =>
+                    const AlphabetGameScreen(level: 1, isVowelsOnly: true))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconColors,
@@ -129,17 +130,21 @@ class GameModeSelectionScreen extends ConsumerWidget {
         subtitle: 'Busca los cambios entre imágenes',
         ageLabel: '3 – 10 años',
         color: Colors.orange.shade400,
-        onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const FindDifferencesScreen(level: 1))),
+        onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (_) => const FindDifferencesScreen(level: 1))),
       ),
       _GameModeData(
-        iconPath: AppAssets.uiIconWords, // Reusing Words for Search
+        iconPath: AppAssets.uiIconWordSearch, // Reusing Words for Search
         title: 'Sopa de Letras',
         subtitle: 'Busca las palabras ocultas',
         ageLabel: '5 – 12 años',
         color: Colors.blue.shade600,
-        onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const WordSearchScreen(level: 1))),
+        onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (_) => const WordSearchScreen(level: 1))),
       ),
       _GameModeData(
         iconPath: AppAssets.uiIconCrossword,
@@ -156,8 +161,10 @@ class GameModeSelectionScreen extends ConsumerWidget {
         subtitle: 'Encuentra el objeto escondido',
         ageLabel: '4 – 10 años',
         color: Colors.blue.shade700,
-        onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const HiddenObjectScreen(level: 1))),
+        onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (_) => const HiddenObjectScreen(level: 1))),
       ),
     ];
 
@@ -175,13 +182,15 @@ class GameModeSelectionScreen extends ConsumerWidget {
                   ? CircleAvatar(
                       radius: 20,
                       backgroundImage: kIsWeb
-                          ? NetworkImage(currentProfile.localAvatarPath!) as ImageProvider
+                          ? NetworkImage(currentProfile.localAvatarPath!)
+                              as ImageProvider
                           : FileImage(File(currentProfile.localAvatarPath!)),
                     )
                   : CircleAvatar(
                       radius: 20,
                       backgroundColor: Colors.white24,
-                      child: SvgPicture.asset(currentProfile.avatarUrl, width: 40, height: 40),
+                      child: SvgPicture.asset(currentProfile.avatarUrl,
+                          width: 40, height: 40),
                     ),
               const SizedBox(width: 10),
             ],
@@ -194,17 +203,20 @@ class GameModeSelectionScreen extends ConsumerWidget {
                     isMultiplayer
                         ? '¡Turno de ${currentProfile?.name ?? ''}!'
                         : '¡Hola ${currentProfile?.name ?? 'Jugador'}!',
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                        fontSize: 16, fontWeight: FontWeight.bold),
                     overflow: TextOverflow.ellipsis,
                   ),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      SvgPicture.asset(AppAssets.uiScoreStar, width: 14, height: 14),
+                      SvgPicture.asset(AppAssets.uiScoreStar,
+                          width: 14, height: 14),
                       const SizedBox(width: 4),
                       Text(
                         '${currentProfile?.score ?? 0} pts',
-                        style: const TextStyle(fontSize: 12, color: Colors.white),
+                        style:
+                            const TextStyle(fontSize: 12, color: Colors.white),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ],
@@ -310,7 +322,9 @@ class _MultiplayerToggle extends StatelessWidget {
       child: Row(
         children: [
           SvgPicture.asset(
-            isMultiplayer ? AppAssets.uiIconMultiplayer : AppAssets.uiIconSingleplayer,
+            isMultiplayer
+                ? AppAssets.uiIconMultiplayer
+                : AppAssets.uiIconSingleplayer,
             width: 30,
             height: 30,
           ),
@@ -462,7 +476,8 @@ class _GameModeCardState extends State<_GameModeCard>
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      SvgPicture.asset(AppAssets.uiIconAge, width: 10, height: 10),
+                      SvgPicture.asset(AppAssets.uiIconAge,
+                          width: 10, height: 10),
                       const SizedBox(width: 4),
                       Text(d.ageLabel,
                           textAlign: TextAlign.center,

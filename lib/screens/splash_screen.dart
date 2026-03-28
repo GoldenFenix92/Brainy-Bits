@@ -29,15 +29,22 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       backgroundColor: Colors.deepPurple,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.extension, size: 100, color: Colors.white),
-            SizedBox(height: 20),
-            Text(
+            ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Image.asset(
+                'assets/images/logo.png',
+                width: 120,
+                height: 120,
+              ),
+            ),
+            const SizedBox(height: 20),
+            const Text(
               'BrainyBits',
               style: TextStyle(
                 fontSize: 48,
@@ -46,8 +53,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                 letterSpacing: 2,
               ),
             ),
-            SizedBox(height: 40),
-            CircularProgressIndicator(color: Colors.white),
+            const SizedBox(height: 40),
+            const CircularProgressIndicator(color: Colors.white),
           ],
         ),
       ),

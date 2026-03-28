@@ -48,7 +48,7 @@ const Map<String, List<String>> svgReferences = {
     'lib/screens/config/profile_selection_screen.dart:224',
     'lib/screens/games/counting_game_screen.dart:56',
     'lib/screens/games/find_differences_screen.dart:68',
-    'lib/screens/games/game_mode_selection_screen.dart:203',
+    'lib/screens/games/game_mode_selection_screen.dart:213',
     'lib/screens/games/hidden_object_screen.dart:129',
     'lib/screens/games/sorting_game_screen.dart:82',
     'lib/screens/games/sorting_game_screen.dart:115',
@@ -844,43 +844,45 @@ const Map<String, List<String>> svgReferences = {
   'assets/images/ui/icon_plus.svg': [
     'lib/screens/games/game_mode_selection_screen.dart:49',
   ],
-  'assets/images/ui/icon_abc.svg': [
+  'assets/images/ui/icon_complete_the_word.svg': [
     'lib/screens/games/game_mode_selection_screen.dart:58',
-    'lib/screens/games/game_mode_selection_screen.dart:89',
   ],
   'assets/images/ui/icon_sort.svg': [
     'lib/screens/games/game_mode_selection_screen.dart:67',
   ],
-  'assets/images/ui/icon_words.svg': [
+  'assets/images/ui/icon_word_search.svg': [
     'lib/screens/games/game_mode_selection_screen.dart:78',
-    'lib/screens/games/game_mode_selection_screen.dart:136',
+    'lib/screens/games/game_mode_selection_screen.dart:139',
+  ],
+  'assets/images/ui/icon_abc.svg': [
+    'lib/screens/games/game_mode_selection_screen.dart:89',
   ],
   'assets/images/ui/icon_colors.svg': [
-    'lib/screens/games/game_mode_selection_screen.dart:100',
+    'lib/screens/games/game_mode_selection_screen.dart:101',
   ],
   'assets/images/ui/icon_memory.svg': [
-    'lib/screens/games/game_mode_selection_screen.dart:109',
+    'lib/screens/games/game_mode_selection_screen.dart:110',
   ],
   'assets/images/ui/icon_magic.svg': [
-    'lib/screens/games/game_mode_selection_screen.dart:118',
+    'lib/screens/games/game_mode_selection_screen.dart:119',
   ],
   'assets/images/ui/icon_diff.svg': [
-    'lib/screens/games/game_mode_selection_screen.dart:127',
+    'lib/screens/games/game_mode_selection_screen.dart:128',
   ],
   'assets/images/ui/icon_crossword.svg': [
-    'lib/screens/games/game_mode_selection_screen.dart:145',
+    'lib/screens/games/game_mode_selection_screen.dart:150',
   ],
   'assets/images/ui/icon_search.svg': [
-    'lib/screens/games/game_mode_selection_screen.dart:154',
+    'lib/screens/games/game_mode_selection_screen.dart:159',
   ],
   'assets/images/ui/icon_multiplayer.svg': [
-    'lib/screens/games/game_mode_selection_screen.dart:313',
+    'lib/screens/games/game_mode_selection_screen.dart:326',
   ],
   'assets/images/ui/icon_singleplayer.svg': [
-    'lib/screens/games/game_mode_selection_screen.dart:313',
+    'lib/screens/games/game_mode_selection_screen.dart:327',
   ],
   'assets/images/ui/icon_age.svg': [
-    'lib/screens/games/game_mode_selection_screen.dart:465',
+    'lib/screens/games/game_mode_selection_screen.dart:479',
   ],
   'assets/images/game/animals/fox.svg': [
     'lib/screens/games/game_screen.dart:41',

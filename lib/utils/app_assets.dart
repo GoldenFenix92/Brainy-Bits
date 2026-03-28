@@ -40,6 +40,10 @@ class AppAssets {
   static const String uiMegaphone = 'assets/images/ui/icon_megaphone.svg';
   static const String uiKey = 'assets/images/ui/icon_key.svg';
   static const String uiShield = 'assets/images/ui/icon_shield.svg';
+  static const String uiIconWordSearch =
+      'assets/images/ui/icon_word_search.svg';
+  static const String uiIconCompleteWord =
+      'assets/images/ui/icon_complete_the_word.svg';
 
   // Game Assets - Animals
   static const String animalCat = 'assets/images/game/animals/cat.svg';
@@ -409,6 +413,8 @@ class AppAssets {
     'assets/images/ui/icon_megaphone.svg',
     'assets/images/ui/icon_key.svg',
     'assets/images/ui/icon_shield.svg',
+    'assets/images/ui/icon_word_search.svg',
+    'assets/images/ui/icon_complete_the_word.svg',
 
     // Game Assets - Animals
     'assets/images/game/animals/cat.svg',
