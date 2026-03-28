@@ -24,37 +24,44 @@ class VowelSandSection extends StatefulWidget {
 }
 
 class _VowelSandSectionState extends State<VowelSandSection> {
-  final List<List<Offset>> _strokes = [];
-  List<Offset> _currentStroke = [];
+  final List<Path> _strokes = [];
+  Path? _currentStrokePath;
+  int _pointsInCurrentStroke = 0;
   bool _done = false;
   int _strokeCount = 0;
   static const int _requiredStrokes = 2; // require at least 2 strokes
 
   void _onPanStart(DragStartDetails d) {
-    _currentStroke = [d.localPosition];
+    _currentStrokePath = Path()..moveTo(d.localPosition.dx, d.localPosition.dy);
+    _pointsInCurrentStroke = 1;
   }
 
   void _onPanUpdate(DragUpdateDetails d) {
-    setState(() => _currentStroke.add(d.localPosition));
+    _currentStrokePath?.lineTo(d.localPosition.dx, d.localPosition.dy);
+    _pointsInCurrentStroke++;
+    setState(() {});
   }
 
   void _onPanEnd(DragEndDetails _) {
     setState(() {
-      if (_currentStroke.length > 4) {
-        _strokes.add(List.of(_currentStroke));
+      if (_pointsInCurrentStroke > 4 && _currentStrokePath != null) {
+        _strokes.add(_currentStrokePath!);
         _strokeCount++;
         if (_strokeCount >= _requiredStrokes && !_done) {
           _done = true;
           if (!widget.isCompleted) widget.onComplete();
         }
       }
-      _currentStroke = [];
+      _currentStrokePath = null;
+      _pointsInCurrentStroke = 0;
     });
   }
 
   void _clearCanvas() {
     setState(() {
       _strokes.clear();
+      _currentStrokePath = null;
+      _pointsInCurrentStroke = 0;
       _strokeCount = 0;
       _done = false;
     });
@@ -129,15 +136,24 @@ class _VowelSandSectionState extends State<VowelSandSection> {
                 onPanStart: _onPanStart,
                 onPanUpdate: _onPanUpdate,
                 onPanEnd: _onPanEnd,
-                child: CustomPaint(
-                  painter: _SandCanvasPainter(
-                    strokes: _strokes,
-                    currentStroke: _currentStroke,
-                    letter: widget.letter,
-                    color: widget.vowel.color,
-                    isDone: _done,
-                  ),
-                  child: Container(), // fills available space
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    RepaintBoundary(
+                      child: CustomPaint(
+                        painter: _SandBackgroundPainter(
+                          letter: widget.letter,
+                        ),
+                      ),
+                    ),
+                    CustomPaint(
+                      painter: _SandForegroundPainter(
+                        strokes: _strokes,
+                        currentStroke: _currentStrokePath,
+                        isDone: _done,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -204,20 +220,10 @@ class _VowelSandSectionState extends State<VowelSandSection> {
   }
 }
 
-class _SandCanvasPainter extends CustomPainter {
-  final List<List<Offset>> strokes;
-  final List<Offset> currentStroke;
+class _SandBackgroundPainter extends CustomPainter {
   final String letter;
-  final Color color;
-  final bool isDone;
 
-  _SandCanvasPainter({
-    required this.strokes,
-    required this.currentStroke,
-    required this.letter,
-    required this.color,
-    required this.isDone,
-  });
+  _SandBackgroundPainter({required this.letter});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -260,7 +266,25 @@ class _SandCanvasPainter extends CustomPainter {
     )..layout(maxWidth: size.width);
     tp.paint(canvas,
         Offset((size.width - tp.width) / 2, (size.height - tp.height) / 2));
+  }
 
+  @override
+  bool shouldRepaint(_SandBackgroundPainter old) => old.letter != letter;
+}
+
+class _SandForegroundPainter extends CustomPainter {
+  final List<Path> strokes;
+  final Path? currentStroke;
+  final bool isDone;
+
+  _SandForegroundPainter({
+    required this.strokes,
+    required this.currentStroke,
+    required this.isDone,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
     // ── User strokes ───────────────────────────────────────────────────
     final strokePaint = Paint()
       ..color = isDone ? Colors.green.shade700 : Colors.brown.shade900
@@ -269,23 +293,12 @@ class _SandCanvasPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..style = PaintingStyle.stroke;
 
-    for (final stroke in strokes) {
-      if (stroke.length < 2) continue;
-      final path = Path()..moveTo(stroke.first.dx, stroke.first.dy);
-      for (int i = 1; i < stroke.length; i++) {
-        path.lineTo(stroke[i].dx, stroke[i].dy);
-      }
+    for (final path in strokes) {
       canvas.drawPath(path, strokePaint);
     }
 
-    // current stroke
-    if (currentStroke.length >= 2) {
-      final path = Path()
-        ..moveTo(currentStroke.first.dx, currentStroke.first.dy);
-      for (int i = 1; i < currentStroke.length; i++) {
-        path.lineTo(currentStroke[i].dx, currentStroke[i].dy);
-      }
-      canvas.drawPath(path, strokePaint);
+    if (currentStroke != null) {
+      canvas.drawPath(currentStroke!, strokePaint);
     }
 
     // ── Done overlay ────────────────────────────────────────────────────
@@ -299,8 +312,5 @@ class _SandCanvasPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_SandCanvasPainter old) =>
-      old.strokes != strokes ||
-      old.currentStroke != currentStroke ||
-      old.isDone != isDone;
+  bool shouldRepaint(_SandForegroundPainter old) => true;
 }

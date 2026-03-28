@@ -26,92 +26,110 @@ class VowelTracingSection extends StatefulWidget {
   State<VowelTracingSection> createState() => _VowelTracingSectionState();
 }
 
-// A tracing "step": an arrow drawn at a position on the letter
+// A tracing "step": a path stroke defining the skeleton of the letter
 class _TraceStep {
-  final Offset start;
-  final Offset end;
+  final Path path;
   final String hint;
 
-  const _TraceStep(this.start, this.end, this.hint);
+  _TraceStep(this.path, this.hint);
 }
 
-// Per-letter stroke guides (normalized 0-1 coords for a 300x300 canvas)
+Path _buildPath(void Function(Path) builder) {
+  final p = Path();
+  builder(p);
+  return p;
+}
+
+// Per-letter stroke paths (normalized 0-1 coords for a 300x300 canvas)
 // Tuned to stay strictly inside the silhouette of the letter.
-const Map<String, List<_TraceStep>> _traceSteps = {
+final Map<String, List<_TraceStep>> _traceSteps = {
   'A': [
-    _TraceStep(Offset(0.5, 0.15), Offset(0.2, 0.85), '1  Baja desde el centro'),
     _TraceStep(
-        Offset(0.5, 0.15), Offset(0.8, 0.85), '2  Baja hacia la derecha'),
-    _TraceStep(Offset(0.3, 0.55), Offset(0.7, 0.55), '3  Línea del medio'),
+        _buildPath((p) => p..moveTo(0.5, 0.15)..lineTo(0.18, 0.85)), '1  Baja por la izquierda'),
+    _TraceStep(
+        _buildPath((p) => p..moveTo(0.5, 0.15)..lineTo(0.82, 0.85)), '2  Baja por la derecha'),
+    _TraceStep(
+        _buildPath((p) => p..moveTo(0.3, 0.60)..lineTo(0.7, 0.60)), '3  Línea del medio'),
   ],
   'a': [
     _TraceStep(
-        Offset(0.65, 0.35), Offset(0.35, 0.35), '1  Curva superior izquierda'),
+        _buildPath((p) => p
+          ..moveTo(0.75, 0.40)
+          ..arcToPoint(const Offset(0.35, 0.40), radius: const Radius.circular(0.25), clockwise: false)
+          ..arcToPoint(const Offset(0.35, 0.75), radius: const Radius.circular(0.25), clockwise: false)
+          ..arcToPoint(const Offset(0.75, 0.75), radius: const Radius.circular(0.25), clockwise: false)),
+        '1  El círculo'),
     _TraceStep(
-        Offset(0.35, 0.35), Offset(0.35, 0.7), '2  Baja por la izquierda'),
-    _TraceStep(Offset(0.65, 0.35), Offset(0.65, 0.8), '3  Baja por la derecha'),
+        _buildPath((p) => p..moveTo(0.75, 0.30)..lineTo(0.75, 0.85)), '2  Baja por la derecha'),
   ],
   'E': [
     _TraceStep(
-        Offset(0.25, 0.15), Offset(0.25, 0.85), '1  Línea vertical izquierda'),
-    _TraceStep(Offset(0.25, 0.15), Offset(0.75, 0.15), '2  Línea superior'),
-    _TraceStep(Offset(0.25, 0.5), Offset(0.65, 0.5), '3  Línea del medio'),
-    _TraceStep(Offset(0.25, 0.85), Offset(0.75, 0.85), '4  Línea inferior'),
+        _buildPath((p) => p..moveTo(0.25, 0.15)..lineTo(0.25, 0.85)), '1  Línea vertical'),
+    _TraceStep(
+        _buildPath((p) => p..moveTo(0.25, 0.15)..lineTo(0.75, 0.15)), '2  Línea superior'),
+    _TraceStep(
+        _buildPath((p) => p..moveTo(0.25, 0.50)..lineTo(0.65, 0.50)), '3  Línea del medio'),
+    _TraceStep(
+        _buildPath((p) => p..moveTo(0.25, 0.85)..lineTo(0.75, 0.85)), '4  Línea inferior'),
   ],
   'e': [
-    _TraceStep(Offset(0.25, 0.5), Offset(0.75, 0.5), '1  Línea central →'),
-    _TraceStep(Offset(0.75, 0.5), Offset(0.75, 0.35), '2  Curva superior'),
-    _TraceStep(Offset(0.75, 0.35), Offset(0.25, 0.35), '3  Curva izquierda'),
-    _TraceStep(Offset(0.25, 0.35), Offset(0.25, 0.7), '4  Baja a la izquierda'),
-    _TraceStep(Offset(0.25, 0.7), Offset(0.7, 0.85), '5  Curva inferior'),
+    _TraceStep(
+        _buildPath((p) => p
+          ..moveTo(0.3, 0.55)
+          ..lineTo(0.7, 0.55)
+          ..arcToPoint(const Offset(0.5, 0.35), radius: const Radius.circular(0.22), clockwise: false)
+          ..arcToPoint(const Offset(0.3, 0.55), radius: const Radius.circular(0.22), clockwise: false)
+          ..arcToPoint(const Offset(0.7, 0.82), radius: const Radius.circular(0.22), clockwise: false)),
+        '1  Del centro y gira'),
   ],
   'I': [
-    _TraceStep(Offset(0.35, 0.15), Offset(0.65, 0.15), '1  Línea superior'),
     _TraceStep(
-        Offset(0.5, 0.15), Offset(0.5, 0.85), '2  Línea vertical central'),
-    _TraceStep(Offset(0.35, 0.85), Offset(0.65, 0.85), '3  Línea inferior'),
+        _buildPath((p) => p..moveTo(0.35, 0.15)..lineTo(0.65, 0.15)), '1  Línea superior'),
+    _TraceStep(
+        _buildPath((p) => p..moveTo(0.5, 0.15)..lineTo(0.5, 0.85)), '2  Línea vertical'),
+    _TraceStep(
+        _buildPath((p) => p..moveTo(0.35, 0.85)..lineTo(0.65, 0.85)), '3  Línea inferior'),
   ],
   'i': [
-    _TraceStep(Offset(0.5, 0.4), Offset(0.5, 0.85), '1  Línea vertical'),
-    _TraceStep(Offset(0.5, 0.18), Offset(0.5, 0.18), '2  ¡El punto arriba!'),
+    _TraceStep(
+        _buildPath((p) => p..moveTo(0.5, 0.40)..lineTo(0.5, 0.85)), '1  Línea vertical'),
+    _TraceStep(
+        _buildPath((p) => p..moveTo(0.5, 0.18)..lineTo(0.5, 0.22)), '2  ¡El punto arriba!'),
   ],
   'O': [
     _TraceStep(
-        Offset(0.5, 0.15), Offset(0.15, 0.5), '1  Curva izquierda superior'),
-    _TraceStep(
-        Offset(0.15, 0.5), Offset(0.5, 0.85), '2  Curva izquierda inferior'),
-    _TraceStep(
-        Offset(0.5, 0.85), Offset(0.85, 0.5), '3  Curva derecha inferior'),
-    _TraceStep(
-        Offset(0.85, 0.5), Offset(0.5, 0.15), '4  Curva derecha superior'),
+        _buildPath((p) => p
+          ..moveTo(0.5, 0.15)
+          ..arcToPoint(const Offset(0.5, 0.85), radius: const Radius.circular(0.35), clockwise: false)
+          ..arcToPoint(const Offset(0.5, 0.15), radius: const Radius.circular(0.35), clockwise: false)),
+        '1  Círculo grande'),
   ],
   'o': [
     _TraceStep(
-        Offset(0.5, 0.3), Offset(0.25, 0.55), '1  Curva superior izquierda'),
-    _TraceStep(
-        Offset(0.25, 0.55), Offset(0.5, 0.8), '2  Curva inferior izquierda'),
-    _TraceStep(
-        Offset(0.5, 0.8), Offset(0.75, 0.55), '3  Curva inferior derecha'),
-    _TraceStep(
-        Offset(0.75, 0.55), Offset(0.5, 0.3), '4  Curva superior derecha'),
+        _buildPath((p) => p
+          ..moveTo(0.5, 0.35)
+          ..arcToPoint(const Offset(0.5, 0.80), radius: const Radius.circular(0.25), clockwise: false)
+          ..arcToPoint(const Offset(0.5, 0.35), radius: const Radius.circular(0.25), clockwise: false)),
+        '1  Círculo pequeño'),
   ],
   'U': [
     _TraceStep(
-        Offset(0.25, 0.15), Offset(0.25, 0.65), '1  Baja por la izquierda'),
-    _TraceStep(
-        Offset(0.25, 0.65), Offset(0.5, 0.85), '2  Curva inferior izquierda'),
-    _TraceStep(
-        Offset(0.5, 0.85), Offset(0.75, 0.65), '3  Curva inferior derecha'),
-    _TraceStep(
-        Offset(0.75, 0.65), Offset(0.75, 0.15), '4  Sube por la derecha'),
+        _buildPath((p) => p
+          ..moveTo(0.25, 0.15)
+          ..lineTo(0.25, 0.60)
+          ..arcToPoint(const Offset(0.75, 0.60), radius: const Radius.circular(0.25), clockwise: false)
+          ..lineTo(0.75, 0.15)),
+        '1  Baja, da vuelta y sube'),
   ],
   'u': [
     _TraceStep(
-        Offset(0.25, 0.3), Offset(0.25, 0.65), '1  Baja por la izquierda'),
-    _TraceStep(Offset(0.25, 0.65), Offset(0.5, 0.85), '2  Curva inferior'),
+        _buildPath((p) => p
+          ..moveTo(0.25, 0.35)
+          ..lineTo(0.25, 0.65)
+          ..arcToPoint(const Offset(0.75, 0.65), radius: const Radius.circular(0.25), clockwise: false)),
+        '1  Baja y gira'),
     _TraceStep(
-        Offset(0.5, 0.85), Offset(0.75, 0.65), '3  Curva inferior derecha'),
-    _TraceStep(Offset(0.75, 0.65), Offset(0.75, 0.3), '4  Sube y termina'),
+        _buildPath((p) => p..moveTo(0.75, 0.35)..lineTo(0.75, 0.85)), '2  Baja'),
   ],
 };
 
@@ -120,6 +138,7 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
   int _activeStep = 0;
   bool _done = false;
   int _errorCount = 0;
+  double _traceProgress = 0.0;
   late List<_TraceStep> _steps;
   late AnimationController _arrowBounce;
   late Animation<double> _bounce;
@@ -129,7 +148,8 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
     super.initState();
     _steps = _traceSteps[widget.letter] ??
         [
-          const _TraceStep(Offset(0.2, 0.1), Offset(0.8, 0.9), 'Traza la letra')
+          _TraceStep(
+            _buildPath((p) => p..moveTo(0.2, 0.1)..lineTo(0.8, 0.9)), 'Traza la letra')
         ];
     _arrowBounce = AnimationController(
       vsync: this,
@@ -152,45 +172,49 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
     const w = 300.0;
     const h = 300.0;
 
-    // Convert normalized coordinates to actual canvas coordinates
-    final start = Offset(active.start.dx * w, active.start.dy * h);
-    final end = Offset(active.end.dx * w, active.end.dy * h);
-
-    // Check if the current point is a dot (start == end)
-    if ((start - end).distance < 1.0) {
-      if ((localPos - start).distance < 45.0) {
-        _advanceStep();
+    // Transform path to physical coordinates
+    final matrix = Matrix4.diagonal3Values(w, h, 1.0);
+    final transformedPath = active.path.transform(matrix.storage);
+    
+    // Evaluate distance and progress
+    final metrics = transformedPath.computeMetrics().toList();
+    if (metrics.isEmpty) return;
+    
+    final metric = metrics.first; 
+    final pathLength = metric.length;
+    
+    final currentDistance = _traceProgress * pathLength;
+    
+    // Search ahead up to 70 pixels for the closest touch
+    bool foundProgress = false;
+    for (double d = currentDistance; d <= currentDistance + 70.0 && d <= pathLength; d += 2.0) {
+      final tangent = metric.getTangentForOffset(d);
+      if (tangent != null && (tangent.position - localPos).distance < 40.0) {
+        _traceProgress = d / pathLength;
+        foundProgress = true;
       }
-      return;
     }
-
-    // For lines: Calculate the distance from localPos to the line segment
-    final l2 = (end - start).distanceSquared;
-    double t = 0.0;
-    if (l2 > 0.0) {
-      t = max(
-          0,
-          min(
-              1,
-              (localPos - start).dy * (end - start).dy / l2 +
-                  (localPos - start).dx * (end - start).dx / l2));
-    }
-    final projection = start + (end - start) * t;
-    final distanceToLine = (localPos - projection).distance;
-
-    // If the trace is close enough to the line, complete the step
-    if (distanceToLine < 45.0) {
-      _advanceStep();
+    
+    if (foundProgress) {
+      if (_traceProgress > 0.98) {
+        _advanceStep();
+      } else {
+        setState(() {}); // trigger rebuild to show progress
+      }
     } else {
-      // Wrong touch
-      setState(() {
-        _errorCount++;
-      });
+      // If they drag way off the current progress head
+      final headTangent = metric.getTangentForOffset(currentDistance);
+      if (headTangent != null && (headTangent.position - localPos).distance > 60.0) {
+         setState(() {
+           _errorCount++;
+         });
+      }
     }
   }
 
   void _advanceStep() {
     setState(() {
+      _traceProgress = 0.0;
       _activeStep++;
       if (_activeStep >= _steps.length) {
         _done = true;
@@ -216,7 +240,7 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
           Text(
             _done
                 ? '¡Perfecto! Trazaste la letra correctamente'
-                : 'Sigue las flechas en orden. ¡Toca cada flecha!',
+                : 'Desliza tu dedo sin soltar a lo largo de la guía.',
             style: TextStyle(
               fontSize: 14,
               color: _done ? Colors.green.shade700 : Colors.grey.shade600,
@@ -238,6 +262,7 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
                     letter: widget.letter,
                     steps: _steps,
                     activeStep: _activeStep,
+                    traceProgress: _traceProgress,
                     color: widget.vowel.color,
                     bounceOffset: _bounce.value,
                   ),
@@ -248,6 +273,7 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
                         letter: widget.letter,
                         steps: _steps,
                         activeStep: _activeStep,
+                        traceProgress: _traceProgress,
                         color: widget.vowel.color,
                         bounceOffset: _bounce.value,
                       ),
@@ -270,7 +296,7 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.touch_app, color: widget.vowel.color),
+                   Icon(Icons.gesture, color: widget.vowel.color),
                   const SizedBox(width: 8),
                   Flexible(
                     child: Text(
@@ -335,7 +361,7 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
             ),
           ),
           if (!_done)
-            Padding(
+             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
                 'Completa el trazado para continuar',
@@ -357,6 +383,7 @@ class _TracingPainter extends CustomPainter {
   final String letter;
   final List<_TraceStep> steps;
   final int activeStep;
+  final double traceProgress;
   final Color color;
   final double bounceOffset;
 
@@ -364,6 +391,7 @@ class _TracingPainter extends CustomPainter {
     required this.letter,
     required this.steps,
     required this.activeStep,
+    required this.traceProgress,
     required this.color,
     required this.bounceOffset,
   });
@@ -372,6 +400,7 @@ class _TracingPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
+    final matrix = Matrix4.diagonal3Values(w, h, 1.0);
 
     // ── Letter silhouette background ──────────────────────────────────
     final bgPaint = Paint()
@@ -402,64 +431,95 @@ class _TracingPainter extends CustomPainter {
     // ── Completed steps ───────────────────────────────────────────────
     final donePaint = Paint()
       ..color = Colors.green.shade400
-      ..strokeWidth = 4
+      ..strokeWidth = 14
       ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
       ..style = PaintingStyle.stroke;
 
     for (int i = 0; i < activeStep && i < steps.length; i++) {
-      final s = steps[i];
-      _drawArrow(canvas, Offset(s.start.dx * w, s.start.dy * h),
-          Offset(s.end.dx * w, s.end.dy * h), donePaint, size);
+        final p = steps[i].path.transform(matrix.storage);
+        canvas.drawPath(p, donePaint);
     }
 
-    // ── Active step arrow (bouncing) ──────────────────────────────────
+    // ── Active step (bouncing arrow and progress) ─────────────────────
     if (activeStep < steps.length) {
       final step = steps[activeStep];
-      final activePaint = Paint()
-        ..color = color
-        ..strokeWidth = 5
+      final p = step.path.transform(matrix.storage);
+      
+      // Draw ghost path
+      final ghostPaint = Paint()
+        ..color = Colors.grey.withAlpha(80)
+        ..strokeWidth = 14
         ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
         ..style = PaintingStyle.stroke;
-
-      // compute direction for bounce
-      final dx = step.end.dx - step.start.dx;
-      final dy = step.end.dy - step.start.dy;
-      final len = sqrt(dx * dx + dy * dy);
-      final perpendicular = len > 0 ? Offset(-dy / len, dx / len) : Offset.zero;
-      final bo = perpendicular * bounceOffset;
-
-      _drawArrow(
-        canvas,
-        Offset(step.start.dx * w + bo.dx, step.start.dy * h + bo.dy),
-        Offset(step.end.dx * w + bo.dx, step.end.dy * h + bo.dy),
-        activePaint,
-        size,
-      );
+      canvas.drawPath(p, ghostPaint);
+      
+      // Extract painted progress
+      final metrics = p.computeMetrics().toList();
+      if (metrics.isNotEmpty) {
+         final metric = metrics.first;
+         final progressPath = metric.extractPath(0.0, traceProgress * metric.length);
+         
+         final progressPaint = Paint()
+            ..color = color
+            ..strokeWidth = 16
+            ..strokeCap = StrokeCap.round
+            ..strokeJoin = StrokeJoin.round
+            ..style = PaintingStyle.stroke;
+            
+         canvas.drawPath(progressPath, progressPaint);
+         
+         // Arrow head pointing to tangent at current progress
+         final currentDistance = traceProgress * metric.length;
+         final tangent = metric.getTangentForOffset(currentDistance);
+         if (tangent != null) {
+            // Bouncing movement back and forth
+            final bo = -tangent.vector * bounceOffset;
+            final arrowPos = tangent.position + bo;
+            
+            _drawArrowHead(canvas, arrowPos, tangent.vector, color);
+         }
+      }
     }
   }
 
-  void _drawArrow(Canvas c, Offset from, Offset to, Paint p, Size size) {
-    c.drawLine(from, to, p);
+  void _drawArrowHead(Canvas c, Offset pos, Offset direction, Color color) {
+    final p = Paint()
+      ..color = color
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..style = PaintingStyle.stroke;
+      
     // Arrow head
-    final dx = to.dx - from.dx;
-    final dy = to.dy - from.dy;
-    final len = sqrt(dx * dx + dy * dy);
-    if (len == 0) return;
-    final ux = dx / len;
-    final uy = dy / len;
-    const arrowLen = 14.0;
-    const arrowAngle = 0.4;
+    final ux = direction.dx;
+    final uy = direction.dy;
+    const arrowLen = 16.0;
+    const arrowAngle = 0.5;
+    
+    // Reverse direction slightly to point *along* the path forward
     final p1 = Offset(
-        to.dx - arrowLen * (ux * cos(arrowAngle) - uy * sin(arrowAngle)),
-        to.dy - arrowLen * (uy * cos(arrowAngle) + ux * sin(arrowAngle)));
+        pos.dx - arrowLen * (ux * cos(arrowAngle) - uy * sin(arrowAngle)),
+        pos.dy - arrowLen * (uy * cos(arrowAngle) + ux * sin(arrowAngle)));
     final p2 = Offset(
-        to.dx - arrowLen * (ux * cos(-arrowAngle) - uy * sin(-arrowAngle)),
-        to.dy - arrowLen * (uy * cos(-arrowAngle) + ux * sin(-arrowAngle)));
-    c.drawLine(to, p1, p);
-    c.drawLine(to, p2, p);
+        pos.dx - arrowLen * (ux * cos(-arrowAngle) - uy * sin(-arrowAngle)),
+        pos.dy - arrowLen * (uy * cos(-arrowAngle) + ux * sin(-arrowAngle)));
+        
+    c.drawLine(pos, p1, p);
+    c.drawLine(pos, p2, p);
+    
+    // Inner filled triangle for a nice look
+    final fillP = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.fill;
+    final path = Path()..moveTo(pos.dx, pos.dy)..lineTo(p1.dx, p1.dy)..lineTo(p2.dx, p2.dy)..close();
+    c.drawPath(path, fillP);
   }
 
   @override
   bool shouldRepaint(_TracingPainter old) =>
-      old.activeStep != activeStep || old.bounceOffset != bounceOffset;
+      old.activeStep != activeStep || 
+      old.traceProgress != traceProgress ||
+      old.bounceOffset != bounceOffset;
 }

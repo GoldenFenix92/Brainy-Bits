@@ -33,39 +33,35 @@ class VowelData {
 const Map<String, List<String>> kVowelStartAssets = {
   'A': [
     AppAssets.objAirplane,
-    AppAssets.animalAnt,
-    AppAssets.objAstronaut,
-    AppAssets.objAlien,
-    AppAssets.animalEagle, // Águila
+    AppAssets.animalSpider,
+    AppAssets.natureTree,
+    AppAssets.animalSquirrel,
+    AppAssets.animalBee, 
   ],
   'E': [
     AppAssets.animalElephant,
-    AppAssets.animalEagle,
-    AppAssets.objEgyptJar,
-    AppAssets
-        .objAlarmClock, // Estrella (reloj de alarma no aplica — usado como distractor)
-    AppAssets.animalScorpion, // Escorpión
+    AppAssets.uiGlowStar,
+    AppAssets.animalScorpion,
+    AppAssets.animalBeetle, 
   ],
   'I': [
-    AppAssets.objIceCube,
     AppAssets.natureIsland,
-    AppAssets.animalLizard, // Iguana (lizard proxy)
-    AppAssets.objPictureFrame,
-    AppAssets.naturePlanetEarth,
+    AppAssets.animalLizard,
+    AppAssets.animalCricket,
+    AppAssets.objIceCube,
   ],
   'O': [
-    AppAssets.animalOctopus,
-    AppAssets.animalOwl,
+    AppAssets.animalBear,
+    AppAssets.animalSheep,
+    AppAssets.animalCaterpillar,
     AppAssets.animalOrangutan,
-    AppAssets.animalOstrich,
     AppAssets.natureOceanWave,
   ],
   'U': [
     AppAssets.animalUnicorn,
-    AppAssets.objUfoSpaceship,
-    AppAssets.objBeachUmbrella, // Umbrella/Paraguas
-    AppAssets.animalDragon, // used as distractor label
-    AppAssets.objRocket, // distractor
+    AppAssets.foodGrapesPurple,
+    AppAssets.objTools,
+    AppAssets.natureMilkyWay, 
   ],
 };
 
@@ -73,43 +69,42 @@ final List<VowelData> kVowels = [
   VowelData(
     letter: 'A',
     sound:
-        'como en ||${AppAssets.objAirplane}|| Avión y ||${AppAssets.objAstronaut}|| Astronauta',
+        'como en ||${AppAssets.objAirplane}|| Avión y ||${AppAssets.natureTree}|| Árbol',
     color: Colors.red.shade500,
     colorLight: Colors.red.shade50,
     examples: const [
       VowelAssetExample(assetPath: AppAssets.objAirplane, label: 'Avión'),
-      VowelAssetExample(assetPath: AppAssets.animalAnt, label: 'Hormiga'),
-      VowelAssetExample(assetPath: AppAssets.objAstronaut, label: 'Astronauta'),
-      VowelAssetExample(assetPath: AppAssets.objAlien, label: 'Alien'),
+      VowelAssetExample(assetPath: AppAssets.animalSpider, label: 'Araña'),
+      VowelAssetExample(assetPath: AppAssets.natureTree, label: 'Árbol'),
+      VowelAssetExample(assetPath: AppAssets.animalSquirrel, label: 'Ardilla'),
     ],
     tracingPath: 'A',
   ),
   VowelData(
     letter: 'E',
     sound:
-        'como en ||${AppAssets.animalElephant}|| Elefante y ||${AppAssets.animalScorpion}|| Escorpión',
+        'como en ||${AppAssets.animalElephant}|| Elefante y ||${AppAssets.uiGlowStar}|| Estrella',
     color: Colors.orange.shade600,
     colorLight: Colors.orange.shade50,
     examples: const [
       VowelAssetExample(assetPath: AppAssets.animalElephant, label: 'Elefante'),
-      VowelAssetExample(assetPath: AppAssets.animalEagle, label: 'Águila'),
-      VowelAssetExample(assetPath: AppAssets.objEgyptJar, label: 'Egipcio'),
-      VowelAssetExample(
-          assetPath: AppAssets.animalScorpion, label: 'Escorpión'),
+      VowelAssetExample(assetPath: AppAssets.uiGlowStar, label: 'Estrella'),
+      VowelAssetExample(assetPath: AppAssets.animalScorpion, label: 'Escorpión'),
+      VowelAssetExample(assetPath: AppAssets.animalBeetle, label: 'Escarabajo'),
     ],
     tracingPath: 'E',
   ),
   VowelData(
     letter: 'I',
     sound:
-        'como en ||${AppAssets.objIceCube}|| Iceberg y ||${AppAssets.natureIsland}|| Isla',
+        'como en ||${AppAssets.natureIsland}|| Isla y ||${AppAssets.animalLizard}|| Iguana',
     color: Colors.green.shade600,
     colorLight: Colors.green.shade50,
     examples: const [
-      VowelAssetExample(assetPath: AppAssets.objIceCube, label: 'Iceberg'),
       VowelAssetExample(assetPath: AppAssets.natureIsland, label: 'Isla'),
       VowelAssetExample(assetPath: AppAssets.animalLizard, label: 'Iguana'),
       VowelAssetExample(assetPath: AppAssets.animalCricket, label: 'Insecto'),
+      VowelAssetExample(assetPath: AppAssets.objIceCube, label: 'Iceberg'),
     ],
     tracingPath: 'I',
   ),
@@ -122,24 +117,22 @@ final List<VowelData> kVowels = [
     examples: const [
       VowelAssetExample(assetPath: AppAssets.animalBear, label: 'Oso'),
       VowelAssetExample(assetPath: AppAssets.animalSheep, label: 'Oveja'),
-      VowelAssetExample(
-          assetPath: AppAssets.animalOrangutan, label: 'Orangután'),
       VowelAssetExample(assetPath: AppAssets.animalCaterpillar, label: 'Oruga'),
+      VowelAssetExample(assetPath: AppAssets.animalOrangutan, label: 'Orangután'),
     ],
     tracingPath: 'O',
   ),
   VowelData(
     letter: 'U',
     sound:
-        'como en ||${AppAssets.animalUnicorn}|| Unicornio y ||${AppAssets.foodGrapes}|| Uvas',
+        'como en ||${AppAssets.animalUnicorn}|| Unicornio y ||${AppAssets.foodGrapesPurple}|| Uvas',
     color: Colors.purple.shade600,
     colorLight: Colors.purple.shade50,
     examples: const [
       VowelAssetExample(assetPath: AppAssets.animalUnicorn, label: 'Unicornio'),
-      VowelAssetExample(assetPath: AppAssets.foodGrapes, label: 'Uvas'),
-      VowelAssetExample(
-          assetPath: AppAssets.objBeachUmbrella, label: 'Umbrella'),
+      VowelAssetExample(assetPath: AppAssets.foodGrapesPurple, label: 'Uvas'),
       VowelAssetExample(assetPath: AppAssets.objTools, label: 'Útiles'),
+      VowelAssetExample(assetPath: AppAssets.natureMilkyWay, label: 'Universo'),
     ],
     tracingPath: 'U',
   ),
