@@ -510,35 +510,37 @@ class _AdultSettingsScreenState extends ConsumerState<AdultSettingsScreen> {
                         );
                       },
                     ),
-            const Divider(height: 40, thickness: 2),
-            const Text(
-              'Herramientas de Desarrollador',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 10),
-            ListTile(
-              tileColor: Colors.amber.shade100,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              leading: const Icon(Icons.image_search, color: Colors.amber),
-              title: const Text('Galería SVG (Asset Debugger)', style: TextStyle(fontWeight: FontWeight.bold)),
-              subtitle: const Text('Ver todos los assets, sus nombres y categorías.'),
-              onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (_) => const SvgGalleryScreen()));
-              },
-              trailing: const Icon(Icons.chevron_right),
-            ),
-            const SizedBox(height: 12),
-            ListTile(
-              tileColor: Colors.deepPurple.shade50,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              leading: const Icon(Icons.notifications_active, color: Colors.deepPurple),
-              title: const Text('Test de Notificaciones', style: TextStyle(fontWeight: FontWeight.bold)),
-              subtitle: const Text('Visualizar diálogos, overlays y efectos de fin de partida.'),
-              onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationsTestScreen()));
-              },
-              trailing: const Icon(Icons.chevron_right),
-            ),
+            if (kDebugMode) ...[
+              const Divider(height: 40, thickness: 2),
+              const Text(
+                'Herramientas de Desarrollador',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 10),
+              ListTile(
+                tileColor: Colors.amber.shade100,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                leading: const Icon(Icons.image_search, color: Colors.amber),
+                title: const Text('Galería SVG (Asset Debugger)', style: TextStyle(fontWeight: FontWeight.bold)),
+                subtitle: const Text('Ver todos los assets, sus nombres y categorías.'),
+                onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const SvgGalleryScreen()));
+                },
+                trailing: const Icon(Icons.chevron_right),
+              ),
+              const SizedBox(height: 12),
+              ListTile(
+                tileColor: Colors.deepPurple.shade50,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                leading: const Icon(Icons.notifications_active, color: Colors.deepPurple),
+                title: const Text('Test de Notificaciones', style: TextStyle(fontWeight: FontWeight.bold)),
+                subtitle: const Text('Visualizar diálogos, overlays y efectos de fin de partida.'),
+                onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationsTestScreen()));
+                },
+                trailing: const Icon(Icons.chevron_right),
+              ),
+            ],
             const SizedBox(height: 30),
           ],
         ),
