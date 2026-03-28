@@ -19,6 +19,155 @@ import 'word_search_screen.dart';
 import 'crossword_screen.dart';
 import 'hidden_object_screen.dart';
 
+class _GameModeDef {
+  final String id;
+  final String iconPath;
+  final String title;
+  final String subtitle;
+  final String ageLabel;
+  final Color color;
+  final Widget Function(int level) screenBuilder;
+
+  const _GameModeDef({
+    required this.id,
+    required this.iconPath,
+    required this.title,
+    required this.subtitle,
+    required this.ageLabel,
+    required this.color,
+    required this.screenBuilder,
+  });
+}
+
+final List<_GameModeDef> _kGameModes = [
+  _GameModeDef(
+    id: 'counting',
+    iconPath: AppAssets.uiIconMath,
+    title: 'Cuenta y Gana',
+    subtitle: 'Cuenta los objetos y elige el número',
+    ageLabel: '3 – 6 años',
+    color: Colors.blue.shade400,
+    screenBuilder: (level) => CountingGameScreen(level: level),
+  ),
+  _GameModeDef(
+    id: 'math',
+    iconPath: AppAssets.uiIconPlus,
+    title: 'Calcula Rápido',
+    subtitle: 'Sumas, restas, ×, ÷ contrarreloj',
+    ageLabel: '5 – 10 años',
+    color: Colors.orange.shade600,
+    screenBuilder: (level) => MathGameScreen(level: level),
+  ),
+  _GameModeDef(
+    id: 'word_complete',
+    iconPath: AppAssets.uiIconCompleteWord,
+    title: 'Completa la Palabra',
+    subtitle: 'Escoge la letra que falta',
+    ageLabel: '4 – 8 años',
+    color: Colors.green.shade500,
+    screenBuilder: (level) => WordGameScreen(level: level),
+  ),
+  _GameModeDef(
+    id: 'sorting',
+    iconPath: AppAssets.uiIconSort,
+    title: 'Clasifica',
+    subtitle: 'Arrastra y ordena por color y forma',
+    ageLabel: '3 – 7 años',
+    color: Colors.purple.shade400,
+    screenBuilder: (level) => SortingGameScreen(level: level),
+  ),
+  _GameModeDef(
+    id: 'word_order',
+    iconPath: AppAssets.uiIconWords,
+    title: 'Ordena las Palabras',
+    subtitle: 'Ordena las letras para formar la palabra',
+    ageLabel: '5 – 12 años',
+    color: Colors.indigo.shade500,
+    screenBuilder: (level) => WordOrderGameScreen(level: level),
+  ),
+  _GameModeDef(
+    id: 'vowels',
+    iconPath: AppAssets.uiIconAbc,
+    title: 'Vocales',
+    subtitle: 'Aprende A, E, I, O, U paso a paso',
+    ageLabel: '2 – 5 años',
+    color: Colors.red.shade400,
+    screenBuilder: (level) => AlphabetGameScreen(level: level, isVowelsOnly: true),
+  ),
+  _GameModeDef(
+    id: 'alphabet',
+    iconPath: AppAssets.uiIconBcd,
+    title: 'Abecedario',
+    subtitle: 'Descubre todas las letras hasta la Z',
+    ageLabel: '4 – 7 años',
+    color: Colors.pink.shade500,
+    screenBuilder: (level) => AlphabetGameScreen(level: level, isVowelsOnly: false),
+  ),
+  _GameModeDef(
+    id: 'colors',
+    iconPath: AppAssets.uiIconColors,
+    title: 'Aprende los Colores',
+    subtitle: 'Arrastra, colorea y descubre colores',
+    ageLabel: '2 – 5 años',
+    color: Colors.pink.shade400,
+    screenBuilder: (level) => ColorGameScreen(level: level),
+  ),
+  _GameModeDef(
+    id: 'memory',
+    iconPath: AppAssets.uiIconMemory,
+    title: 'Memoria',
+    subtitle: 'Encuentra las parejas de cartas',
+    ageLabel: '3 – 12 años',
+    color: Colors.teal.shade500,
+    screenBuilder: (level) => GameScreen(level: level),
+  ),
+  _GameModeDef(
+    id: 'shell',
+    iconPath: AppAssets.uiIconMagic,
+    title: 'Dónde está',
+    subtitle: 'Encuentra la bolita escondida',
+    ageLabel: '4 – 12 años',
+    color: Colors.red.shade500,
+    screenBuilder: (level) => ShellGameScreen(level: level),
+  ),
+  _GameModeDef(
+    id: 'find_differences',
+    iconPath: AppAssets.uiIconDiff,
+    title: 'Encuentra Diferencias',
+    subtitle: 'Busca los cambios entre imágenes',
+    ageLabel: '3 – 10 años',
+    color: Colors.orange.shade400,
+    screenBuilder: (level) => FindDifferencesScreen(level: level),
+  ),
+  _GameModeDef(
+    id: 'word_search',
+    iconPath: AppAssets.uiIconWordSearch,
+    title: 'Sopa de Letras',
+    subtitle: 'Busca las palabras ocultas',
+    ageLabel: '5 – 12 años',
+    color: Colors.blue.shade600,
+    screenBuilder: (level) => WordSearchScreen(level: level),
+  ),
+  _GameModeDef(
+    id: 'crossword',
+    iconPath: AppAssets.uiIconCrossword,
+    title: 'Crucigrama',
+    subtitle: 'Resuelve el reto de palabras',
+    ageLabel: '6 – 12 años',
+    color: Colors.purple.shade500,
+    screenBuilder: (level) => CrosswordScreen(level: level),
+  ),
+  _GameModeDef(
+    id: 'hidden_object',
+    iconPath: AppAssets.uiIconSearch,
+    title: 'Busca Objetos',
+    subtitle: 'Encuentra el objeto escondido',
+    ageLabel: '4 – 10 años',
+    color: Colors.blue.shade700,
+    screenBuilder: (level) => HiddenObjectScreen(level: level),
+  ),
+];
+
 class GameModeSelectionScreen extends ConsumerWidget {
   const GameModeSelectionScreen({super.key});
 
@@ -32,153 +181,6 @@ class GameModeSelectionScreen extends ConsumerWidget {
     final currentProfile = isMultiplayer
         ? (profiles.isNotEmpty ? profiles[currentTurn] : null)
         : activeProfile;
-
-    final modes = [
-      _GameModeData(
-        iconPath: AppAssets.uiIconMath,
-        title: 'Cuenta y Gana',
-        subtitle: 'Cuenta los objetos y elige el número',
-        ageLabel: '3 – 6 años',
-        color: Colors.blue.shade400,
-        onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (_) => CountingGameScreen(level: currentProfile?.unlockedLevels['counting'] ?? 1))),
-      ),
-      _GameModeData(
-        iconPath: AppAssets.uiIconPlus,
-        title: 'Calcula Rápido',
-        subtitle: 'Sumas, restas, ×, ÷ contrarreloj',
-        ageLabel: '5 – 10 años',
-        color: Colors.orange.shade600,
-        onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => MathGameScreen(level: currentProfile?.unlockedLevels['math'] ?? 1))),
-      ),
-      _GameModeData(
-        iconPath: AppAssets.uiIconCompleteWord,
-        title: 'Completa la Palabra',
-        subtitle: 'Escoge la letra que falta',
-        ageLabel: '4 – 8 años',
-        color: Colors.green.shade500,
-        onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => WordGameScreen(level: currentProfile?.unlockedLevels['word_complete'] ?? 1))),
-      ),
-      _GameModeData(
-        iconPath: AppAssets.uiIconSort,
-        title: 'Clasifica',
-        subtitle: 'Arrastra y ordena por color y forma',
-        ageLabel: '3 – 7 años',
-        color: Colors.purple.shade400,
-        onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (_) => SortingGameScreen(level: currentProfile?.unlockedLevels['sorting'] ?? 1))),
-      ),
-      _GameModeData(
-        iconPath: AppAssets.uiIconWords,
-        title: 'Ordena las Palabras',
-        subtitle: 'Ordena las letras para formar la palabra',
-        ageLabel: '5 – 12 años',
-        color: Colors.indigo.shade500,
-        onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (_) => WordOrderGameScreen(level: currentProfile?.unlockedLevels['word_order'] ?? 1))),
-      ),
-      _GameModeData(
-        iconPath: AppAssets.uiIconAbc,
-        title: 'Vocales',
-        subtitle: 'Aprende A, E, I, O, U paso a paso',
-        ageLabel: '2 – 5 años',
-        color: Colors.red.shade400,
-        onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (_) =>
-                    AlphabetGameScreen(level: currentProfile?.unlockedLevels['vowels'] ?? 1, isVowelsOnly: true))),
-      ),
-      _GameModeData(
-        iconPath: AppAssets.uiIconBcd,
-        title: 'Abecedario',
-        subtitle: 'Descubre todas las letras hasta la Z',
-        ageLabel: '4 – 7 años',
-        color: Colors.pink.shade500,
-        onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (_) =>
-                    AlphabetGameScreen(level: currentProfile?.unlockedLevels['alphabet'] ?? 1, isVowelsOnly: false))),
-      ),
-      _GameModeData(
-        iconPath: AppAssets.uiIconColors,
-        title: 'Aprende los Colores',
-        subtitle: 'Arrastra, colorea y descubre colores',
-        ageLabel: '2 – 5 años',
-        color: Colors.pink.shade400,
-        onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => ColorGameScreen(level: currentProfile?.unlockedLevels['colors'] ?? 1))),
-      ),
-      _GameModeData(
-        iconPath: AppAssets.uiIconMemory,
-        title: 'Memoria',
-        subtitle: 'Encuentra las parejas de cartas',
-        ageLabel: '3 – 12 años',
-        color: Colors.teal.shade500,
-        onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => GameScreen(level: currentProfile?.unlockedLevels['memory'] ?? 1))),
-      ),
-      _GameModeData(
-        iconPath: AppAssets.uiIconMagic,
-        title: 'Dónde está',
-        subtitle: 'Encuentra la bolita escondida',
-        ageLabel: '4 – 12 años',
-        color: Colors.red.shade500,
-        onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => ShellGameScreen(level: currentProfile?.unlockedLevels['shell'] ?? 1))),
-      ),
-      _GameModeData(
-        iconPath: AppAssets.uiIconDiff,
-        title: 'Encuentra Diferencias',
-        subtitle: 'Busca los cambios entre imágenes',
-        ageLabel: '3 – 10 años',
-        color: Colors.orange.shade400,
-        onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (_) => FindDifferencesScreen(level: currentProfile?.unlockedLevels['find_differences'] ?? 1))),
-      ),
-      _GameModeData(
-        iconPath: AppAssets.uiIconWordSearch, // Reusing Words for Search
-        title: 'Sopa de Letras',
-        subtitle: 'Busca las palabras ocultas',
-        ageLabel: '5 – 12 años',
-        color: Colors.blue.shade600,
-        onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (_) => WordSearchScreen(level: currentProfile?.unlockedLevels['word_search'] ?? 1))),
-      ),
-      _GameModeData(
-        iconPath: AppAssets.uiIconCrossword,
-        title: 'Crucigrama',
-        subtitle: 'Resuelve el reto de palabras',
-        ageLabel: '6 – 12 años',
-        color: Colors.purple.shade500,
-        onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => CrosswordScreen(level: currentProfile?.unlockedLevels['crossword'] ?? 1))),
-      ),
-      _GameModeData(
-        iconPath: AppAssets.uiIconSearch,
-        title: 'Busca Objetos',
-        subtitle: 'Encuentra el objeto escondido',
-        ageLabel: '4 – 10 años',
-        color: Colors.blue.shade700,
-        onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (_) => HiddenObjectScreen(level: currentProfile?.unlockedLevels['hidden_object'] ?? 1))),
-      ),
-    ];
 
     return Scaffold(
       backgroundColor: Colors.yellow.shade50,
@@ -271,7 +273,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
                     const SizedBox(height: 8),
                     Expanded(
                       child: GridView.builder(
-                        itemCount: modes.length,
+                        itemCount: _kGameModes.length,
                         gridDelegate:
                             const SliverGridDelegateWithMaxCrossAxisExtent(
                           maxCrossAxisExtent: 240,
@@ -280,7 +282,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
                           mainAxisSpacing: 10,
                         ),
                         itemBuilder: (context, i) =>
-                            _GameModeCard(data: modes[i]),
+                            _GameModeCard(data: _kGameModes[i]),
                       ),
                     ),
                   ],
@@ -385,33 +387,15 @@ class _MultiplayerToggle extends StatelessWidget {
 
 // ── Mode Card ───────────────────────────────────────────────────────────────
 
-class _GameModeData {
-  final String iconPath;
-  final String title;
-  final String subtitle;
-  final String ageLabel;
-  final Color color;
-  final VoidCallback onTap;
-
-  const _GameModeData({
-    required this.iconPath,
-    required this.title,
-    required this.subtitle,
-    required this.ageLabel,
-    required this.color,
-    required this.onTap,
-  });
-}
-
-class _GameModeCard extends StatefulWidget {
-  final _GameModeData data;
+class _GameModeCard extends ConsumerStatefulWidget {
+  final _GameModeDef data;
   const _GameModeCard({required this.data});
 
   @override
-  State<_GameModeCard> createState() => _GameModeCardState();
+  ConsumerState<_GameModeCard> createState() => _GameModeCardState();
 }
 
-class _GameModeCardState extends State<_GameModeCard>
+class _GameModeCardState extends ConsumerState<_GameModeCard>
     with SingleTickerProviderStateMixin {
   late AnimationController _ctrl;
   late Animation<double> _scaleAnim;
@@ -434,16 +418,30 @@ class _GameModeCardState extends State<_GameModeCard>
   @override
   Widget build(BuildContext context) {
     final d = widget.data;
-    return GestureDetector(
-      onTapDown: (_) => _ctrl.forward(),
-      onTapUp: (_) {
-        _ctrl.reverse();
-        d.onTap();
-      },
-      onTapCancel: () => _ctrl.reverse(),
-      child: ScaleTransition(
-        scale: _scaleAnim,
-        child: Container(
+    return RepaintBoundary(
+      child: GestureDetector(
+        onTapDown: (_) => _ctrl.forward(),
+        onTapUp: (_) {
+          _ctrl.reverse();
+          final isMultiplayer = ref.read(isMultiplayerModeProvider);
+          final currentTurn = ref.read(currentPlayerTurnProvider);
+          final profiles = ref.read(profilesProvider);
+          final activeProfile = ref.read(activeProfileProvider);
+          final currentProfile = isMultiplayer
+              ? (profiles.isNotEmpty ? profiles[currentTurn] : null)
+              : activeProfile;
+          
+          final int level = currentProfile?.unlockedLevels[d.id] ?? 1;
+          
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => d.screenBuilder(level)));
+        },
+        onTapCancel: () => _ctrl.reverse(),
+        child: ScaleTransition(
+          scale: _scaleAnim,
+          child: Container(
           decoration: BoxDecoration(
             color: d.color,
             borderRadius: BorderRadius.circular(18),
@@ -505,6 +503,6 @@ class _GameModeCardState extends State<_GameModeCard>
           ),
         ),
       ),
-    );
+    ));
   }
 }
