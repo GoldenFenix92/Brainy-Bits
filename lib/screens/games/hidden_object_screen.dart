@@ -12,6 +12,7 @@ import '../../widgets/failure_flash.dart';
 import '../../widgets/game_top_bar.dart';
 import '../../utils/sound_manager.dart';
 import '../../utils/app_assets.dart';
+import '../../utils/responsive_utils.dart';
 
 class HiddenObjectScreen extends ConsumerStatefulWidget {
   final int level;
@@ -494,17 +495,36 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
 
   Widget _buildGameArea() {
     return LayoutBuilder(builder: (context, constraints) {
+      final bool isMobileDevice = ResponsiveUtils.isMobile(context) || constraints.maxWidth < 600;
       double width = constraints.maxWidth;
       double height = constraints.maxHeight;
       double aspectRatio = width / height;
 
       double areaWidth, areaHeight;
-      if (aspectRatio > 1.33) {
-        areaHeight = height;
-        areaWidth = height * 1.33;
-      } else {
+      if (isMobileDevice) {
+        // En móvil/vertical, tratamos de aprovechar la altura disponible
+        const double targetPortraitAspectRatio = 0.5625; // 9:16 aprox
         areaWidth = width;
-        areaHeight = width / 1.33;
+        areaHeight = height;
+        if (aspectRatio > targetPortraitAspectRatio) {
+          areaWidth = areaHeight * targetPortraitAspectRatio;
+        } else {
+          areaHeight = areaWidth / targetPortraitAspectRatio;
+        }
+      } else {
+        // En tablet/escritorio mantenemos apaisado
+        if (aspectRatio > 1.33) {
+          areaHeight = height;
+          areaWidth = height * 1.33;
+        } else {
+          areaWidth = width;
+          areaHeight = width / 1.33;
+        }
+      }
+
+      String bgAsset = _currentTheme.backgroundAsset;
+      if (isMobileDevice) {
+        bgAsset = bgAsset.replaceFirst('images/', 'images/mobile/').replaceFirst('.png', '_mobile.png');
       }
 
       return Center(
@@ -529,7 +549,7 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
               children: [
                 // Background
                 Image.asset(
-                  _currentTheme.backgroundAsset,
+                  bgAsset,
                   width: areaWidth,
                   height: areaHeight,
                   fit: BoxFit.cover,

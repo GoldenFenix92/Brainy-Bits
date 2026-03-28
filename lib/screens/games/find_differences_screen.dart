@@ -12,6 +12,7 @@ import '../../widgets/failure_flash.dart';
 import '../../utils/sound_manager.dart';
 import '../../widgets/game_top_bar.dart';
 import '../../utils/app_assets.dart';
+import '../../utils/responsive_utils.dart';
 
 class FindDifferencesScreen extends ConsumerStatefulWidget {
   final int level;
@@ -409,14 +410,12 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
                           ),
                         );
                       } else {
-                        return SingleChildScrollView(
-                          child: Column(
-                            children: [
-                              _buildImageHalf(constraints, true, false),
-                              const Divider(height: 15, thickness: 3, color: Colors.orange),
-                              _buildImageHalf(constraints, false, false),
-                            ],
-                          ),
+                        return Column(
+                          children: [
+                            Expanded(child: _buildImageHalf(constraints, true, false)),
+                            const Divider(height: 15, thickness: 3, color: Colors.orange),
+                            Expanded(child: _buildImageHalf(constraints, false, false)),
+                          ],
                         );
                       }
                     }),
@@ -442,22 +441,31 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
     return LayoutBuilder(builder: (context, box) {
       double availableWidth = box.maxWidth;
       double availableHeight = box.maxHeight;
-      const double targetAspectRatio = 1.66;
+      const double targetAspectRatioLandscape = 1.66;
+      const double targetAspectRatioPortrait = 0.8;
+      
+      bool isMobileDevice = ResponsiveUtils.isMobile(context) || !isLandscape;
       double width, height;
+
       if (isLandscape) {
          height = availableHeight;
-         width = height * targetAspectRatio;
+         width = height * targetAspectRatioLandscape;
          if (width > availableWidth) { 
            width = availableWidth; 
-           height = width / targetAspectRatio; 
+           height = width / targetAspectRatioLandscape; 
          }
       } else {
-        width = availableWidth;
-        height = width / targetAspectRatio;
-        if (availableHeight > 0 && height > availableHeight * 0.9) { 
-          height = availableHeight * 0.9; 
-          width = height * targetAspectRatio; 
-        }
+         height = availableHeight;
+         width = height * targetAspectRatioPortrait;
+         if (width > availableWidth) {
+            width = availableWidth;
+            height = width / targetAspectRatioPortrait;
+         }
+      }
+
+      String bgAsset = _currentTheme.backgroundAsset;
+      if (isMobileDevice) {
+        bgAsset = bgAsset.replaceFirst('images/', 'images/mobile/').replaceFirst('.png', '_mobile.png');
       }
 
       return Center(
@@ -477,7 +485,7 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
             },
             child: Stack(
               children: [
-                Image.asset(_currentTheme.backgroundAsset, width: width, height: height, fit: BoxFit.fill),
+                Image.asset(bgAsset, width: width, height: height, fit: BoxFit.fill),
                 ..._items.map((item) {
                   return Positioned(
                     left: item.x * width - 20,

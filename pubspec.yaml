@@ -36,6 +36,7 @@ flutter:
   assets:
     - assets/audio/
     - assets/images/
+    - assets/images/mobile/
     - assets/images/ui/
     - assets/images/game/animals/
     - assets/images/game/food/
