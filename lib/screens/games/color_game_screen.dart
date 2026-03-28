@@ -166,7 +166,7 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
     _handCtrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 1800));
     _handAnim = Tween<Offset>(
-            begin: const Offset(0, 20), end: const Offset(0, 240))
+            begin: const Offset(0, -300), end: const Offset(0, 40))
         .animate(CurvedAnimation(parent: _handCtrl, curve: Curves.easeInOut));
     _handOpacity = TweenSequence([
       TweenSequenceItem(tween: Tween(begin: 0.0, end: 1.0), weight: 20),
@@ -888,9 +888,9 @@ class _ColorBucket extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-          color: data.color.withValues(alpha: opacity),
+          color: Colors.white.withValues(alpha: opacity),
           shape: BoxShape.circle,
-          border: Border.all(color: Colors.white, width: 2),
+          border: Border.all(color: data.color.withValues(alpha: opacity), width: 3),
           boxShadow: [
             BoxShadow(
                 color: data.color.withAlpha(100),
@@ -900,9 +900,9 @@ class _ColorBucket extends StatelessWidget {
       child: Center(
         child: SvgPicture.asset(
           AppAssets.objPaintMono,
-          width: size * 0.7,
-          height: size * 0.7,
-          colorFilter: ColorFilter.mode(data.color, BlendMode.srcIn),
+          width: size * 0.6,
+          height: size * 0.6,
+          colorFilter: ColorFilter.mode(data.color.withValues(alpha: opacity), BlendMode.srcIn),
         ),
       ),
     );

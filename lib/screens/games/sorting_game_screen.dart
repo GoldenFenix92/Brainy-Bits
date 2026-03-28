@@ -36,7 +36,8 @@ enum _SortCategory {
 class _SortItem {
   final String assetPath;
   final _SortCategory category;
-  _SortItem(this.assetPath, this.category);
+  final Color? filterColor;
+  _SortItem(this.assetPath, this.category, {this.filterColor});
 }
 
 class SortingGameScreen extends ConsumerStatefulWidget {
@@ -76,7 +77,7 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
     // Blue
     _SortItem(AppAssets.animalWhale, _SortCategory.blue),
     _SortItem(AppAssets.uiHeartBlue, _SortCategory.blue),
-    _SortItem(AppAssets.objIceCube, _SortCategory.blue),
+    _SortItem(AppAssets.objIceCube, _SortCategory.blue, filterColor: Colors.blue.shade300),
     _SortItem(AppAssets.objShapeCircleBlue, _SortCategory.blue),
     // Yellow
     _SortItem(AppAssets.foodLemon, _SortCategory.yellow),
@@ -91,13 +92,13 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
     // Orange
     _SortItem(AppAssets.foodOrange, _SortCategory.orange),
     _SortItem(AppAssets.foodCarrot, _SortCategory.orange),
-    _SortItem(AppAssets.foodPumpkin, _SortCategory.orange),
+    _SortItem(AppAssets.foodPumpkin, _SortCategory.orange, filterColor: Colors.orange.shade500),
     _SortItem(AppAssets.objShapeCircleOrange, _SortCategory.orange),
     // Pink
     _SortItem(AppAssets.natureFlowerCherry, _SortCategory.pink),
     _SortItem(AppAssets.uiHeartPink, _SortCategory.pink),
-    _SortItem(AppAssets.uiRibbonBow, _SortCategory.pink),
-    _SortItem(AppAssets.natureFlowerTulip, _SortCategory.pink),
+    _SortItem(AppAssets.uiRibbonBow, _SortCategory.pink, filterColor: Colors.pinkAccent),
+    _SortItem(AppAssets.natureFlowerTulip, _SortCategory.pink, filterColor: Colors.pink.shade300),
   ];
 
   final _shapeItems = [
@@ -606,13 +607,22 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
                                   feedback: Material(
                                       color: Colors.transparent,
                                       child: SvgPicture.asset(item.assetPath,
-                                          width: 60, height: 60)),
+                                          width: 60, height: 60,
+                                          colorFilter: item.filterColor != null 
+                                            ? ColorFilter.mode(item.filterColor!, BlendMode.srcATop) 
+                                            : null)),
                                   childWhenDragging: Opacity(
                                       opacity: 0.3,
                                       child: SvgPicture.asset(item.assetPath,
-                                          width: 60, height: 60)),
+                                          width: 60, height: 60,
+                                          colorFilter: item.filterColor != null 
+                                            ? ColorFilter.mode(item.filterColor!, BlendMode.srcATop) 
+                                            : null)),
                                   child: SvgPicture.asset(item.assetPath,
-                                      width: 60, height: 60),
+                                      width: 60, height: 60,
+                                      colorFilter: item.filterColor != null 
+                                        ? ColorFilter.mode(item.filterColor!, BlendMode.srcATop) 
+                                        : null),
                                 ))
                             .toList(),
                       ),
@@ -696,7 +706,10 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
                                                           SvgPicture.asset(
                                                               item.assetPath,
                                                               width: 40,
-                                                              height: 40),
+                                                              height: 40,
+                                                              colorFilter: item.filterColor != null 
+                                                                ? ColorFilter.mode(item.filterColor!, BlendMode.srcATop) 
+                                                                : null),
                                                           Positioned(
                                                             right: -2,
                                                             bottom: -2,
