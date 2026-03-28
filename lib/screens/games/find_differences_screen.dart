@@ -410,12 +410,15 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
                           ),
                         );
                       } else {
-                        return Column(
-                          children: [
-                            Expanded(child: _buildImageHalf(constraints, true, false)),
-                            const Divider(height: 15, thickness: 3, color: Colors.orange),
-                            Expanded(child: _buildImageHalf(constraints, false, false)),
-                          ],
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 25.0),
+                          child: Column(
+                            children: [
+                              Expanded(child: _buildImageHalf(constraints, true, false)),
+                              const Divider(height: 15, thickness: 3, color: Colors.orange),
+                              Expanded(child: _buildImageHalf(constraints, false, false)),
+                            ],
+                          ),
                         );
                       }
                     }),

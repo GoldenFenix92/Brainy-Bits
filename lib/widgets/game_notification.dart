@@ -34,7 +34,7 @@ class GameNotification {
         actionsPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
         actions: [
           SizedBox(
-            width: double.maxFinite,
+            width: 400,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -129,7 +129,7 @@ class GameNotification {
         actionsPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
         actions: [
           SizedBox(
-            width: double.maxFinite,
+            width: 400,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.orange, 
@@ -192,7 +192,7 @@ class GameNotification {
         actionsPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
         actions: [
           SizedBox(
-            width: double.maxFinite,
+            width: 400,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -300,7 +300,7 @@ class GameNotification {
         actionsPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
         actions: [
           SizedBox(
-            width: double.maxFinite,
+            width: 400,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -356,7 +356,7 @@ class GameNotification {
         actionsPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
         actions: [
           SizedBox(
-            width: double.maxFinite,
+            width: 400,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [

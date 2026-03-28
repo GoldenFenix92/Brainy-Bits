@@ -2,13 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/services.dart';
-import 'dart:ui' show PlatformDispatcher;
 import 'providers/app_state_provider.dart';
 import 'screens/splash_screen.dart';
 import 'utils/sound_manager.dart';
 
+import 'dart:ui' as ui;
+
 void applyDeviceOrientation() {
-  final double shortestSide = PlatformDispatcher.instance.views.first.physicalSize.shortestSide / PlatformDispatcher.instance.views.first.devicePixelRatio;
+  final view = ui.PlatformDispatcher.instance.implicitView;
+  if (view == null) return;
+  
+  final double shortestSide = view.physicalSize.shortestSide / view.devicePixelRatio;
+  if (shortestSide == 0) return; // Wait until view is initialized
+  
   if (shortestSide < 600) {
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,

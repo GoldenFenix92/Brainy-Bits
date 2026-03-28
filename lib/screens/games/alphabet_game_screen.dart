@@ -206,49 +206,19 @@ class AlphabetGameScreen extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(20),
-                child: isVowelsOnly
-                    ? Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Row(
-                            children: kVowels
-                                .take(3)
-                                .map((v) => Expanded(
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(1),
-                                        child: _VowelCard(vowel: v),
-                                      ),
-                                    ))
-                                .toList(),
-                          ),
-                          const SizedBox(height: 8),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: kVowels
-                                .skip(3)
-                                .map((v) => SizedBox(
-                                      width: MediaQuery.of(context).size.width * 0.3,
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(1),
-                                        child: _VowelCard(vowel: v),
-                                      ),
-                                    ))
-                                .toList(),
-                          ),
-                        ],
-                      )
-                    : GridView.builder(
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          childAspectRatio: 0.85,
-                          crossAxisSpacing: 8,
-                          mainAxisSpacing: 8,
-                        ),
-                        itemCount: kAlphabetDataOrdered.length,
-                        itemBuilder: (context, index) {
-                          return _VowelCard(vowel: kAlphabetDataOrdered[index]);
-                        },
-                      ),
+                child: GridView.builder(
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 160,
+                    childAspectRatio: 0.85,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                  ),
+                  itemCount: isVowelsOnly ? kVowels.length : kAlphabetDataOrdered.length,
+                  itemBuilder: (context, index) {
+                    final vowel = isVowelsOnly ? kVowels[index] : kAlphabetDataOrdered[index];
+                    return _VowelCard(vowel: vowel);
+                  },
+                ),
               ),
             ),
 

@@ -273,8 +273,8 @@ class GameModeSelectionScreen extends ConsumerWidget {
                       child: GridView.builder(
                         itemCount: modes.length,
                         gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
+                            const SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 240,
                           childAspectRatio: 1.05,
                           crossAxisSpacing: 10,
                           mainAxisSpacing: 10,
