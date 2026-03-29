@@ -12,6 +12,7 @@ class VowelDragSection extends StatefulWidget {
   final VowelData vowel;
   final VoidCallback onComplete;
   final VoidCallback onNext;
+  final VoidCallback? onError;
   final bool isCompleted;
 
   const VowelDragSection({
@@ -20,6 +21,7 @@ class VowelDragSection extends StatefulWidget {
     required this.vowel,
     required this.onComplete,
     required this.onNext,
+    this.onError,
     required this.isCompleted,
   });
 
@@ -96,6 +98,7 @@ class _VowelDragSectionState extends State<VowelDragSection> {
       } else {
         _feedback = 'wrong';
         _wrongDropCount++;
+        if (widget.onError != null) widget.onError!();
       }
     });
     Future.delayed(const Duration(milliseconds: 700),

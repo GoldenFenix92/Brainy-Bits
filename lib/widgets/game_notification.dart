@@ -386,4 +386,46 @@ class GameNotification {
       ),
     ) ?? false;
   }
+
+  static void showTip({
+    required BuildContext context,
+    required String tip,
+  }) {
+    SoundManager.playSuccess(); // Optional feedback sound
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) => AlertDialog(
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(AppAssets.objLightbulb, width: 40, height: 40),
+            const SizedBox(width: 10),
+            const Text('Una Pista', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 26, color: Colors.amber)),
+          ],
+        ),
+        content: Text(
+          tip,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 20, color: Colors.blueGrey),
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        actionsPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+        actions: [
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.amber,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              ),
+              onPressed: () => Navigator.pop(context),
+              child: const Text('¡Entendido!', style: TextStyle(fontSize: 20, color: Colors.white, fontWeight: FontWeight.bold)),
+            ),
+          )
+        ],
+      ),
+    );
+  }
 }

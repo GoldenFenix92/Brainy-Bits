@@ -34,6 +34,7 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
   int sessionScore = 0;
   int multiplier = 1;
   double lives = 5.0;
+  int _consecutiveErrors = 0;
 
   late AnimationController _multiplierController;
 
@@ -135,6 +136,7 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
     isPreviewing = true;
     lives = 5.0;
     multiplier = 1;
+    _consecutiveErrors = 0;
 
     int previewSecs = widget.level <= 3 ? 3 : widget.level <= 7 ? 4 : 5;
     Future.delayed(Duration(seconds: previewSecs), () {
@@ -174,6 +176,7 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
       });
       matched[firstIndex!] = true;
       matched[secondIndex!] = true;
+      _consecutiveErrors = 0;
       _resetSelection();
       
       if (!matched.contains(false)) {
@@ -184,6 +187,7 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
       SoundManager.playError();
       setState(() {
         multiplier = 1;
+        _consecutiveErrors++;
         _errorCount++;
         if (lives > 0) {
           if (pairsCount >= 5) {
@@ -348,6 +352,11 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
             icon: const Icon(Icons.help_outline, size: 28),
             onPressed: _showInstructions,
           ),
+          if (_consecutiveErrors >= 2)
+            IconButton(
+              icon: SvgPicture.asset(AppAssets.objLightbulb, width: 28, height: 28),
+              onPressed: _showMemoryTip,
+            ),
           const SizedBox(width: 8),
           IconButton(
             icon: const Icon(Icons.pause, size: 28),
@@ -440,5 +449,31 @@ class _GameScreenState extends ConsumerState<GameScreen> with SingleTickerProvid
       ),
     ),
    );
+  }
+  void _showMemoryTip() async {
+    if (isProcessing || isPreviewing || isPaused) return;
+
+    setState(() {
+      isProcessing = true;
+      // Flip all cards that are not already matched
+      for (int i = 0; i < cards.length; i++) {
+        if (!matched[i]) flipped[i] = true;
+      }
+    });
+
+    await Future.delayed(const Duration(milliseconds: 1500));
+
+    if (mounted) {
+      setState(() {
+        // Hide only non-matched cards
+        for (int i = 0; i < cards.length; i++) {
+          if (!matched[i]) flipped[i] = false;
+        }
+        isProcessing = false;
+        // Optional: clear consecutive errors after using tip? 
+        // User didn't specify, but usually it helps to keep it showing if they still fail.
+        // Let's keep it showing for now.
+      });
+    }
   }
 }

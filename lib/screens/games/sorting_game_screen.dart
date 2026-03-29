@@ -60,6 +60,9 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
   static const int _totalRounds = 6;
   bool _celebrating = false;
   bool _isPaused = false;
+  int _consecutiveErrors = 0;
+  _SortCategory? _tipCategory;
+  Timer? _tipTimer;
 
   late List<_SortItem> _itemsToSort;
   late List<_SortCategory> _targetCategories;
@@ -223,6 +226,7 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
   @override
   void dispose() {
     _multiplierController.dispose();
+    _tipTimer?.cancel();
     super.dispose();
   }
 
@@ -272,6 +276,7 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
     SoundManager.playError();
     setState(() {
       _errorCount++;
+      _consecutiveErrors++;
       if (_lives > 0) _lives--;
     });
     if (_lives == 0) {
@@ -286,6 +291,7 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
     if (isCorrect) {
       SoundManager.playSuccess();
       setState(() {
+        _consecutiveErrors = 0;
         _itemsToSort.remove(item);
         _buckets[targetCat]!.add(item);
         _sessionScore += 8 * _multiplier;
@@ -550,6 +556,11 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
                 icon: const Icon(Icons.help_outline, size: 28),
                 onPressed: _showInstructions,
               ),
+               if (_consecutiveErrors >= 2)
+                IconButton(
+                  icon: SvgPicture.asset(AppAssets.objLightbulb, width: 28, height: 28),
+                  onPressed: _showSortingTip,
+                ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {
@@ -654,7 +665,7 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
                                           duration:
                                               const Duration(milliseconds: 200),
                                           decoration: BoxDecoration(
-                                            color: hovering
+                                            color: (hovering || _tipCategory == cat)
                                                 ? _categoryColor(cat)
                                                     .withAlpha(200)
                                                 : _categoryColor(cat)
@@ -662,10 +673,10 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
                                             borderRadius:
                                                 BorderRadius.circular(20),
                                             border: Border.all(
-                                                color: hovering
+                                                color: (hovering || _tipCategory == cat)
                                                     ? Colors.purple
                                                     : Colors.grey.shade300,
-                                                width: hovering ? 4 : 2),
+                                                width: (hovering || _tipCategory == cat) ? 4 : 2),
                                           ),
                                           child: Column(children: [
                                             Container(
@@ -749,5 +760,25 @@ class _SortingGameScreenState extends ConsumerState<SortingGameScreen>
         ),
       ),
     );
+  }
+  void _showSortingTip() {
+    if (_isPaused || _celebrating || _itemsToSort.isEmpty) return;
+
+    // Hint for the first item in the list
+    _SortItem targetItem = _itemsToSort.first;
+
+    setState(() {
+      _tipCategory = targetItem.category;
+    });
+
+    GameNotification.showTip(
+      context: context,
+      tip: "¡Te ayudo! Prueba poniendo este objeto en la caja de '${_categoryLabel(targetItem.category)}'."
+    );
+
+    _tipTimer?.cancel();
+    _tipTimer = Timer(const Duration(milliseconds: 3000), () {
+      if (mounted) setState(() => _tipCategory = null);
+    });
   }
 }

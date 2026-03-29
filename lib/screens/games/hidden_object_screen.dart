@@ -59,14 +59,15 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
   bool _isPaused = false;
   bool _celebrating = false;
   int _errorCount = 0;
-
   late Timer _timer;
   int _timeLeft = 60;
-
   late _HiddenObjectTheme _currentTheme;
   late List<_TargetObject> _targets;
   late List<Map<String, dynamic>> _distractorPlacements;
   int _foundCount = 0;
+  int _consecutiveErrors = 0;
+  int? _tipObjectIndex;
+  Timer? _tipTimer;
   int _totalObjects = 3;
 
   late AnimationController _multiplierController;
@@ -222,6 +223,7 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
   @override
   void dispose() {
     _timer.cancel();
+    _tipTimer?.cancel();
     _multiplierController.dispose();
     super.dispose();
   }
@@ -291,6 +293,7 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
   int _bonusSeconds = 0;
 
   void _onTimeUp() {
+    _consecutiveErrors++;
     setState(() {
       _multiplier = 1;
       _errorCount++;
@@ -302,7 +305,7 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
       setState(() {
         _timeLeft = 60;
       });
-      _startTimer();
+      // No calling _setupLevel, we stay on same question
     }
   }
 
@@ -367,6 +370,7 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
           _bonusSeconds = 3;
           _bonusTriggerKey = UniqueKey();
           if (_multiplier < 5) _multiplier++;
+          _consecutiveErrors = 0;
         });
         foundAny = true;
         break;
@@ -377,6 +381,7 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
       SoundManager.playError();
       setState(() {
         _multiplier = 1;
+        _consecutiveErrors++;
         _errorCount++;
         if (_lives > 0) _lives--;
       });
@@ -503,6 +508,11 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
                 icon: const Icon(Icons.help_outline, size: 28),
                 onPressed: _showInstructions,
               ),
+              if (_consecutiveErrors >= 2)
+                IconButton(
+                  icon: SvgPicture.asset(AppAssets.objLightbulb, width: 28, height: 28),
+                  onPressed: _showHiddenObjectTip,
+                ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {
@@ -632,6 +642,22 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
+                        if (_tipObjectIndex != null && _targets.indexOf(t) == _tipObjectIndex)
+                           TweenAnimationBuilder<double>(
+                            tween: Tween(begin: 0.0, end: 1.0),
+                            duration: const Duration(milliseconds: 500),
+                            builder: (context, value, child) {
+                              return Container(
+                                width: (size * 1.5) * value,
+                                height: (size * 1.5) * value,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.yellow.withValues(alpha: 0.4 * (1 - value)),
+                                  border: Border.all(color: Colors.yellow, width: 2),
+                                ),
+                              );
+                            },
+                          ),
                         SvgPicture.asset(
                           t.iconPath,
                           width: size,
@@ -724,5 +750,26 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
         ],
       ),
     );
+  }
+  void _showHiddenObjectTip() {
+    if (_tipObjectIndex != null) return;
+    
+    final unfound = _targets.where((t) => !t.found).toList();
+    if (unfound.isEmpty) return;
+    
+    final target = unfound[_rng.nextInt(unfound.length)];
+    setState(() {
+      _tipObjectIndex = _targets.indexOf(target);
+    });
+
+    GameNotification.showTip(
+      context: context, 
+      tip: '¡He visto algo! Busca el destello cerca de: ${target.name}.'
+    );
+
+    _tipTimer?.cancel();
+    _tipTimer = Timer(const Duration(milliseconds: 2000), () {
+      if (mounted) setState(() => _tipObjectIndex = null);
+    });
   }
 }

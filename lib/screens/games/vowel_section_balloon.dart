@@ -12,6 +12,7 @@ class VowelBalloonSection extends StatefulWidget {
   final VowelData vowel;
   final VoidCallback onComplete;
   final VoidCallback onNext;
+  final VoidCallback? onError;
   final bool isCompleted;
 
   const VowelBalloonSection({
@@ -20,6 +21,7 @@ class VowelBalloonSection extends StatefulWidget {
     required this.vowel,
     required this.onComplete,
     required this.onNext,
+    this.onError,
     required this.isCompleted,
   });
 
@@ -169,6 +171,7 @@ class _VowelBalloonSectionState extends State<VowelBalloonSection> {
       } else {
         _wrongPops++;
         _failed = true;
+        if (widget.onError != null) widget.onError!();
         Future.delayed(const Duration(milliseconds: 600), () {
           if (mounted) setState(() => _failed = false);
         });

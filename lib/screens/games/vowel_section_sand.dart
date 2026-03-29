@@ -8,6 +8,7 @@ class VowelSandSection extends StatefulWidget {
   final VowelData vowel;
   final VoidCallback onComplete;
   final VoidCallback onNext;
+  final VoidCallback? onError;
   final bool isCompleted;
 
   const VowelSandSection({
@@ -16,6 +17,7 @@ class VowelSandSection extends StatefulWidget {
     required this.vowel,
     required this.onComplete,
     required this.onNext,
+    this.onError,
     required this.isCompleted,
   });
 

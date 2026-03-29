@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../utils/app_assets.dart';
 import '../../providers/app_state_provider.dart';
 import '../../widgets/celebration_overlay.dart';
 import '../../widgets/animated_multiplier_badge.dart';
@@ -47,6 +49,9 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
   int _errorCount = 0;
   bool _celebrating = false;
   bool _isPaused = false;
+  int _consecutiveErrors = 0;
+  _CrosswordCell? _tipCell;
+  Timer? _tipTimer;
 
   late int _gridSize;
   late List<List<_CrosswordCell?>> _grid;
@@ -124,6 +129,7 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
   @override
   void dispose() {
     _multiplierController.dispose();
+    _tipTimer?.cancel();
     super.dispose();
   }
 
@@ -257,6 +263,7 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
     SoundManager.playError();
     setState(() {
       _errorCount++;
+      _consecutiveErrors++;
       if (_lives > 0) _lives--;
     });
     if (_lives == 0) _handleGameOver();
@@ -309,6 +316,7 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
   void _fillCell(_CrosswordCell cell) {
     SoundManager.playSuccess();
     setState(() {
+      _consecutiveErrors = 0;
       cell.isFound = true;
       bool foundAnyNew = false;
       for (var w in _words) {
@@ -474,6 +482,11 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
                 icon: const Icon(Icons.help_outline, size: 28),
                 onPressed: _showInstructions,
               ),
+               if (_consecutiveErrors >= 2)
+                IconButton(
+                  icon: SvgPicture.asset(AppAssets.objLightbulb, width: 28, height: 28),
+                  onPressed: _showCrosswordTip,
+                ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {
@@ -549,8 +562,11 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
                     child: Container(
                       margin: const EdgeInsets.all(1),
                       decoration: BoxDecoration(
-                        color: cell.isFound ? Colors.purple.shade100 : Colors.white,
-                        border: Border.all(color: Colors.purple.shade300, width: 1),
+                        color: cell.isFound ? Colors.purple.shade100 : (_tipCell == cell ? Colors.yellow.shade200 : Colors.white),
+                        border: Border.all(
+                          color: _tipCell == cell ? Colors.orange : Colors.purple.shade300, 
+                          width: _tipCell == cell ? 3 : 1
+                        ),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Stack(
@@ -728,5 +744,35 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
         )).toList(),
       ),
     );
+  }
+  void _showCrosswordTip() {
+    if (_isPaused || _celebrating) return;
+
+    // Find a word that is not fully found
+    List<_CrosswordWord> unfoundWords = _words.where((w) => !w.isFullyFound).toList();
+    if (unfoundWords.isEmpty) return;
+
+    // Pick the first word (or a random one)
+    _CrosswordWord targetWord = unfoundWords[0];
+    
+    // Find an empty cell in that word
+    List<_CrosswordCell> emptyCells = targetWord.cells.where((c) => !c.isFound).toList();
+    if (emptyCells.isEmpty) return;
+
+    _CrosswordCell targetCell = emptyCells[_rng.nextInt(emptyCells.length)];
+
+    setState(() {
+      _tipCell = targetCell;
+    });
+
+    GameNotification.showTip(
+      context: context,
+      tip: "¡Mira con atención! Esta letra '${targetCell.char}' va aquí."
+    );
+
+    _tipTimer?.cancel();
+    _tipTimer = Timer(const Duration(milliseconds: 3000), () {
+      if (mounted) setState(() => _tipCell = null);
+    });
   }
 }

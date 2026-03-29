@@ -194,6 +194,9 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
   bool _submitted = false;
   bool _celebrating = false;
   bool _isPaused = false;
+  int _consecutiveErrors = 0;
+  int? _tipSlotIndex;
+  Timer? _tipTimer;
 
   Timer? _timer;
   int _timeLeft = 0;
@@ -256,6 +259,7 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
   void dispose() {
     _timer?.cancel();
     _multiplierController.dispose();
+    _tipTimer?.cancel();
     super.dispose();
   }
 
@@ -338,6 +342,7 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
     SoundManager.playError();
     setState(() {
       _errorCount++;
+      _consecutiveErrors++;
       if (_lives > 0) _lives--;
     });
     if (_lives == 0) {
@@ -370,6 +375,7 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
       _submitted = true;
       if (isCorrect) {
         SoundManager.playSuccess();
+        _consecutiveErrors = 0;
         _sessionScore += 20 * _multiplier;
         if (_multiplier < 5) _multiplier++;
       } else {
@@ -378,10 +384,22 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
       }
     });
 
-    if (!isCorrect && _lives == 0) {
+    if (isCorrect) {
+      Future.delayed(const Duration(milliseconds: 1400), _nextQuestion);
+    } else if (_lives == 0) {
       Future.delayed(const Duration(milliseconds: 1400), _handleGameOver);
     } else {
-      Future.delayed(const Duration(milliseconds: 1400), _nextQuestion);
+      // No-advance: reset slots for retry
+      Future.delayed(const Duration(milliseconds: 1400), () {
+        if (mounted) {
+          setState(() {
+            _answerSlots = List.filled(_currentEntry.word.length, null);
+            _tileUsed = List.filled(_currentEntry.word.length, false);
+            _submitted = false;
+            if (_hasTimer) _startTimer();
+          });
+        }
+      });
     }
   }
 
@@ -564,6 +582,11 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
                 icon: const Icon(Icons.help_outline, size: 28),
                 onPressed: _showInstructions,
               ),
+               if (_consecutiveErrors >= 2)
+                IconButton(
+                  icon: SvgPicture.asset(AppAssets.objLightbulb, width: 28, height: 28),
+                  onPressed: _showOrderTip,
+                ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {
@@ -621,9 +644,13 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
                             boxColor = (resultCorrect != null && resultCorrect)
                                 ? Colors.green.shade300
                                 : Colors.red.shade300;
+                          } else if (_tipSlotIndex == i) {
+                            boxColor = Colors.yellow.shade200;
                           } else {
                             boxColor = Colors.indigo.shade100;
                           }
+
+                          final isTip = _tipSlotIndex == i;
 
                           return GestureDetector(
                             onTap: () => _onAnswerTap(i),
@@ -636,10 +663,10 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
                                 color: boxColor,
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
-                                  color: filled != null
-                                      ? Colors.indigo
-                                      : Colors.grey.shade400,
-                                  width: filled != null ? 2 : 1.5,
+                                  color: isTip
+                                      ? Colors.orange
+                                      : (filled != null ? Colors.indigo : Colors.grey.shade400),
+                                  width: (filled != null || isTip) ? 3 : 1.5,
                                 ),
                                 boxShadow: filled != null
                                     ? [
@@ -761,5 +788,29 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
         ),
       ),
     );
+  }
+  void _showOrderTip() {
+    if (_isPaused || _celebrating || _submitted) return;
+
+    // Find first empty slot
+    int firstEmpty = _answerSlots.indexOf(null);
+    if (firstEmpty == -1) return;
+
+    // Correct character for this slot
+    String correctChar = _currentEntry.word[firstEmpty];
+
+    setState(() {
+      _tipSlotIndex = firstEmpty;
+    });
+
+    GameNotification.showTip(
+      context: context,
+      tip: "¡Mira! La letra que sigue es la '$correctChar'."
+    );
+
+    _tipTimer?.cancel();
+    _tipTimer = Timer(const Duration(milliseconds: 3000), () {
+      if (mounted) setState(() => _tipSlotIndex = null);
+    });
   }
 }

@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../utils/app_assets.dart';
 import '../../providers/app_state_provider.dart';
 import '../../widgets/celebration_overlay.dart';
 
@@ -40,7 +42,11 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
   late int _gridSize;
   late List<List<String>> _grid;
   late List<String> _wordsToFind;
+  final Map<String, List<Point<int>>> _wordPositionsMap = {};
   List<_FoundWord> _foundWords = [];
+  int _consecutiveErrors = 0;
+  Point<int>? _tipPoint;
+  Timer? _tipTimer;
 
   // Selection tracking
   List<Point<int>> _currentSelection = [];
@@ -147,6 +153,7 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
   @override
   void dispose() {
     _multiplierController.dispose();
+    _tipTimer?.cancel();
     super.dispose();
   }
 
@@ -179,6 +186,7 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
     // Fill with empty placeholders
     _grid =
         List.generate(_gridSize, (_) => List.generate(_gridSize, (_) => ''));
+    _wordPositionsMap.clear();
 
     for (String word in _wordsToFind) {
       bool placed = false;
@@ -204,9 +212,14 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
           }
 
           if (!conflict) {
+            List<Point<int>> positions = [];
             for (int i = 0; i < word.length; i++) {
-              _grid[row + i * dy][col + i * dx] = word[i];
+              int r = row + i * dy;
+              int c = col + i * dx;
+              _grid[r][c] = word[i];
+              positions.add(Point(c, r));
             }
+            _wordPositionsMap[word] = positions;
             placed = true;
           }
         }
@@ -265,6 +278,7 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
     if (found) {
       SoundManager.playSuccess();
       setState(() {
+        _consecutiveErrors = 0;
         _foundWords.add(_FoundWord(matchedWord, List.from(_currentSelection)));
         _sessionScore += (matchedWord.length * 5) * _multiplier;
         if (_multiplier < 5) _multiplier++;
@@ -334,6 +348,7 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
     SoundManager.playError();
     setState(() {
       _errorCount++;
+      _consecutiveErrors++;
       if (_lives > 0) _lives--;
     });
     if (_lives == 0) _handleGameOver();
@@ -495,6 +510,11 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
                 icon: const Icon(Icons.help_outline, size: 28),
                 onPressed: _showInstructions,
               ),
+               if (_consecutiveErrors >= 2)
+                IconButton(
+                  icon: SvgPicture.asset(AppAssets.objLightbulb, width: 28, height: 28),
+                  onPressed: _showWordSearchTip,
+                ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {
@@ -613,15 +633,23 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
                     int c = index % _gridSize;
                     bool isSelected =
                         _currentSelection.any((p) => p.x == c && p.y == r);
-                    return Center(
-                      child: Text(
-                        _grid[r][c],
-                        style: TextStyle(
-                          fontSize: cellSize * 0.5,
-                          fontWeight: FontWeight.bold,
-                          color: isSelected
-                              ? Colors.blue.shade800
-                              : Colors.black87,
+                    bool isTip = _tipPoint != null && _tipPoint!.x == c && _tipPoint!.y == r;
+                    return Container(
+                      decoration: BoxDecoration(
+                        color: isTip ? Colors.yellow.withAlpha(150) : Colors.transparent,
+                        shape: BoxShape.circle,
+                        border: isTip ? Border.all(color: Colors.orange, width: 2) : null,
+                      ),
+                      child: Center(
+                        child: Text(
+                          _grid[r][c],
+                          style: TextStyle(
+                            fontSize: cellSize * 0.5,
+                            fontWeight: FontWeight.bold,
+                            color: isSelected
+                                ? Colors.blue.shade800
+                                : (isTip ? Colors.orange.shade900 : Colors.black87),
+                          ),
                         ),
                       ),
                     );
@@ -655,6 +683,37 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
         ),
       ),
     );
+  }
+  void _showWordSearchTip() {
+    if (_isPaused || _celebrating) return;
+
+    // Find a word not yet found
+    String? targetWord;
+    for (var w in _wordsToFind) {
+      if (!_foundWords.any((f) => f.word == w)) {
+        targetWord = w;
+        break;
+      }
+    }
+
+    if (targetWord == null || !_wordPositionsMap.containsKey(targetWord)) return;
+
+    // Hint: show first letter
+    Point<int> firstLetter = _wordPositionsMap[targetWord]!.first;
+
+    setState(() {
+      _tipPoint = firstLetter;
+    });
+
+    GameNotification.showTip(
+      context: context,
+      tip: "¡Te ayudo! La palabra '$targetWord' empieza por aquí."
+    );
+
+    _tipTimer?.cancel();
+    _tipTimer = Timer(const Duration(milliseconds: 3000), () {
+      if (mounted) setState(() => _tipPoint = null);
+    });
   }
 }
 

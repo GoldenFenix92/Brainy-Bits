@@ -44,6 +44,9 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
 
   bool _celebrating = false;
   bool _isPaused = false;
+  int _consecutiveErrors = 0;
+  bool _showingTip = false;
+  Timer? _tipTimer;
 
   late int _numCups;
   late int _numSwaps;
@@ -122,6 +125,7 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
   @override
   void dispose() {
     _multiplierController.dispose();
+    _tipTimer?.cancel();
     super.dispose();
   }
 
@@ -253,9 +257,11 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
       } else {
         SoundManager.playError();
         _multiplier = 1;
+        _consecutiveErrors++;
         _errorCount++;
         if (_lives > 0) _lives--;
       }
+      if (correct) _consecutiveErrors = 0;
     });
 
     // Wait to show the reveal animation
@@ -268,11 +274,13 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
     }
 
     setState(() {
-      _questionsAnswered++;
+      if (correct) {
+        _questionsAnswered++;
+      }
       _gameState = ShellGameState.roundTransition;
     });
 
-    if (_questionsAnswered >= _totalQuestions) {
+    if (correct && _questionsAnswered >= _totalQuestions) {
       _onLevelComplete();
     } else {
       _startRound();
@@ -394,6 +402,11 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
                 icon: const Icon(Icons.help_outline, size: 28),
                 onPressed: _showInstructions,
               ),
+               if (_consecutiveErrors >= 2)
+                IconButton(
+                  icon: SvgPicture.asset(AppAssets.objLightbulb, width: 28, height: 28),
+                  onPressed: _showShellTip,
+                ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {
@@ -474,9 +487,10 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
                                 int row = spot ~/ cols;
                                 int col = spot % cols;
 
-                                bool isLifted = false;
-                                if (_gameState == ShellGameState.showingBall && cupIndex == _ballCupIndex) isLifted = true;
-                                if (_gameState == ShellGameState.revealing && (cupIndex == _selectedCupIndex || cupIndex == _ballCupIndex)) isLifted = true;
+                                 bool isLifted = false;
+                                 if (_gameState == ShellGameState.showingBall && cupIndex == _ballCupIndex) isLifted = true;
+                                 if (_gameState == ShellGameState.revealing && (cupIndex == _selectedCupIndex || cupIndex == _ballCupIndex)) isLifted = true;
+                                 if (_showingTip && cupIndex == _ballCupIndex) isLifted = true;
 
                                 double baseLeft = col * cellWidth + (cellWidth - cupWidth) / 2;
                                 double baseTop = row * cellHeight + (cellHeight - cupHeight) / 2;
@@ -522,5 +536,22 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> with TickerPr
       ),
     ),
    );
+  }
+  void _showShellTip() {
+    if (_isPaused || _celebrating || _gameState != ShellGameState.waitingForSelection) return;
+
+    setState(() {
+      _showingTip = true;
+    });
+
+    GameNotification.showTip(
+      context: context,
+      tip: "¡Presta mucha atención! El conejo está debajo de este sombrero."
+    );
+
+    _tipTimer?.cancel();
+    _tipTimer = Timer(const Duration(milliseconds: 2000), () {
+      if (mounted) setState(() => _showingTip = false);
+    });
   }
 }

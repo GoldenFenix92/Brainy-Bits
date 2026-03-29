@@ -153,6 +153,9 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
   int _multiplier = 1;
   int _lives = 5;
   int _errorCount = 0;
+  int _consecutiveErrors = 0;
+  int? _tipDifferenceIndex;
+  Timer? _tipTimer;
   bool _isPaused = false;
   late AnimationController _multiplierController;
   
@@ -213,6 +216,7 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
 
   @override
   void dispose() {
+    _tipTimer?.cancel();
     _multiplierController.dispose();
     super.dispose();
   }
@@ -308,6 +312,7 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
             _foundCount++;
             _sessionScore += 20 * _multiplier;
             if (_multiplier < 5) _multiplier++;
+            _consecutiveErrors = 0;
           });
           foundAny = true;
           if (_foundCount >= _totalDifferences) _onLevelComplete();
@@ -316,7 +321,10 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
       }
     }
     if (!foundAny) {
-      setState(() => _multiplier = 1);
+      setState(() {
+        _multiplier = 1;
+        _consecutiveErrors++;
+      });
       _triggerError();
     }
   }
@@ -421,6 +429,11 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
                 icon: const Icon(Icons.help_outline, size: 28),
                 onPressed: _showInstructions,
               ),
+              if (_consecutiveErrors >= 2)
+                IconButton(
+                  icon: SvgPicture.asset(AppAssets.objLightbulb, width: 28, height: 28),
+                  onPressed: _showDifferenceTip,
+                ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {
@@ -544,12 +557,29 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
               children: [
                 Image.asset(bgAsset, width: width, height: height, fit: BoxFit.fill),
                 ..._items.map((item) {
+                  final bool isTip = _tipDifferenceIndex != null && _items.indexOf(item) == _tipDifferenceIndex;
                   return Positioned(
                     left: item.x * width - 20,
                     top: item.y * height - 20,
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
+                        if (isTip)
+                          TweenAnimationBuilder<double>(
+                            tween: Tween(begin: 0.0, end: 1.0),
+                            duration: const Duration(milliseconds: 500),
+                            builder: (context, value, child) {
+                              return Container(
+                                width: (width * 0.15) * value,
+                                height: (width * 0.15) * value,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.yellow.withValues(alpha: 0.4 * (1 - value)),
+                                  border: Border.all(color: Colors.yellow, width: 2),
+                                ),
+                              );
+                            },
+                          ),
                         SvgPicture.asset(
                           isOriginal ? item.asset1 : item.asset2,
                           width: width * 0.08,
@@ -570,6 +600,28 @@ class _FindDifferencesScreenState extends ConsumerState<FindDifferencesScreen> w
           ),
         ),
       );
+    });
+  }
+
+  void _showDifferenceTip() {
+    if (_tipDifferenceIndex != null) return;
+    
+    final unfound = _items.where((i) => i.isDifference && !i.found).toList();
+    if (unfound.isEmpty) return;
+    
+    final target = unfound[_rng.nextInt(unfound.length)];
+    setState(() {
+      _tipDifferenceIndex = _items.indexOf(target);
+    });
+
+    GameNotification.showTip(
+      context: context, 
+      tip: '¡Mira con atención! Hay un destello sobre una de las diferencias.'
+    );
+
+    _tipTimer?.cancel();
+    _tipTimer = Timer(const Duration(milliseconds: 2000), () {
+      if (mounted) setState(() => _tipDifferenceIndex = null);
     });
   }
 }

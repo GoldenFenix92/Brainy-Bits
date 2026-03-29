@@ -36,6 +36,7 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
   int _questionsAnswered = 0;
   static const int _totalQuestions = 10;
   bool _answered = false;
+  int _consecutiveErrors = 0;
   int? _selectedAnswer;
   bool _celebrating = false;
   bool _isPaused = false;
@@ -243,7 +244,6 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
     _options = opts.toList()..shuffle(_rng);
     _answered = false;
     _selectedAnswer = null;
-
     if (_hasTimer) _startTimer();
   }
 
@@ -266,12 +266,21 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
 
   void _onTimeUp() {
     if (_answered) return;
-    setState(() {
-      _answered = true;
-      _multiplier = 1;
-    });
+    _consecutiveErrors++;
     _triggerError();
-    if (_lives > 0) Future.delayed(const Duration(milliseconds: 700), _next);
+    
+    // Restart timer/game state for same question
+    if (_lives > 0) {
+      Future.delayed(const Duration(milliseconds: 1000), () {
+        if (mounted) {
+          setState(() {
+            _answered = false;
+            _selectedAnswer = null;
+            if (_hasTimer) _startTimer();
+          });
+        }
+      });
+    }
   }
 
   void _triggerError() {
@@ -297,14 +306,24 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
         _sessionScore += 10 * _multiplier;
         if (_multiplier < 5) _multiplier++;
         _timeLeft += 3; // +3s bonus
+        _consecutiveErrors = 0;
+        Future.delayed(const Duration(milliseconds: 900), _next);
       } else {
         _multiplier = 1;
+        _consecutiveErrors++;
         _triggerError();
+        // Allow retry
+        Future.delayed(const Duration(milliseconds: 1500), () {
+          if (mounted) {
+            setState(() {
+              _answered = false;
+              _selectedAnswer = null;
+              if (_hasTimer) _startTimer();
+            });
+          }
+        });
       }
     });
-    if (_lives > 0 || answer == _correctAnswer) {
-      Future.delayed(const Duration(milliseconds: 900), _next);
-    }
   }
 
   void _next() {
@@ -475,6 +494,11 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
                 icon: const Icon(Icons.help_outline, size: 28),
                 onPressed: _showInstructions,
               ),
+              if (_consecutiveErrors >= 2)
+                IconButton(
+                  icon: SvgPicture.asset(AppAssets.objLightbulb, width: 28, height: 28),
+                  onPressed: () => GameNotification.showTip(context: context, tip: _getTip()),
+                ),
               IconButton(
                 icon: const Icon(Icons.pause, size: 28),
                 onPressed: () {
@@ -587,5 +611,8 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
         ),
       ),
     );
+  }
+  String _getTip() {
+    return '¡Señala cada objeto con tu dedo mientras cuentas! Hay exactamente $_correctAnswer objetos.';
   }
 }

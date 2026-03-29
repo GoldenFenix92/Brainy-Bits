@@ -176,6 +176,9 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
   int _lives = 5;
   int _errorCount = 0;
   int _questionsAnswered = 0;
+  int _consecutiveErrors = 0;
+  String? _tipLetter;
+  Timer? _tipTimer;
   static const int _totalQuestions = 8;
 
   bool _submitted =
@@ -245,6 +248,7 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
   @override
   void dispose() {
     _timer?.cancel();
+    _tipTimer?.cancel();
     _multiplierController.dispose();
     super.dispose();
   }
@@ -287,18 +291,27 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
   }
 
   void _onTimeUp() {
-    if (_submitted) {
-      return;
-    }
+    if (_submitted) return;
+    _consecutiveErrors++;
     setState(() {
-      _submitted = true;
       _multiplier = 1;
+      _errorCount++;
       if (_lives > 0) _lives--;
     });
     if (_lives == 0) {
       Future.delayed(const Duration(milliseconds: 1200), _handleGameOver);
     } else {
-      Future.delayed(const Duration(milliseconds: 1200), _nextQuestion);
+      // Stay on same question
+      Future.delayed(const Duration(milliseconds: 1200), () {
+        if (mounted) {
+          setState(() {
+            _userAnswers = List.filled(_missingCount, null);
+            _selectedSlotIndex = 0;
+            _submitted = false;
+            if (_hasTimer) _startTimer();
+          });
+        }
+      });
     }
   }
 
@@ -390,6 +403,7 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
         SoundManager.playSuccess();
         _sessionScore += 15 * _multiplier;
         if (_multiplier < 5) _multiplier++;
+        _consecutiveErrors = 0;
         if (_hasTimer) {
           _timeLeft += 3; // Aumento de 3 segundos por acierto
           _bonusSeconds = 3;
@@ -397,14 +411,27 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
         }
       } else {
         _multiplier = 1;
+        _consecutiveErrors++;
         _triggerError();
       }
     });
 
-    if (!allCorrect && _lives == 0) {
+    if (allCorrect) {
+      Future.delayed(const Duration(milliseconds: 1200), _nextQuestion);
+    } else if (_lives == 0) {
       Future.delayed(const Duration(milliseconds: 1200), _handleGameOver);
     } else {
-      Future.delayed(const Duration(milliseconds: 1200), _nextQuestion);
+      // Reset for retry
+      Future.delayed(const Duration(milliseconds: 1500), () {
+        if (mounted) {
+          setState(() {
+            _userAnswers = List.filled(_missingCount, null);
+            _selectedSlotIndex = 0;
+            _submitted = false;
+            if (_hasTimer) _startTimer();
+          });
+        }
+      });
     }
   }
 
@@ -671,14 +698,11 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
                 icon: const Icon(Icons.help_outline, size: 28),
                 onPressed: _showInstructions,
               ),
-              IconButton(
-                icon: const Icon(Icons.pause, size: 28),
-                onPressed: () {
-                  if (!_celebrating && _lives > 0) {
-                    setState(() => _isPaused = true);
-                  }
-                },
-              ),
+              if (_consecutiveErrors >= 2)
+                IconButton(
+                  icon: SvgPicture.asset(AppAssets.objLightbulb, width: 28, height: 28),
+                  onPressed: _showWordTip,
+                ),
               const SizedBox(width: 8),
             ],
           ),
@@ -759,13 +783,16 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
                                   height: 56,
                                   child: ElevatedButton(
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: Colors.white,
+                                      backgroundColor: _tipLetter == letter ? Colors.yellow.shade100 : Colors.white,
                                       foregroundColor: Colors.black,
                                       elevation: 5,
                                       padding: EdgeInsets.zero,
                                       shape: RoundedRectangleBorder(
                                           borderRadius:
-                                              BorderRadius.circular(15)),
+                                              BorderRadius.circular(15),
+                                          side: _tipLetter == letter 
+                                              ? const BorderSide(color: Colors.orange, width: 3)
+                                              : BorderSide.none),
                                     ),
                                     onPressed: _submitted
                                         ? null
@@ -806,5 +833,26 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen>
         ),
       ),
     );
+  }
+  void _showWordTip() {
+    if (_submitted || _tipLetter != null) return;
+    
+    // Find correct letter for current selected slot
+    final word = _currentEntry.word;
+    final correctChar = word[_missingIndices[_selectedSlotIndex]];
+    
+    setState(() {
+      _tipLetter = correctChar;
+    });
+
+    GameNotification.showTip(
+      context: context, 
+      tip: '¡Esa letra parece que encaja bien! Busca la que brilla.'
+    );
+
+    _tipTimer?.cancel();
+    _tipTimer = Timer(const Duration(milliseconds: 2000), () {
+      if (mounted) setState(() => _tipLetter = null);
+    });
   }
 }

@@ -112,6 +112,7 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
   int _multiplier = 1;
   int _lives = 5;
   int _errorCount = 0;
+  int _consecutiveErrors = 0;
   int _questionsAnswered = 0;
   static const int _totalQuestions = 8;
   bool _celebrating = false;
@@ -261,6 +262,7 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
       _reverseMixSelected = null;
       _reverseMixAnswered = false;
     }
+    if (isNext) _consecutiveErrors = 0;
     if (_hasTimer) _startTimer();
   }
 
@@ -286,14 +288,15 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
 
   void _onTimeUp() {
     if (_dragAnswered || _mixAnswered || _reverseMixAnswered) return;
-    setState(() {
-      _dragAnswered = true;
-      _mixAnswered = true;
-      _reverseMixAnswered = true;
-      _multiplier = 1;
-    });
+    _consecutiveErrors++;
     _triggerError();
-    if (_lives > 0) Future.delayed(const Duration(milliseconds: 1000), _next);
+    
+    // Restart timer for the same question
+    if (_lives > 0) {
+      Future.delayed(const Duration(milliseconds: 1000), () {
+        if (mounted) _startTimer();
+      });
+    }
   }
 
   void _handleCorrect() {
@@ -324,6 +327,7 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
 
   void _handleWrong() {
     _timer?.cancel();
+    _consecutiveErrors++;
     _triggerError();
   }
 
@@ -418,11 +422,19 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
                   });
                   if (correct) {
                     _handleCorrect();
+                    Future.delayed(const Duration(milliseconds: 1200), _next);
                   } else {
                     _handleWrong();
-                  }
-                  if (_lives > 0 || correct) {
-                    Future.delayed(const Duration(milliseconds: 1200), _next);
+                    // Allow retry after show error
+                    Future.delayed(const Duration(milliseconds: 1500), () {
+                      if (mounted) {
+                        setState(() {
+                          _droppedColor = null;
+                          _dragAnswered = false;
+                          if (_hasTimer) _startTimer();
+                        });
+                      }
+                    });
                   }
                 },
                 builder: (context, candidates, rejected) {
@@ -592,12 +604,19 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
                 });
                 if (correct) {
                   _handleCorrect();
+                  Future.delayed(const Duration(milliseconds: 1100), _next);
                 } else {
                   _handleWrong();
-                  setState(() => _mixResult = _currentMix.result);
-                }
-                if (_lives > 0 || correct) {
-                  Future.delayed(const Duration(milliseconds: 1100), _next);
+                  // For mix mode, we stay on it
+                  Future.delayed(const Duration(milliseconds: 1500), () {
+                    if (mounted) {
+                      setState(() {
+                        _mixResult = null;
+                        _mixAnswered = false;
+                        if (_hasTimer) _startTimer();
+                      });
+                    }
+                  });
                 }
               },
               child: AnimatedContainer(
@@ -675,11 +694,20 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
                         });
                         if (isCorrect) {
                           _handleCorrect();
+                          Future.delayed(
+                              const Duration(milliseconds: 1200), _next);
                         } else {
                           _handleWrong();
+                          Future.delayed(const Duration(milliseconds: 1500), () {
+                            if (mounted) {
+                              setState(() {
+                                _reverseMixSelected = null;
+                                _reverseMixAnswered = false;
+                                if (_hasTimer) _startTimer();
+                              });
+                            }
+                          });
                         }
-                        Future.delayed(
-                            const Duration(milliseconds: 1200), _next);
                       },
                 child: Container(
                   margin: const EdgeInsets.only(bottom: 12),
@@ -824,6 +852,11 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
             actions: [
               AnimatedMultiplierBadge(
                   multiplier: _multiplier, controller: _multiplierController),
+              if (_consecutiveErrors >= 2)
+                IconButton(
+                  icon: SvgPicture.asset(AppAssets.objLightbulb, width: 28, height: 28),
+                  onPressed: () => GameNotification.showTip(context: context, tip: _getTip()),
+                ),
               IconButton(
                 icon: const Icon(Icons.help_outline, size: 28),
                 onPressed: _showInstructions,
@@ -874,6 +907,15 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
         ),
       ),
     );
+  }
+  String _getTip() {
+    if (_isDragMode) {
+      return '¡Fíjate bien! Estamos buscando el color ${_currentTarget.correctColor.name} para pintar este objeto.';
+    } else if (_isMixMode) {
+      return 'Para obtener el color ${_currentMix.result.name}, debes mezclar ${_currentMix.c1.name} y ${_currentMix.c2.name}.';
+    } else {
+      return 'Mala memoria... Para formar el ${_reverseMixTarget.result.name} necesitamos combinar ${_reverseMixTarget.c1.name} y ${_reverseMixTarget.c2.name}.';
+    }
   }
 }
 

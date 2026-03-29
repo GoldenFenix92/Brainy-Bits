@@ -7,6 +7,7 @@ import 'vowel_section_tracing.dart';
 import 'vowel_section_balloon.dart';
 import 'vowel_section_drag.dart';
 import 'vowel_section_sand.dart';
+import '../../widgets/game_notification.dart';
 
 /// Orchestrates all 5 sections for one vowel, first uppercase then lowercase.
 class VowelJourneyScreen extends StatefulWidget {
@@ -25,6 +26,7 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
   // 5 sections per case
   static const int _sectionsPerCase = 5;
   int _currentSection = 0; // 0-4 for upper, then 0-4 for lower
+  int _consecutiveErrors = 0;
 
   // Which sections are completed (10 total)
   final List<bool> _completedUpper = List.filled(5, false);
@@ -39,6 +41,13 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
   void _onSectionComplete(int sectionIndex) {
     setState(() {
       _completedList[sectionIndex] = true;
+      _consecutiveErrors = 0;
+    });
+  }
+
+  void _onError() {
+    setState(() {
+      _consecutiveErrors++;
     });
   }
 
@@ -195,6 +204,7 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
   Widget _buildSection(int index, String letter) {
     void onComplete() => _onSectionComplete(index);
     final onNext = _goToNext;
+    final onError = _onError;
     final isCompleted = _completedList[index];
     final v = widget.vowel;
 
@@ -213,6 +223,7 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
           vowel: v,
           onComplete: onComplete,
           onNext: onNext,
+          onError: onError,
           isCompleted: isCompleted,
         );
       case 2:
@@ -221,6 +232,7 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
           vowel: v,
           onComplete: onComplete,
           onNext: onNext,
+          onError: onError,
           isCompleted: isCompleted,
         );
       case 3:
@@ -229,6 +241,7 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
           vowel: v,
           onComplete: onComplete,
           onNext: onNext,
+          onError: onError,
           isCompleted: isCompleted,
         );
       case 4:
@@ -237,6 +250,7 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
           vowel: v,
           onComplete: onComplete,
           onNext: onNext,
+          onError: onError,
           isCompleted: isCompleted,
         );
       default:
@@ -248,6 +262,24 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
   void dispose() {
     _pageCtrl.dispose();
     super.dispose();
+  }
+
+  void _showVowelTip() {
+    // We will implement section-specific tips if needed, 
+    // but for now we provide a general context-aware tip via GameNotification.
+    String tipText = "";
+    switch (_currentSection) {
+      case 0: tipText = "¡Mira bien cómo se forma la letra!"; break;
+      case 1: tipText = "Sigue la línea punteada con tu dedo sin soltarlo."; break;
+      case 2: tipText = "Busca los globos que tienen la misma letra que ves arriba."; break;
+      case 3: tipText = "Lleva los objetos que empiezan con esta vocal a su canasta."; break;
+      case 4: tipText = "Dibuja la forma de la letra en la arena."; break;
+    }
+
+    GameNotification.showTip(
+      context: context,
+      tip: tipText
+    );
   }
 
   @override
@@ -321,6 +353,14 @@ class _VowelJourneyScreenState extends State<VowelJourneyScreen> {
               ],
             ),
           ),
+          actions: [
+            if (_consecutiveErrors >= 2)
+              IconButton(
+                icon: SvgPicture.asset(AppAssets.objLightbulb, width: 28, height: 28),
+                onPressed: _showVowelTip,
+              ),
+            const SizedBox(width: 8),
+          ],
         ),
         body: Column(
           children: [

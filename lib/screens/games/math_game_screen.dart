@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/app_state_provider.dart';
+import '../../utils/app_assets.dart';
 import '../../widgets/celebration_overlay.dart';
 
 import '../../widgets/animated_multiplier_badge.dart';
@@ -35,6 +37,7 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
   int _questionsAnswered = 0;
   static const int _totalQuestions = 10;
   bool _answered = false;
+  int _consecutiveErrors = 0;
   int? _selectedAnswer;
   bool _celebrating = false;
   bool _isPaused = false;
@@ -202,12 +205,15 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
 
   void _onTimeUp() {
     if (_answered) return;
-    setState(() {
-      _answered = true;
-      _multiplier = 1;
-    });
+    _consecutiveErrors++;
     _triggerError();
-    if (_lives > 0) Future.delayed(const Duration(milliseconds: 800), _next);
+    
+    // Restart timer for same question
+    if (_lives > 0) {
+      Future.delayed(const Duration(milliseconds: 1000), () {
+        if (mounted) _startTimer();
+      });
+    }
   }
 
   void _triggerError() {
@@ -257,6 +263,7 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
     }
     _options = opts.toList()..shuffle(_rng);
     _answered = false;
+    if (isNext) _consecutiveErrors = 0;
     _selectedAnswer = null;
     _startTimer();
   }
@@ -286,14 +293,24 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
         _timeLeft += 3; // +3s por acierto
         _bonusSeconds = 3;
         _bonusTriggerKey = UniqueKey();
+        _consecutiveErrors = 0;
+        Future.delayed(const Duration(milliseconds: 900), _next);
       } else {
         _multiplier = 1;
+        _consecutiveErrors++;
         _triggerError();
+        // Allow retry
+        Future.delayed(const Duration(milliseconds: 1500), () {
+          if (mounted) {
+            setState(() {
+              _answered = false;
+              _selectedAnswer = null;
+              _startTimer();
+            });
+          }
+        });
       }
     });
-    if (_lives > 0 || answer == _correctAnswer) {
-      Future.delayed(const Duration(milliseconds: 900), _next);
-    }
   }
 
   void _addPointsToProfile() {
@@ -447,6 +464,11 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
               icon: const Icon(Icons.help_outline, size: 28),
               onPressed: _showInstructions,
             ),
+            if (_consecutiveErrors >= 2)
+              IconButton(
+                icon: SvgPicture.asset(AppAssets.objLightbulb, width: 28, height: 28),
+                onPressed: () => GameNotification.showTip(context: context, tip: _getTip()),
+              ),
             IconButton(
               icon: const Icon(Icons.pause, size: 28),
               onPressed: () {
@@ -539,5 +561,17 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
       ),
     ),
    );
+  }
+  String _getTip() {
+    switch (_operator) {
+      case '+':
+        return 'Cuenta con tus dedos: ¡$_a y $_b juntos son $_correctAnswer!';
+      case '-':
+        return 'Si a $_a le quitas $_b, te quedan $_correctAnswer.';
+      case '×':
+        return 'Multiplicar es sumar varias veces. $_a multiplicado por $_b es igual a $_correctAnswer.';
+      default: // ÷
+        return '¿Cuántas veces cabe el $_b en el $_a? ¡Cabe $_correctAnswer veces!';
+    }
   }
 }

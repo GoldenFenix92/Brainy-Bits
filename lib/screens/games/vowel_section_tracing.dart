@@ -12,6 +12,7 @@ class VowelTracingSection extends StatefulWidget {
   final VowelData vowel;
   final VoidCallback onComplete;
   final VoidCallback onNext;
+  final VoidCallback? onError;
   final bool isCompleted;
 
   const VowelTracingSection({
@@ -20,6 +21,7 @@ class VowelTracingSection extends StatefulWidget {
     required this.vowel,
     required this.onComplete,
     required this.onNext,
+    this.onError,
     required this.isCompleted,
   });
 
@@ -124,6 +126,7 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
       if (headTangent != null && (headTangent.position - localPos).distance > 60.0) {
          setState(() {
            _errorCount++;
+           if (widget.onError != null) widget.onError!();
          });
       }
     }
