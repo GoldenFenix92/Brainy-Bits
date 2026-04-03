@@ -68,9 +68,8 @@ coverage/
 app.*.symbols
 app.*.map.json
 
-# Archivos específicos del proyecto
-*.apk
-/*.txt
-/*.sh
+# Project specific files
+/logs/
 /tmp/
-tool/*.txt
+*.apk
+tool/*.log

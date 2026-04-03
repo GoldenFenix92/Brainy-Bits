@@ -38,6 +38,16 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
         }
     }
+
+    applicationVariants.all {
+        val variant = this
+        outputs.all {
+            if (this is com.android.build.gradle.api.ApkVariantOutput) {
+                val variantName = if (variant.name.contains("release", ignoreCase = true)) "release" else "debug"
+                outputFileName = "../../android/$variantName/app-$variantName.apk"
+            }
+        }
+    }
 }
 
 flutter {
