@@ -273,7 +273,9 @@ class GameModeSelectionScreen extends ConsumerWidget {
                     const SizedBox(height: 8),
                     Expanded(
                       child: GridView.builder(
-                        itemCount: _kGameModes.length,
+                        itemCount: _kGameModes
+                            .where((m) => kDebugMode || m.id != 'alphabet')
+                            .length,
                         gridDelegate:
                             const SliverGridDelegateWithMaxCrossAxisExtent(
                           maxCrossAxisExtent: 240,
@@ -281,8 +283,12 @@ class GameModeSelectionScreen extends ConsumerWidget {
                           crossAxisSpacing: 10,
                           mainAxisSpacing: 10,
                         ),
-                        itemBuilder: (context, i) =>
-                            _GameModeCard(data: _kGameModes[i]),
+                        itemBuilder: (context, i) {
+                          final modes = _kGameModes
+                              .where((m) => kDebugMode || m.id != 'alphabet')
+                              .toList();
+                          return _GameModeCard(data: modes[i]);
+                        },
                       ),
                     ),
                   ],
