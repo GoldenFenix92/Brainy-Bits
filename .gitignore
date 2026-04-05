@@ -73,3 +73,6 @@ app.*.map.json
 /tmp/
 *.apk
 tool/*.log
+
+# Bugs
+assets/images/bugs/
