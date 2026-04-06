@@ -119,13 +119,24 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
     final metric = metrics.first; 
     final pathLength = metric.length;
     
+    // Auto-complete tiny tiny strokes (like dots) if tapped nearby
+    if (pathLength < 30.0) {
+      final startTangent = metric.getTangentForOffset(0);
+      if (startTangent != null && (startTangent.position - localPos).distance < 60.0) {
+        _traceProgress = 1.0;
+        _advanceStep();
+        return;
+      }
+    }
+
     final currentDistance = _traceProgress * pathLength;
     
     // Search ahead up to 70 pixels for the closest touch
     bool foundProgress = false;
     for (double d = currentDistance; d <= currentDistance + 70.0 && d <= pathLength; d += 2.0) {
       final tangent = metric.getTangentForOffset(d);
-      if (tangent != null && (tangent.position - localPos).distance < 40.0) {
+      // Increased hit area from 40 to 50 for kids
+      if (tangent != null && (tangent.position - localPos).distance < 50.0) {
         _traceProgress = d / pathLength;
         foundProgress = true;
       }

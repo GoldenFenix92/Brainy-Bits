@@ -345,7 +345,7 @@ class _VowelCardState extends State<_VowelCard>
     _ctrl.forward().then((_) => _ctrl.reverse());
     Future.delayed(const Duration(milliseconds: 80), () {
       if (!mounted) return;
-      Navigator.pushReplacement(
+      Navigator.push(
         context,
         MaterialPageRoute(
           builder: (_) => VowelJourneyScreen(vowel: widget.vowel),

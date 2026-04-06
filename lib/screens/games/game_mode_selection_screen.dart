@@ -435,7 +435,7 @@ class _GameModeCardState extends ConsumerState<_GameModeCard>
           
           final int level = currentProfile?.unlockedLevels[d.id] ?? 1;
           
-          Navigator.pushReplacement(
+          Navigator.push(
               context,
               MaterialPageRoute(
                   builder: (_) => d.screenBuilder(level)));
