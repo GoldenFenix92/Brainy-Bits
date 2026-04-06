@@ -72,8 +72,8 @@ class _VowelTheorySectionState extends State<VowelTheorySection>
           ScaleTransition(
             scale: _pulseAnim,
             child: Container(
-              width: 160,
-              height: 160,
+              width: 120,
+              height: 120,
               decoration: BoxDecoration(
                 gradient: RadialGradient(
                   colors: [v.colorLight, v.color.withAlpha(60)],
@@ -82,8 +82,8 @@ class _VowelTheorySectionState extends State<VowelTheorySection>
                 boxShadow: [
                   BoxShadow(
                     color: v.color.withAlpha(80),
-                    blurRadius: 24,
-                    spreadRadius: 4,
+                    blurRadius: 18,
+                    spreadRadius: 2,
                   ),
                 ],
               ),
@@ -91,7 +91,7 @@ class _VowelTheorySectionState extends State<VowelTheorySection>
                 child: Text(
                   widget.letter,
                   style: TextStyle(
-                    fontSize: 110,
+                    fontSize: 80,
                     fontWeight: FontWeight.w900,
                     color: v.color,
                     height: 1.1,
@@ -100,7 +100,7 @@ class _VowelTheorySectionState extends State<VowelTheorySection>
               ),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
 
           // ── Sound hint ─────────────────────────────────────────────────
           Container(
@@ -134,16 +134,16 @@ class _VowelTheorySectionState extends State<VowelTheorySection>
               }).toList(),
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 12),
 
           // ── Instruction ────────────────────────────────────────────────
           const Text(
             '¡Toca cada imagen para descubrir qué empieza con esta letra!',
             textAlign: TextAlign.center,
             style: TextStyle(
-                fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black87),
+                fontSize: 14, fontWeight: FontWeight.w600, color: Colors.black87),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
 
           // ── Examples grid ──────────────────────────────────────────────
           GridView.builder(
@@ -151,9 +151,9 @@ class _VowelTheorySectionState extends State<VowelTheorySection>
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              childAspectRatio: 1.0,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
+              childAspectRatio: 1.25,
+              crossAxisSpacing: 10,
+              mainAxisSpacing: 10,
             ),
             itemCount: examples.length,
             itemBuilder: (_, i) {
@@ -186,7 +186,7 @@ class _VowelTheorySectionState extends State<VowelTheorySection>
               );
             },
           ),
-          const SizedBox(height: 28),
+          const SizedBox(height: 18),
 
           // ── Next button ────────────────────────────────────────────────
           AnimatedOpacity(
@@ -234,12 +234,12 @@ class _RevealedCard extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        SvgPicture.asset(example.assetPath, width: 72, height: 72),
-        const SizedBox(height: 8),
+        SvgPicture.asset(example.assetPath, width: 52, height: 52),
+        const SizedBox(height: 6),
         Text(
           example.label,
           style: TextStyle(
-            fontSize: 15,
+            fontSize: 13,
             fontWeight: FontWeight.bold,
             color: color,
           ),

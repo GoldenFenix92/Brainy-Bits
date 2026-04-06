@@ -1,8 +1,25 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+
 import '../../widgets/failure_flash.dart';
 import 'alphabet_game_screen.dart';
+import 'alphabet_svg_box.dart';
 import 'alphabet_tracing_data.dart';
+
+Matrix4 getTracingMatrix(String letter, double w, double h, {bool useSvg = false}) {
+  if (useSvg && kAlphabetSvgBoxes.containsKey(letter)) {
+    final svgRect = kAlphabetSvgBoxes[letter]!;
+    final double scale = min(w / svgRect.width, h / svgRect.height);
+    final double rw = svgRect.width * scale;
+    final double rh = svgRect.height * scale;
+    final double dx = (w - rw) / 2;
+    final double dy = (h - rh) / 2;
+    return Matrix4.translationValues(dx, dy, 0.0)
+      ..multiply(Matrix4.diagonal3Values(rw, rh, 1.0));
+  } else {
+    return Matrix4.diagonal3Values(w, h, 1.0);
+  }
+}
 
 /// Section 2 – Letter Tracing:
 /// Shows the letter silhouette in the background, arrow guides overlaid.
@@ -88,11 +105,11 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
     if (_done) return;
 
     final active = _steps[_activeStep];
-    const w = 300.0;
-    const h = 300.0;
+    const w = 280.0;
+    const h = 280.0;
 
-    // Transform path to physical coordinates
-    final matrix = Matrix4.diagonal3Values(w, h, 1.0);
+    // Transform path to physical coordinates mapped to SVG BoxFit.contain bounds
+    final matrix = getTracingMatrix(widget.letter, w, h);
     final transformedPath = active.path.transform(matrix.storage);
     
     // Evaluate distance and progress
@@ -145,50 +162,36 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       child: Column(
         children: [
-          Text(
-            'Aprende a trazar la "${widget.letter}"',
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            _done
-                ? '¡Perfecto! Trazaste la letra correctamente'
-                : 'Desliza tu dedo sin soltar a lo largo de la guía.',
-            style: TextStyle(
-              fontSize: 14,
-              color: _done ? Colors.green.shade700 : Colors.grey.shade600,
+          // ── Reference Letter (Non-invasive) ──
+          Opacity(
+            opacity: 0.25,
+            child: Text(
+              widget.letter,
+              style: TextStyle(
+                fontSize: 80,
+                fontWeight: FontWeight.w900,
+                color: widget.vowel.color,
+                height: 1.0,
+                fontFamily: 'Nunito',
+              ),
             ),
-            textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 20),
-
-          // ── Canvas area ────────────────────────────────────────────────
-          Center(
-            child: SizedBox(
-              width: 300,
-              height: 300,
-              child: GestureDetector(
-                onPanDown: (details) => _onDrag(details.localPosition),
-                onPanUpdate: (details) => _onDrag(details.localPosition),
-                child: CustomPaint(
-                  painter: _TracingPainter(
-                    letter: widget.letter,
-                    steps: _steps,
-                    activeStep: _activeStep,
-                    traceProgress: _traceProgress,
-                    color: widget.vowel.color,
-                    bounceOffset: _bounce.value,
-                  ),
+          Expanded(
+            child: Center(
+              child: SizedBox(
+                width: 280,
+                height: 280,
+                child: GestureDetector(
+                  onPanDown: (details) => _onDrag(details.localPosition),
+                  onPanUpdate: (details) => _onDrag(details.localPosition),
                   child: AnimatedBuilder(
                     animation: _bounce,
-                    builder: (_, __) => CustomPaint(
+                    builder: (context, _) => CustomPaint(
+                      size: const Size(280, 280),
                       painter: _TracingPainter(
                         letter: widget.letter,
                         steps: _steps,
@@ -196,6 +199,7 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
                         traceProgress: _traceProgress,
                         color: widget.vowel.color,
                         bounceOffset: _bounce.value,
+                        useSvgBackground: false,
                       ),
                     ),
                   ),
@@ -203,97 +207,34 @@ class _VowelTracingSectionState extends State<VowelTracingSection>
               ),
             ),
           ),
-          const SizedBox(height: 16),
-
-          // ── Step hint ──────────────────────────────────────────────────
-          if (!_done && _activeStep < _steps.length)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              decoration: BoxDecoration(
-                color: widget.vowel.color.withAlpha(30),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                   Icon(Icons.gesture, color: widget.vowel.color),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      _steps[_activeStep].hint,
-                      style: TextStyle(
-                          color: widget.vowel.color,
-                          fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-          // ── Step counter ───────────────────────────────────────────────
-          const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(_steps.length, (i) {
-              return Container(
-                width: 24,
-                height: 24,
-                margin: const EdgeInsets.symmetric(horizontal: 3),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: i < _activeStep
-                      ? Colors.green.shade400
-                      : (i == _activeStep
-                          ? widget.vowel.color
-                          : Colors.grey.shade300),
+          
+          // ── Next Button ───────────────────────────────────────────────
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: AnimatedOpacity(
+              opacity: _done ? 1.0 : 0.35,
+              duration: const Duration(milliseconds: 400),
+              child: ElevatedButton.icon(
+                onPressed: _done ? widget.onNext : null,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: widget.vowel.color,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(double.infinity, 54),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16)),
                 ),
-                child: Center(
-                  child: Text(
-                    '${i + 1}',
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold),
-                  ),
+                icon: const Icon(Icons.arrow_forward_rounded),
+                label: const Text(
+                  '¡Siguiente!',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
-              );
-            }),
-          ),
-
-          const SizedBox(height: 28),
-          AnimatedOpacity(
-            opacity: _done ? 1.0 : 0.35,
-            duration: const Duration(milliseconds: 400),
-            child: ElevatedButton.icon(
-              onPressed: _done ? widget.onNext : null,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: widget.vowel.color,
-                foregroundColor: Colors.white,
-                minimumSize: const Size(double.infinity, 52),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16)),
-              ),
-              icon: const Icon(Icons.arrow_forward_rounded),
-              label: const Text(
-                '¡Siguiente: Caza Globos!',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ),
           ),
-          if (!_done)
-             Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                'Completa el trazado para continuar',
-                style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
-              ),
-            ),
+          if (_errorCount > 0)
+            FailureFlash(key: ValueKey('trace_fail_$_errorCount')),
         ],
       ),
-    ),
-        if (_errorCount > 0)
-          FailureFlash(key: ValueKey('trace_fail_$_errorCount')),
-      ],
     );
   }
 }
@@ -306,6 +247,7 @@ class _TracingPainter extends CustomPainter {
   final double traceProgress;
   final Color color;
   final double bounceOffset;
+  final bool useSvgBackground;
 
   _TracingPainter({
     required this.letter,
@@ -314,40 +256,15 @@ class _TracingPainter extends CustomPainter {
     required this.traceProgress,
     required this.color,
     required this.bounceOffset,
+    this.useSvgBackground = false,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    final matrix = Matrix4.translationValues(0.0, -h * 0.042, 0.0)
-      ..multiply(Matrix4.diagonal3Values(w, h, 1.0));
-
-    // ── Letter silhouette background ──────────────────────────────────
-    final bgPaint = Paint()
-      ..color = color.withAlpha(18)
-      ..style = PaintingStyle.fill;
-    final bgRect = RRect.fromRectAndRadius(
-      Rect.fromLTWH(0, 0, w, h),
-      const Radius.circular(20),
-    );
-    canvas.drawRRect(bgRect, bgPaint);
-
-    // Letter text silhouette
-    final tp = TextPainter(
-      text: TextSpan(
-        text: letter,
-        style: TextStyle(
-          fontSize: h * 0.88,
-          fontWeight: FontWeight.w900,
-          color: color.withAlpha(40),
-          height: 1.0,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    tp.paint(
-        canvas, Offset((w - tp.width) / 2, (h - tp.height) / 2 + h * 0.02));
+    // ── Letters guides (No silhouette as per user request) ───────────
+    final matrix = getTracingMatrix(letter, w, h, useSvg: useSvgBackground);
 
     // ── Completed steps ───────────────────────────────────────────────
     final donePaint = Paint()
@@ -367,41 +284,41 @@ class _TracingPainter extends CustomPainter {
       final step = steps[activeStep];
       final p = step.path.transform(matrix.storage);
       
-      // Draw ghost path
-      final ghostPaint = Paint()
-        ..color = Colors.grey.withAlpha(80)
-        ..strokeWidth = 14
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round
-        ..style = PaintingStyle.stroke;
-      canvas.drawPath(p, ghostPaint);
-      
-      // Extract painted progress
-      final metrics = p.computeMetrics().toList();
-      if (metrics.isNotEmpty) {
-         final metric = metrics.first;
-         final progressPath = metric.extractPath(0.0, traceProgress * metric.length);
-         
-         final progressPaint = Paint()
-            ..color = color
-            ..strokeWidth = 16
+          // Draw ghost path
+          final ghostPaint = Paint()
+            ..color = Colors.grey.withAlpha(120)
+            ..strokeWidth = 14
             ..strokeCap = StrokeCap.round
             ..strokeJoin = StrokeJoin.round
             ..style = PaintingStyle.stroke;
-            
-         canvas.drawPath(progressPath, progressPaint);
-         
-         // Arrow head pointing to tangent at current progress
-         final currentDistance = traceProgress * metric.length;
-         final tangent = metric.getTangentForOffset(currentDistance);
-         if (tangent != null) {
-            // Bouncing movement back and forth
-            final bo = -tangent.vector * bounceOffset;
-            final arrowPos = tangent.position + bo;
-            
-            _drawArrowHead(canvas, arrowPos, tangent.vector, color);
-         }
-      }
+          canvas.drawPath(p, ghostPaint);
+          
+          // Extract painted progress
+          final metrics = p.computeMetrics().toList();
+          if (metrics.isNotEmpty) {
+             final metric = metrics.first;
+             final progressPath = metric.extractPath(0.0, traceProgress * metric.length);
+             
+             final progressPaint = Paint()
+                ..color = color
+                ..strokeWidth = 16
+                ..strokeCap = StrokeCap.round
+                ..strokeJoin = StrokeJoin.round
+                ..style = PaintingStyle.stroke;
+                
+             canvas.drawPath(progressPath, progressPaint);
+             
+             // Arrow head pointing to tangent at current progress
+             final currentDistance = traceProgress * metric.length;
+             final tangent = metric.getTangentForOffset(currentDistance);
+             if (tangent != null) {
+                // Bouncing movement back and forth
+                final bo = -tangent.vector * bounceOffset;
+                final arrowPos = tangent.position + bo;
+                
+                _drawArrowHead(canvas, arrowPos, tangent.vector, color);
+             }
+          }
     }
   }
 

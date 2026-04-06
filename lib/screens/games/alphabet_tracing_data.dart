@@ -14,37 +14,34 @@ Path _build(Function(Path) builder) {
 
 final Map<String, List<TraceStepDef>> kAlphabetTracingPaths = {
   'A': [
-    TraceStepDef(_build((p) => p..moveTo(0.5, 0.15)..lineTo(0.25, 0.85)), '1  Arriba hacia abajo'),
-    TraceStepDef(_build((p) => p..moveTo(0.5, 0.15)..lineTo(0.75, 0.85)), '2  Arriba hacia abajo'),
+    TraceStepDef(_build((p) => p..moveTo(0.5, 0.15)..lineTo(0.25, 0.85)), '1  Diagonal izquierda'),
+    TraceStepDef(_build((p) => p..moveTo(0.5, 0.15)..lineTo(0.75, 0.85)), '2  Diagonal derecha'),
     TraceStepDef(_build((p) => p..moveTo(0.35, 0.5)..lineTo(0.65, 0.5)), '3  Línea del medio'),
   ],
   'a': [
     TraceStepDef(_build((p) => p
-      ..moveTo(0.70, 0.40)
-      ..cubicTo(0.60, 0.25, 0.35, 0.25, 0.30, 0.50) // Gancho superior y lado izquierdo
-      ..cubicTo(0.25, 0.70, 0.35, 0.90, 0.55, 0.85) // Barriga inferior
-      ..cubicTo(0.65, 0.82, 0.70, 0.75, 0.70, 0.60) // Cierre de barriga al bastón
-    ), '1  La curva'),
+      ..moveTo(0.65, 0.55)
+      ..cubicTo(0.20, 0.55, 0.20, 0.85, 0.65, 0.85)), '1  La pancita redonda'),
     TraceStepDef(_build((p) => p
-      ..moveTo(0.70, 0.35)
-      ..lineTo(0.70, 0.85)
-      ..quadraticBezierTo(0.70, 0.95, 0.80, 0.95) // Colita inferior derecha
-    ), '2  Línea y colita'),
+      ..moveTo(0.45, 0.35)
+      ..cubicTo(0.65, 0.30, 0.65, 0.50, 0.65, 0.60)
+      ..lineTo(0.65, 0.80)
+      ..cubicTo(0.65, 0.85, 0.70, 0.85, 0.75, 0.85)), '2  Arco, palo y colita'),
   ],
   'B': [
-    TraceStepDef(_build((p) => p..moveTo(0.25, 0.15)..lineTo(0.25, 0.85)), '1  Línea vertical baja'),
+    TraceStepDef(_build((p) => p..moveTo(0.20, 0.1)..lineTo(0.20, 0.9)), '1  Vertical'),
     TraceStepDef(_build((p) => p
-      ..moveTo(0.25, 0.15)
-      ..cubicTo(0.65, 0.15, 0.65, 0.50, 0.25, 0.50)), '2  Arco superior'),
+      ..moveTo(0.20, 0.1)
+      ..cubicTo(0.85, 0.1, 0.85, 0.48, 0.20, 0.48)), '2  Curva arriba'),
     TraceStepDef(_build((p) => p
-      ..moveTo(0.25, 0.50)
-      ..cubicTo(0.75, 0.50, 0.75, 0.85, 0.25, 0.85)), '3  Arco inferior'),
+      ..moveTo(0.20, 0.48)
+      ..cubicTo(0.95, 0.48, 0.95, 0.9, 0.20, 0.9)), '3  Curva abajo'),
   ],
   'b': [
-    TraceStepDef(_build((p) => p..moveTo(0.25, 0.15)..lineTo(0.25, 0.85)), '1  Vertical'),
+    TraceStepDef(_build((p) => p..moveTo(0.28, 0.05)..lineTo(0.28, 0.95)), '1  Vertical largo'),
     TraceStepDef(_build((p) => p
-      ..moveTo(0.25, 0.50)
-      ..cubicTo(0.75, 0.50, 0.75, 0.85, 0.25, 0.85)), '2  Círculo'),
+      ..moveTo(0.28, 0.45)
+      ..cubicTo(0.85, 0.45, 0.85, 0.95, 0.28, 0.92)), '2  La pancita'),
   ],
   'C': [
     TraceStepDef(_build((p) => p
@@ -57,16 +54,17 @@ final Map<String, List<TraceStepDef>> kAlphabetTracingPaths = {
       ..cubicTo(0.25, 0.35, 0.25, 0.95, 0.70, 0.85)), '1  Curva pequeña'),
   ],
   'D': [
-    TraceStepDef(_build((p) => p..moveTo(0.3, 0.15)..lineTo(0.3, 0.85)), '1  Línea vertical baja'),
+    TraceStepDef(_build((p) => p..moveTo(0.25, 0.1)..lineTo(0.25, 0.9)), '1  Vertical'),
     TraceStepDef(_build((p) => p
-      ..moveTo(0.3, 0.15)
-      ..cubicTo(0.85, 0.15, 0.85, 0.85, 0.3, 0.85)), '2  Arco grande'),
+      ..moveTo(0.25, 0.1)
+      ..cubicTo(0.95, 0.1, 0.95, 0.9, 0.25, 0.9)), '2  Gran arco'),
   ],
   'd': [
     TraceStepDef(_build((p) => p
-      ..moveTo(0.75, 0.50)
-      ..cubicTo(0.25, 0.50, 0.25, 0.85, 0.75, 0.85)), '1  Círculo'),
-    TraceStepDef(_build((p) => p..moveTo(0.75, 0.15)..lineTo(0.75, 0.85)), '2  Línea vertical baja'),
+      ..moveTo(0.72, 0.50)
+      ..cubicTo(0.30, 0.40, 0.15, 0.65, 0.20, 0.85)
+      ..cubicTo(0.25, 1.0, 0.60, 0.95, 0.72, 0.85)), '1  La pancita'),
+    TraceStepDef(_build((p) => p..moveTo(0.72, 0.05)..lineTo(0.72, 0.95)), '2  Palito alto'),
   ],
   'E': [
     TraceStepDef(_build((p) => p..moveTo(0.3, 0.15)..lineTo(0.3, 0.85)), '1  Línea vertical baja'),
@@ -128,7 +126,7 @@ final Map<String, List<TraceStepDef>> kAlphabetTracingPaths = {
   ],
   'i': [
     TraceStepDef(_build((p) => p..moveTo(0.5, 0.40)..lineTo(0.5, 0.85)), '1  Línea vertical'),
-    TraceStepDef(_build((p) => p..moveTo(0.48, 0.22)..cubicTo(0.48, 0.18, 0.52, 0.18, 0.52, 0.22)..cubicTo(0.52, 0.26, 0.48, 0.26, 0.48, 0.22)), '2  ¡El punto arriba!'),
+    TraceStepDef(_build((p) => p..moveTo(0.5, 0.18)..lineTo(0.5, 0.22)), '2  ¡El punto arriba!'),
   ],
   'J': [
     TraceStepDef(_build((p) => p..moveTo(0.3, 0.15)..lineTo(0.7, 0.15)), '1  Techo'),
@@ -207,62 +205,66 @@ final Map<String, List<TraceStepDef>> kAlphabetTracingPaths = {
   'O': [
     TraceStepDef(_build((p) => p
       ..moveTo(0.5, 0.15)
-      ..arcToPoint(const Offset(0.5, 0.85), radius: const Radius.circular(0.35), clockwise: false)
-      ..arcToPoint(const Offset(0.5, 0.15), radius: const Radius.circular(0.35), clockwise: false)), '1  Círculo grande'),
+      ..cubicTo(0.05, 0.15, 0.05, 0.85, 0.5, 0.85)
+      ..cubicTo(0.95, 0.85, 0.95, 0.15, 0.5, 0.15)), '1  Círculo grande'),
   ],
   'o': [
     TraceStepDef(_build((p) => p
-      ..moveTo(0.5, 0.35)
-      ..arcToPoint(const Offset(0.5, 0.80), radius: const Radius.circular(0.25), clockwise: false)
-      ..arcToPoint(const Offset(0.5, 0.35), radius: const Radius.circular(0.25), clockwise: false)), '1  Círculo pequeño'),
+      ..moveTo(0.5, 0.45)
+      ..cubicTo(0.25, 0.45, 0.25, 0.85, 0.5, 0.85)
+      ..cubicTo(0.75, 0.85, 0.75, 0.45, 0.5, 0.45)), '1  Círculo pequeño'),
   ],
   'P': [
     TraceStepDef(_build((p) => p..moveTo(0.3, 0.15)..lineTo(0.3, 0.85)), '1  Vertical'),
     TraceStepDef(_build((p) => p
       ..moveTo(0.3, 0.15)
-      ..arcToPoint(const Offset(0.3, 0.55), radius: const Radius.circular(0.3), clockwise: true)), '2  Círculo derecho'),
+      ..cubicTo(0.75, 0.15, 0.75, 0.55, 0.3, 0.55)), '2  Círculo derecho'),
   ],
   'p': [
-    TraceStepDef(_build((p) => p..moveTo(0.3, 0.4)..lineTo(0.3, 0.95)), '1  Vertical profundo'),
+    TraceStepDef(_build((p) => p..moveTo(0.3, 0.40)..lineTo(0.3, 0.95)), '1  Línea vertical baja'),
     TraceStepDef(_build((p) => p
       ..moveTo(0.3, 0.45)
-      ..arcToPoint(const Offset(0.3, 0.75), radius: const Radius.circular(0.25), clockwise: true)), '2  Círculo derecho'),
+      ..cubicTo(0.75, 0.40, 0.75, 0.75, 0.3, 0.75)), '2  La curva'),
   ],
   'Q': [
     TraceStepDef(_build((p) => p
-      ..moveTo(0.5, 0.15)
+      ..moveTo(0.5, 0.1)
       ..arcToPoint(const Offset(0.5, 0.85), radius: const Radius.circular(0.35), clockwise: false)
-      ..arcToPoint(const Offset(0.5, 0.15), radius: const Radius.circular(0.35), clockwise: false)), '1  Círculo grande'),
-    TraceStepDef(_build((p) => p..moveTo(0.65, 0.65)..lineTo(0.85, 0.90)), '2  Diagonal baja'),
+      ..arcToPoint(const Offset(0.5, 0.1), radius: const Radius.circular(0.35), clockwise: false)), '1  Gran círculo'),
+    TraceStepDef(_build((p) => p..moveTo(0.55, 0.65)..lineTo(0.85, 0.95)), '2  Diagonal'),
   ],
   'q': [
     TraceStepDef(_build((p) => p
-      ..moveTo(0.7, 0.45)
-      ..arcToPoint(const Offset(0.7, 0.75), radius: const Radius.circular(0.25), clockwise: false)), '1  Círculo izquierdo'),
-    TraceStepDef(_build((p) => p..moveTo(0.7, 0.4)..lineTo(0.7, 0.95)), '2  Vertical profundo'),
+      ..moveTo(0.70, 0.35)
+      ..cubicTo(0.25, 0.30, 0.25, 0.80, 0.70, 0.75)), '1  La pancita'),
+    TraceStepDef(_build((p) => p..moveTo(0.70, 0.30)..lineTo(0.70, 0.95)), '2  El palito vertical'),
   ],
   'R': [
-    TraceStepDef(_build((p) => p..moveTo(0.25, 0.15)..lineTo(0.25, 0.85)), '1  Vertical baja'),
+    TraceStepDef(_build((p) => p..moveTo(0.3, 0.15)..lineTo(0.3, 0.85)), '1  Vertical'),
     TraceStepDef(_build((p) => p
-      ..moveTo(0.25, 0.15)
-      ..arcToPoint(const Offset(0.25, 0.55), radius: const Radius.circular(0.25), clockwise: true)), '2  Semiarco superior'),
-    TraceStepDef(_build((p) => p..moveTo(0.40, 0.55)..lineTo(0.75, 0.85)), '3  Pata derecha'),
+      ..moveTo(0.3, 0.15)
+      ..cubicTo(0.75, 0.15, 0.75, 0.55, 0.3, 0.55)), '2  Círculo derecho'),
+    TraceStepDef(_build((p) => p..moveTo(0.45, 0.55)..lineTo(0.75, 0.85)), '3  Diagonal'),
   ],
   'r': [
-    TraceStepDef(_build((p) => p..moveTo(0.3, 0.45)..lineTo(0.3, 0.85)), '1  Baja recto'),
-    TraceStepDef(_build((p) => p..moveTo(0.3, 0.55)..arcToPoint(const Offset(0.7, 0.45), radius: const Radius.circular(0.2), clockwise: true)), '2  Sube en arco'),
+    TraceStepDef(_build((p) => p..moveTo(0.35, 0.45)..lineTo(0.35, 0.85)), '1  Vertical'),
+    TraceStepDef(_build((p) => p
+      ..moveTo(0.35, 0.55)
+      ..cubicTo(0.45, 0.40, 0.65, 0.40, 0.75, 0.50)), '2  Arco arriba'),
   ],
   'S': [
     TraceStepDef(_build((p) => p
-      ..moveTo(0.7, 0.25)
-      ..arcToPoint(const Offset(0.5, 0.50), radius: const Radius.circular(0.2), clockwise: false)
-      ..arcToPoint(const Offset(0.3, 0.75), radius: const Radius.circular(0.2), clockwise: true)), '1  Víbora completa'),
+      ..moveTo(0.70, 0.25)
+      ..cubicTo(0.55, 0.10, 0.25, 0.10, 0.25, 0.35)
+      ..cubicTo(0.25, 0.50, 0.75, 0.45, 0.75, 0.65)
+      ..cubicTo(0.75, 0.90, 0.40, 0.90, 0.30, 0.75)), '1  Víbora completa'),
   ],
   's': [
     TraceStepDef(_build((p) => p
-      ..moveTo(0.7, 0.45)
-      ..arcToPoint(const Offset(0.5, 0.65), radius: const Radius.circular(0.15), clockwise: false)
-      ..arcToPoint(const Offset(0.3, 0.85), radius: const Radius.circular(0.15), clockwise: true)), '1  Víbora pequeña'),
+      ..moveTo(0.65, 0.45)
+      ..cubicTo(0.55, 0.35, 0.35, 0.35, 0.35, 0.55)
+      ..cubicTo(0.35, 0.65, 0.65, 0.60, 0.65, 0.75)
+      ..cubicTo(0.65, 0.90, 0.45, 0.90, 0.35, 0.85)), '1  Víbora pequeña'),
   ],
   'T': [
     TraceStepDef(_build((p) => p..moveTo(0.2, 0.15)..lineTo(0.8, 0.15)), '1  Techo arriba'),
@@ -276,15 +278,16 @@ final Map<String, List<TraceStepDef>> kAlphabetTracingPaths = {
     TraceStepDef(_build((p) => p
       ..moveTo(0.25, 0.15)
       ..lineTo(0.25, 0.60)
-      ..arcToPoint(const Offset(0.75, 0.60), radius: const Radius.circular(0.25), clockwise: false)
+      ..cubicTo(0.25, 0.90, 0.75, 0.90, 0.75, 0.60)
       ..lineTo(0.75, 0.15)), '1  Baja, da vuelta y sube'),
   ],
   'u': [
     TraceStepDef(_build((p) => p
-      ..moveTo(0.25, 0.45)
-      ..lineTo(0.25, 0.75)
-      ..arcToPoint(const Offset(0.75, 0.75), radius: const Radius.circular(0.2), clockwise: false)), '1  Baja y gira'),
-    TraceStepDef(_build((p) => p..moveTo(0.75, 0.45)..lineTo(0.75, 0.85)), '2  Baja'),
+      ..moveTo(0.30, 0.45)
+      ..lineTo(0.30, 0.70)
+      ..cubicTo(0.30, 0.90, 0.70, 0.90, 0.70, 0.70)
+      ..lineTo(0.70, 0.45)), '1  Baja, gira y sube'),
+    TraceStepDef(_build((p) => p..moveTo(0.70, 0.45)..lineTo(0.70, 0.85)), '2  Baja final'),
   ],
   'V': [
     TraceStepDef(_build((p) => p..moveTo(0.2, 0.15)..lineTo(0.5, 0.85)), '1  Baja a la derecha'),

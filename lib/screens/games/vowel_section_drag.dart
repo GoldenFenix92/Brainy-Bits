@@ -68,7 +68,7 @@ class _VowelDragSectionState extends State<VowelDragSection> {
     final distractors = List.of(_kDistractorAssets)
       ..removeWhere((d) => correctExamples.any((e) => e.assetPath == d))
       ..shuffle(_rng);
-    final distractorPick = distractors.take(2).toList(); // 2 wrong
+    final distractorPick = distractors.take(3).toList(); // 3 wrong
 
     _slots = [
       ...correctPick.map((e) => _ImageSlot(
@@ -113,20 +113,20 @@ class _VowelDragSectionState extends State<VowelDragSection> {
           children: [
         // header
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
           child: Column(
             children: [
               Text(
                 'Arrastra la "${widget.letter}" a la imagen correcta',
                 style: const TextStyle(
-                    fontSize: 19, fontWeight: FontWeight.bold),
+                    fontSize: 16, fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 2),
               Text(
                 'Encuentra las imágenes que empiezan con "${widget.letter}"',
                 style:
-                    TextStyle(fontSize: 13, color: Colors.grey.shade600),
+                    TextStyle(fontSize: 12, color: Colors.grey.shade600),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -134,7 +134,7 @@ class _VowelDragSectionState extends State<VowelDragSection> {
         ),
 
         // Draggable letter badge
-        const SizedBox(height: 10),
+        const SizedBox(height: 6),
         Draggable<String>(
           data: widget.letter,
           feedback: Material(
@@ -142,7 +142,7 @@ class _VowelDragSectionState extends State<VowelDragSection> {
             child: _LetterBadge(
               letter: widget.letter,
               color: widget.vowel.color,
-              size: 72,
+              size: 56,
             ),
           ),
           childWhenDragging: Opacity(
@@ -150,33 +150,33 @@ class _VowelDragSectionState extends State<VowelDragSection> {
             child: _LetterBadge(
               letter: widget.letter,
               color: widget.vowel.color,
-              size: 72,
+              size: 56,
             ),
           ),
           child: _LetterBadge(
             letter: widget.letter,
             color: widget.vowel.color,
-            size: 72,
+            size: 56,
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 4),
         Text('⬆ Arrástrame',
             style: TextStyle(
-                fontSize: 12,
+                fontSize: 11,
                 color: widget.vowel.color,
                 fontWeight: FontWeight.w600)),
 
-        const SizedBox(height: 14),
+        const SizedBox(height: 10),
 
         // feedback banner
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 300),
           child: _feedback == null
-              ? const SizedBox(height: 30)
+              ? const SizedBox(height: 24)
               : Container(
                   key: ValueKey(_feedback),
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 20, vertical: 6),
+                      horizontal: 16, vertical: 4),
                   decoration: BoxDecoration(
                     color: _feedback == 'correct'
                         ? Colors.green.shade100
@@ -202,13 +202,13 @@ class _VowelDragSectionState extends State<VowelDragSection> {
         // image slots grid
         Expanded(
           child: GridView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             gridDelegate:
                 const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 3,
-              childAspectRatio: 0.9,
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
+              childAspectRatio: 1.0,
+              crossAxisSpacing: 8,
+              mainAxisSpacing: 8,
             ),
             itemCount: _slots.length,
             itemBuilder: (_, i) {
@@ -263,8 +263,8 @@ class _VowelDragSectionState extends State<VowelDragSection> {
                                     ]),
                               child: SvgPicture.asset(
                                 slot.assetPath,
-                                width: 55,
-                                height: 55,
+                                width: 44,
+                                height: 44,
                               ),
                             ),
                             if (slot.found)
@@ -306,7 +306,7 @@ class _VowelDragSectionState extends State<VowelDragSection> {
 
         // next button
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           child: AnimatedOpacity(
             opacity: _done ? 1.0 : 0.35,
             duration: const Duration(milliseconds: 400),
@@ -316,25 +316,25 @@ class _VowelDragSectionState extends State<VowelDragSection> {
                 backgroundColor: widget.vowel.color,
                 foregroundColor: Colors.white,
                 minimumSize:
-                    const Size(double.infinity, 52),
+                    const Size(double.infinity, 48),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16)),
+                    borderRadius: BorderRadius.circular(14)),
               ),
               icon: const Icon(Icons.arrow_forward_rounded),
               label: const Text(
                 '¡Siguiente: Dibuja en Arena!',
                 style:
-                    TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),
           ),
         ),
       Padding(
-            padding: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.only(bottom: 6),
             child: Text(
-              'Arrastra la letra a todas las imágenes correctas',
+              'Acomoda la letra en todas las imágenes correctas',
               style:
-                  TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                  TextStyle(fontSize: 11, color: Colors.grey.shade500),
             ),
           ),
           ],
@@ -388,7 +388,7 @@ class _LetterBadge extends StatelessWidget {
         child: Text(
           letter,
           style: const TextStyle(
-            fontSize: 38,
+            fontSize: 28,
             fontWeight: FontWeight.w900,
             color: Colors.white,
           ),

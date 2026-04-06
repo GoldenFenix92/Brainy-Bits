@@ -273,9 +273,8 @@ class GameModeSelectionScreen extends ConsumerWidget {
                     const SizedBox(height: 8),
                     Expanded(
                       child: GridView.builder(
-                        itemCount: _kGameModes
-                            .where((m) => kDebugMode || m.id != 'alphabet')
-                            .length,
+                        cacheExtent: 1000,
+                        itemCount: _kGameModes.length,
                         gridDelegate:
                             const SliverGridDelegateWithMaxCrossAxisExtent(
                           maxCrossAxisExtent: 240,
@@ -284,9 +283,7 @@ class GameModeSelectionScreen extends ConsumerWidget {
                           mainAxisSpacing: 10,
                         ),
                         itemBuilder: (context, i) {
-                          final modes = _kGameModes
-                              .where((m) => kDebugMode || m.id != 'alphabet')
-                              .toList();
+                          final modes = _kGameModes;
                           return _GameModeCard(data: modes[i]);
                         },
                       ),
@@ -424,8 +421,7 @@ class _GameModeCardState extends ConsumerState<_GameModeCard>
   @override
   Widget build(BuildContext context) {
     final d = widget.data;
-    return RepaintBoundary(
-      child: GestureDetector(
+    return GestureDetector(
         onTapDown: (_) => _ctrl.forward(),
         onTapUp: (_) {
           _ctrl.reverse();
@@ -439,7 +435,7 @@ class _GameModeCardState extends ConsumerState<_GameModeCard>
           
           final int level = currentProfile?.unlockedLevels[d.id] ?? 1;
           
-          Navigator.push(
+          Navigator.pushReplacement(
               context,
               MaterialPageRoute(
                   builder: (_) => d.screenBuilder(level)));
@@ -509,6 +505,6 @@ class _GameModeCardState extends ConsumerState<_GameModeCard>
           ),
         ),
       ),
-    ));
+    );
   }
 }

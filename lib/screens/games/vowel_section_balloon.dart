@@ -297,7 +297,7 @@ class _VowelBalloonSectionState extends State<VowelBalloonSection> {
 
           // next button
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16), // Increased bottom padding
             child: AnimatedOpacity(
               opacity: _done ? 1.0 : 0.35,
               duration: const Duration(milliseconds: 400),
@@ -306,26 +306,31 @@ class _VowelBalloonSectionState extends State<VowelBalloonSection> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: widget.vowel.color,
                   foregroundColor: Colors.white,
-                  minimumSize: const Size(double.infinity, 52),
+                  minimumSize: const Size(double.infinity, 48),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16)),
+                      borderRadius: BorderRadius.circular(14)),
                 ),
                 icon: const Icon(Icons.arrow_forward_rounded),
                 label: const Text(
                   '¡Siguiente: Arrastra la letra!',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
             ),
           ),
-          if (!_done)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 14),
+          Visibility(
+            maintainSize: true,
+            maintainAnimation: true,
+            maintainState: true,
+            visible: !_done,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 24),
               child: Text(
                 'Captura todos los globos correctos',
-                style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
               ),
             ),
+          ),
         ],
       );
     });

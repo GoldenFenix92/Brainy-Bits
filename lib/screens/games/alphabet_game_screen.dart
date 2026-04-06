@@ -266,6 +266,7 @@ class _AlphabetGameScreenState extends ConsumerState<AlphabetGameScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(20),
                 child: GridView.builder(
+                  cacheExtent: 1000,
                   gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                     maxCrossAxisExtent: 160,
                     childAspectRatio: 0.85,
@@ -344,7 +345,7 @@ class _VowelCardState extends State<_VowelCard>
     _ctrl.forward().then((_) => _ctrl.reverse());
     Future.delayed(const Duration(milliseconds: 80), () {
       if (!mounted) return;
-      Navigator.push(
+      Navigator.pushReplacement(
         context,
         MaterialPageRoute(
           builder: (_) => VowelJourneyScreen(vowel: widget.vowel),
