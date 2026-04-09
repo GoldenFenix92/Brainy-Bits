@@ -18,6 +18,7 @@ import 'find_differences_screen.dart';
 import 'word_search_screen.dart';
 import 'crossword_screen.dart';
 import 'hidden_object_screen.dart';
+import '../shop/shop_screen.dart';
 
 class _GameModeDef {
   final String id;
@@ -188,6 +189,10 @@ class GameModeSelectionScreen extends ConsumerWidget {
         backgroundColor: Colors.orange,
         foregroundColor: Colors.white,
         centerTitle: false,
+        actions: [
+          _ShopButton(),
+          const SizedBox(width: 8),
+        ],
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -291,6 +296,69 @@ class GameModeSelectionScreen extends ConsumerWidget {
                   ],
                 ),
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ── Shop Button ────────────────────────────────────────────────────────────
+
+class _ShopButton extends ConsumerStatefulWidget {
+  @override
+  ConsumerState<_ShopButton> createState() => _ShopButtonState();
+}
+
+class _ShopButtonState extends ConsumerState<_ShopButton> with SingleTickerProviderStateMixin {
+  late AnimationController _ctrl;
+  
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 1500))..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final profile = ref.watch(activeProfileProvider);
+    if (profile == null) return const SizedBox.shrink();
+
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const ShopScreen()),
+        );
+      },
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+          color: Colors.amber,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(color: Colors.amber.withValues(alpha: 0.5), blurRadius: 8, spreadRadius: 1),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ScaleTransition(
+              scale: Tween<double>(begin: 0.9, end: 1.1).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut)),
+              child: SvgPicture.asset(AppAssets.uiShop, width: 22, height: 22),
+            ),
+            const SizedBox(width: 6),
+            Text(
+              '${profile.coins}',
+              style: TextStyle(color: Colors.purple.shade900, fontWeight: FontWeight.bold, fontSize: 16),
             ),
           ],
         ),

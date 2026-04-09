@@ -1,17 +1,21 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../utils/app_assets.dart';
+import '../../providers/app_state_provider.dart';
+import '../../widgets/coin_drop_overlay.dart';
 
-class CoinAnimationTestScreen extends StatefulWidget {
+class CoinAnimationTestScreen extends ConsumerStatefulWidget {
   const CoinAnimationTestScreen({super.key});
 
   @override
-  State<CoinAnimationTestScreen> createState() => _CoinAnimationTestScreenState();
+  ConsumerState<CoinAnimationTestScreen> createState() => _CoinAnimationTestScreenState();
 }
 
-class _CoinAnimationTestScreenState extends State<CoinAnimationTestScreen>
+class _CoinAnimationTestScreenState extends ConsumerState<CoinAnimationTestScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
+  final TextEditingController _amountController = TextEditingController(text: '10');
   bool _isInfinite = true;
   double _animationSpeed = 1000; // in milliseconds
 
@@ -30,6 +34,7 @@ class _CoinAnimationTestScreenState extends State<CoinAnimationTestScreen>
 
   @override
   void dispose() {
+    _amountController.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -195,6 +200,99 @@ class _CoinAnimationTestScreenState extends State<CoinAnimationTestScreen>
                     animation: _controller,
                   ),
                 ],
+              ),
+              const SizedBox(height: 48),
+
+              // Pruebas de Billetera e Inventario
+              Card(
+                color: Colors.blueGrey.shade800,
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Text(
+                        'Pruebas de Billetera Activa',
+                        style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white),
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: _amountController,
+                              keyboardType: TextInputType.number,
+                              style: const TextStyle(color: Colors.white),
+                              decoration: const InputDecoration(
+                                labelText: 'Cantidad de monedas',
+                                labelStyle: TextStyle(color: Colors.white54),
+                                enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Colors.white54)),
+                                focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Colors.amber)),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          ElevatedButton.icon(
+                            style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
+                            onPressed: () {
+                              final profile = ref.read(activeProfileProvider);
+                              if (profile != null) {
+                                final amt = int.tryParse(_amountController.text) ?? 0;
+                                ref.read(profilesProvider.notifier).addCoins(profile.id, amt); // Agregar
+                                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('+$amt Monedas agregadas')));
+                              }
+                            },
+                            icon: const Icon(Icons.add, color: Colors.white),
+                            label: const Text('Agregar', style: TextStyle(color: Colors.white)),
+                          ),
+                          const SizedBox(width: 8),
+                          ElevatedButton.icon(
+                            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+                            onPressed: () {
+                              final profile = ref.read(activeProfileProvider);
+                              if (profile != null) {
+                                final amt = int.tryParse(_amountController.text) ?? 0;
+                                ref.read(profilesProvider.notifier).addCoins(profile.id, -amt); // Restar
+                                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('-$amt Monedas restadas')));
+                              }
+                            },
+                            icon: const Icon(Icons.remove, color: Colors.white),
+                            label: const Text('Restar', style: TextStyle(color: Colors.white)),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 24),
+                      const Text(
+                        'Test Dropeo de Recompensas',
+                        style: TextStyle(color: Colors.white70),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          ElevatedButton(
+                            style: ElevatedButton.styleFrom(backgroundColor: Colors.orange.shade800),
+                            onPressed: () => CoinDropOverlay.show(context, ref, amount: 3, coinType: 'bronze'),
+                            child: const Text('Bronce (+3)', style: TextStyle(color: Colors.white)),
+                          ),
+                          ElevatedButton(
+                            style: ElevatedButton.styleFrom(backgroundColor: Colors.grey.shade400),
+                            onPressed: () => CoinDropOverlay.show(context, ref, amount: 5, coinType: 'silver'),
+                            child: const Text('Plata (+5)', style: TextStyle(color: Colors.black87)),
+                          ),
+                          ElevatedButton(
+                            style: ElevatedButton.styleFrom(backgroundColor: Colors.amberAccent.shade400),
+                            onPressed: () => CoinDropOverlay.show(context, ref, amount: 10, coinType: 'gold'),
+                            child: const Text('Oro (+10)', style: TextStyle(color: Colors.black87)),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
               ),
             ],
           ),

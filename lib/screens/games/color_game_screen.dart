@@ -13,6 +13,7 @@ import '../../widgets/game_top_bar.dart';
 import '../../utils/sound_manager.dart';
 import '../../utils/app_assets.dart';
 import '../../widgets/game_instructions_dialog.dart';
+import '../../widgets/power_up_bar.dart';
 
 // ── Color data ──────────────────────────────────────────────────────────────
 
@@ -151,6 +152,9 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
   late List<_MixChallenge> _reverseMixOptions;
   _MixChallenge? _reverseMixSelected;
   bool _reverseMixAnswered = false;
+  
+  _ColorData? _wandTipColor;
+  _MixChallenge? _wandTipChallenge;
 
   late AnimationController _handCtrl;
   late Animation<Offset> _handAnim;
@@ -262,6 +266,8 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
       _reverseMixSelected = null;
       _reverseMixAnswered = false;
     }
+    _wandTipColor = null;
+    _wandTipChallenge = null;
     if (isNext) _consecutiveErrors = 0;
     if (_hasTimer) _startTimer();
   }
@@ -301,6 +307,7 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
 
   void _handleCorrect() {
     SoundManager.playSuccess();
+    ref.read(gameStreakProvider.notifier).addHit(context);
     _sessionScore += 10 * _multiplier;
     if (_multiplier < 5) _multiplier++;
     if (_hasTimer) {
@@ -313,11 +320,28 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
   }
 
   void _triggerError() {
+    // Escudo Protector
+    final activePower = ref.read(activePowerUpProvider);
+    if (activePower == 'shield') {
+      ref.read(profilesProvider.notifier).useItem(ref.read(activeProfileProvider)!.id, 'shield');
+      ref.read(activePowerUpProvider.notifier).state = null;
+      ref.read(sfxProvider.notifier).playIndependentSfx('audio/shield_impact.wav');
+      
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('¡Escudo activado! El error fue bloqueado.'),
+        backgroundColor: Colors.green,
+        duration: Duration(seconds: 2),
+      ));
+      ref.read(gameStreakProvider.notifier).resetStreak();
+      return;
+    }
+
     SoundManager.playError();
     setState(() {
       _multiplier = 1;
       _errorCount++;
       if (_lives > 0) _lives--;
+      ref.read(gameStreakProvider.notifier).resetStreak();
     });
     if (_lives == 0) {
       _timer?.cancel();
@@ -511,7 +535,15 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
                   feedback: _ColorBucket(data: c, size: 70, opacity: 0.85),
                   childWhenDragging:
                       _ColorBucket(data: c, size: 64, opacity: 0.3),
-                  child: _ColorBucket(data: c, size: 64),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: _wandTipColor == c 
+                        ? Border.all(color: Colors.yellowAccent, width: 4)
+                        : null,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: _ColorBucket(data: c, size: 64),
+                  ),
                 );
               }).toList(),
             ),
@@ -626,7 +658,10 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
                 decoration: BoxDecoration(
                   color: c.color,
                   shape: BoxShape.circle,
-                  border: Border.all(color: border, width: 3.5),
+                  border: Border.all(
+                    color: _wandTipColor == c ? Colors.yellowAccent : border, 
+                    width: _wandTipColor == c ? 5.0 : 3.5
+                  ),
                   boxShadow: [
                     BoxShadow(color: c.color.withAlpha(130), blurRadius: 8)
                   ],
@@ -712,15 +747,18 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
                 child: Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(15),
-                    border: Border.all(color: borderColor, width: 3),
-                    boxShadow: [
-                      BoxShadow(
-                          color: Colors.black.withAlpha(10), blurRadius: 4)
-                    ],
-                  ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(15),
+                      border: Border.all(
+                        color: _wandTipChallenge == challenge ? Colors.yellowAccent : borderColor, 
+                        width: _wandTipChallenge == challenge ? 5 : 3
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                            color: Colors.black.withAlpha(10), blurRadius: 4)
+                      ],
+                    ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -901,12 +939,57 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen>
                 onMenu: () => Navigator.pop(context),
               ),
               if (_errorCount > 0)
-                FailureFlash(key: ValueKey('cl_fail_$_errorCount')),
+                FailureFlash(key: ValueKey('colors_fail_$_errorCount')),
+              
+              // Poderes
+              Positioned(
+                right: 0,
+                top: 0,
+                bottom: 0,
+                child: Center(
+                  child: Consumer(builder: (context, ref, child) {
+                    ref.listen(activePowerUpProvider, (prev, next) {
+                      if (next == 'wand') {
+                        _useWand();
+                      }
+                    });
+                    return const PowerUpBar();
+                  }),
+                ),
+              ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  void _useWand() {
+    final profile = ref.read(activeProfileProvider);
+    if (profile == null) return;
+
+    ref.read(profilesProvider.notifier).useItem(profile.id, 'wand');
+    ref.read(activePowerUpProvider.notifier).state = null;
+    ref.read(sfxProvider.notifier).playIndependentSfx('audio/magic_wand.wav');
+
+    setState(() {
+      if (_isDragMode) {
+        _wandTipColor = _currentTarget.correctColor;
+      } else if (_isMixMode) {
+        _wandTipColor = _currentMix.result;
+      } else if (_isReverseMixMode) {
+        _wandTipChallenge = _reverseMixTarget;
+      }
+    });
+
+    Future.delayed(const Duration(seconds: 4), () {
+      if (mounted) {
+        setState(() {
+          _wandTipColor = null;
+          _wandTipChallenge = null;
+        });
+      }
+    });
   }
   String _getTip() {
     if (_isDragMode) {

@@ -8,8 +8,10 @@ class Profile {
   final String avatarUrl; // Usaremos emojis como avatares simples al principio
   final String? localAvatarPath; // Ruta local de la imagen seleccionada
   final int score;
+  final int coins;
   final Map<String, int> unlockedLevels;
   final Map<String, bool> tutorialsShown;
+  final Map<String, int> inventory;
 
   Profile({
     String? id,
@@ -18,11 +20,14 @@ class Profile {
     this.avatarUrl = 'assets/images/game/objects/baby.svg',
     this.localAvatarPath,
     this.score = 0,
+    this.coins = 0,
     Map<String, int>? unlockedLevels,
     Map<String, bool>? tutorialsShown,
+    Map<String, int>? inventory,
   })  : id = id ?? const Uuid().v4(),
         unlockedLevels = unlockedLevels ?? {},
-        tutorialsShown = tutorialsShown ?? {};
+        tutorialsShown = tutorialsShown ?? {},
+        inventory = inventory ?? {};
 
   // Permite copiar el perfil modificando solo los parámetros que necesites
   Profile copyWith({
@@ -31,8 +36,10 @@ class Profile {
     String? avatarUrl,
     String? localAvatarPath,
     int? score,
+    int? coins,
     Map<String, int>? unlockedLevels,
     Map<String, bool>? tutorialsShown,
+    Map<String, int>? inventory,
   }) {
     return Profile(
       id: id,
@@ -41,8 +48,10 @@ class Profile {
       avatarUrl: avatarUrl ?? this.avatarUrl,
       localAvatarPath: localAvatarPath ?? this.localAvatarPath,
       score: score ?? this.score,
+      coins: coins ?? this.coins,
       unlockedLevels: unlockedLevels ?? Map.from(this.unlockedLevels),
       tutorialsShown: tutorialsShown ?? Map.from(this.tutorialsShown),
+      inventory: inventory ?? Map.from(this.inventory),
     );
   }
 
@@ -55,8 +64,10 @@ class Profile {
       'avatarUrl': avatarUrl,
       'localAvatarPath': localAvatarPath,
       'score': score,
+      'coins': coins,
       'unlockedLevels': unlockedLevels,
       'tutorialsShown': tutorialsShown,
+      'inventory': inventory,
     };
   }
 
@@ -69,8 +80,10 @@ class Profile {
       avatarUrl: map['avatarUrl'] ?? 'assets/images/game/objects/baby.svg',
       localAvatarPath: map['localAvatarPath'],
       score: map['score']?.toInt() ?? 0,
+      coins: map['coins']?.toInt() ?? 0,
       unlockedLevels: Map<String, int>.from(map['unlockedLevels'] ?? {}),
       tutorialsShown: Map<String, bool>.from(map['tutorialsShown'] ?? {}),
+      inventory: Map<String, int>.from(map['inventory'] ?? {}),
     );
   }
 

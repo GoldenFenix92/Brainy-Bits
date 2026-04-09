@@ -14,6 +14,7 @@ import '../../utils/sound_manager.dart';
 import '../../widgets/game_top_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../utils/app_assets.dart';
+import '../../widgets/power_up_bar.dart';
 
 /// A scrambled-word game. The player sees an emoji + scrambled letters and
 /// must arrange them into the correct word.
@@ -197,6 +198,8 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
   int _consecutiveErrors = 0;
   int? _tipSlotIndex;
   Timer? _tipTimer;
+  bool _hourglassActive = false;
+  Timer? _hourglassTimer;
 
   Timer? _timer;
   int _timeLeft = 0;
@@ -260,6 +263,7 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
     _timer?.cancel();
     _multiplierController.dispose();
     _tipTimer?.cancel();
+    _hourglassTimer?.cancel();
     super.dispose();
   }
 
@@ -297,7 +301,7 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
         t.cancel();
         return;
       }
-      if (_isPaused) return;
+      if (_isPaused || _hourglassActive) return;
 
       setState(() => _timeLeft--);
       if (_timeLeft <= 0) {
@@ -339,11 +343,28 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
   }
 
   void _triggerError() {
+    // Escudo Protector
+    final activePower = ref.read(activePowerUpProvider);
+    if (activePower == 'shield') {
+      ref.read(profilesProvider.notifier).useItem(ref.read(activeProfileProvider)!.id, 'shield');
+      ref.read(activePowerUpProvider.notifier).state = null;
+      ref.read(sfxProvider.notifier).playIndependentSfx(AppAssets.sfxShieldImpact);
+      
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('¡Escudo activado! El error fue bloqueado.'),
+        backgroundColor: Colors.green,
+        duration: Duration(seconds: 2),
+      ));
+      ref.read(gameStreakProvider.notifier).resetStreak();
+      return;
+    }
+
     SoundManager.playError();
     setState(() {
       _errorCount++;
       _consecutiveErrors++;
       if (_lives > 0) _lives--;
+      ref.read(gameStreakProvider.notifier).resetStreak();
     });
     if (_lives == 0) {
       _timer?.cancel();
@@ -375,6 +396,7 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
       _submitted = true;
       if (isCorrect) {
         SoundManager.playSuccess();
+        ref.read(gameStreakProvider.notifier).addHit(context);
         _consecutiveErrors = 0;
         _sessionScore += 20 * _multiplier;
         if (_multiplier < 5) _multiplier++;
@@ -783,11 +805,59 @@ class _WordOrderGameScreenState extends ConsumerState<WordOrderGameScreen>
               ),
               if (_errorCount > 0)
                 FailureFlash(key: ValueKey('wordorder_fail_$_errorCount')),
+              
+              // Poderes
+              Positioned(
+                right: 0,
+                top: 0,
+                bottom: 0,
+                child: Center(
+                  child: Consumer(builder: (context, ref, child) {
+                    ref.listen(activePowerUpProvider, (prev, next) {
+                      if (next == 'wand') {
+                        _useWand();
+                      } else if (next == 'hourglass') {
+                        _activateHourglass();
+                      }
+                    });
+                    return const PowerUpBar();
+                  }),
+                ),
+              ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  void _useWand() {
+    final profile = ref.read(activeProfileProvider);
+    if (profile == null) return;
+
+    ref.read(profilesProvider.notifier).useItem(profile.id, 'wand');
+    ref.read(activePowerUpProvider.notifier).state = null;
+    ref.read(sfxProvider.notifier).playIndependentSfx(AppAssets.sfxMagicWand);
+
+    _showOrderTip();
+  }
+
+  void _activateHourglass() {
+    if (_hourglassActive) return;
+    
+    final profile = ref.read(activeProfileProvider);
+    if (profile == null) return;
+
+    ref.read(profilesProvider.notifier).useItem(profile.id, 'hourglass');
+    ref.read(activePowerUpProvider.notifier).state = null;
+    ref.read(sfxProvider.notifier).playIndependentSfx(AppAssets.sfxHourglass);
+
+    setState(() => _hourglassActive = true);
+    
+    _hourglassTimer?.cancel();
+    _hourglassTimer = Timer(const Duration(seconds: 5), () {
+      if (mounted) setState(() => _hourglassActive = false);
+    });
   }
   void _showOrderTip() {
     if (_isPaused || _celebrating || _submitted) return;

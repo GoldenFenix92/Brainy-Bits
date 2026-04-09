@@ -1,8 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import '../models/profile.dart';
+import '../widgets/coin_drop_overlay.dart';
 
 // Proveedor base para SharedPreferences
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
@@ -56,10 +57,60 @@ class ProfilesNotifier extends StateNotifier<List<Profile>> {
     _saveProfiles(state);
   }
 
+  void addCoins(String profileId, int amount) {
+    state = [
+      for (final p in state)
+        if (p.id == profileId) p.copyWith(coins: p.coins + amount) else p
+    ];
+    _saveProfiles(state);
+  }
+
+  bool buyItem(String profileId, String itemId, int cost, int quantity) {
+    bool success = false;
+    state = [
+      for (final p in state)
+        if (p.id == profileId)
+          if (p.coins >= cost)
+            () {
+              success = true;
+              final newInventory = Map<String, int>.from(p.inventory);
+              newInventory[itemId] = (newInventory[itemId] ?? 0) + quantity;
+              return p.copyWith(coins: p.coins - cost, inventory: newInventory);
+            }()
+          else
+            p
+        else
+          p
+    ];
+    if (success) _saveProfiles(state);
+    return success;
+  }
+
+  bool useItem(String profileId, String itemId) {
+    bool success = false;
+    state = [
+      for (final p in state)
+        if (p.id == profileId)
+          if ((p.inventory[itemId] ?? 0) > 0)
+            () {
+              success = true;
+              final newInventory = Map<String, int>.from(p.inventory);
+              newInventory[itemId] = newInventory[itemId]! - 1;
+              return p.copyWith(inventory: newInventory);
+            }()
+          else
+            p
+        else
+          p
+    ];
+    if (success) _saveProfiles(state);
+    return success;
+  }
+
   void resetScore(String profileId) {
     state = [
       for (final p in state)
-        if (p.id == profileId) p.copyWith(score: 0) else p
+        if (p.id == profileId) p.copyWith(score: 0, coins: 0) else p
     ];
     _saveProfiles(state);
   }
@@ -110,6 +161,40 @@ final isMultiplayerModeProvider = StateProvider<bool>((ref) => false);
 final currentPlayerTurnProvider = StateProvider<int>((ref) => 0); // 0 = Player 1, 1 = Player 2
 final player1ScoreProvider = StateProvider<int>((ref) => 0);
 final player2ScoreProvider = StateProvider<int>((ref) => 0);
+
+// Proveedor para conocer si hay un poder que el jugador desea activar
+final activePowerUpProvider = StateProvider<String?>((ref) => null);
+
+// Proveedor para rastrear aciertos y generar dropeos
+final gameStreakProvider = StateNotifierProvider<GameStreakNotifier, int>((ref) {
+  return GameStreakNotifier(ref);
+});
+
+class GameStreakNotifier extends StateNotifier<int> {
+  final Ref ref;
+
+  GameStreakNotifier(this.ref) : super(0);
+
+  void addHit(BuildContext context) {
+    state++;
+    if (state == 3) {
+      _triggerDrop(context, 3, 'bronze');
+    } else if (state == 5) {
+      _triggerDrop(context, 5, 'silver');
+    } else if (state == 10) {
+      _triggerDrop(context, 10, 'gold');
+      state = 0; // Reinicia tras el oro
+    }
+  }
+
+  void resetStreak() {
+    state = 0;
+  }
+
+  void _triggerDrop(BuildContext context, int amount, String coinType) {
+    CoinDropOverlay.show(context, ref, amount: amount, coinType: coinType);
+  }
+}
 
 // Proveedor para controlar el volumen de la música de fondo
 final bgmProvider = StateNotifierProvider<BgmNotifier, double>((ref) {
@@ -218,6 +303,31 @@ class SfxNotifier extends StateNotifier<double> {
     _isMuted = !_isMuted;
     state = _isMuted ? 0.0 : _lastVolume;
     await prefs.setBool('sfx_muted', _isMuted);
+  }
+
+  Future<void> playIndependentSfx(String assetPath) async {
+    if (_isMuted || state == 0.0) return;
+    try {
+      final player = AudioPlayer();
+      await player.setAudioContext(AudioContext(
+        android: const AudioContextAndroid(
+          isSpeakerphoneOn: true,
+          stayAwake: false,
+          contentType: AndroidContentType.sonification,
+          usageType: AndroidUsageType.assistanceSonification,
+          audioFocus: AndroidAudioFocus.none, // Crucial para no detener la música de fondo
+        ),
+        iOS: AudioContextIOS(
+          category: AVAudioSessionCategory.ambient, // Mezcla con el audio actual en iOS
+          options: const {AVAudioSessionOptions.mixWithOthers},
+        ),
+      ));
+      await player.setVolume(state);
+      await player.play(AssetSource(assetPath));
+      player.onPlayerComplete.listen((_) => player.dispose());
+    } catch (e) {
+      debugPrint('Error reproduciendo SFX independiente: $e');
+    }
   }
 
   bool get isMuted => _isMuted;

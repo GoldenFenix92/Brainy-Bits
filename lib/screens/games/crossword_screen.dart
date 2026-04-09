@@ -13,6 +13,7 @@ import '../../widgets/failure_flash.dart';
 import '../../widgets/game_top_bar.dart';
 import '../../utils/sound_manager.dart';
 import '../../widgets/game_instructions_dialog.dart';
+import '../../widgets/power_up_bar.dart';
 
 class CrosswordScreen extends ConsumerStatefulWidget {
   final int level;
@@ -248,6 +249,20 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
 
   void _onCellTap(int x, int y) {
     if (_celebrating || _isPaused) return;
+
+    // Lógica de Varita Mágica
+    final activePower = ref.read(activePowerUpProvider);
+    if (activePower == 'wand') {
+      var cell = _grid[y][x];
+      if (cell != null && !cell.isFound) {
+        _fillCell(cell);
+        ref.read(profilesProvider.notifier).useItem(ref.read(activeProfileProvider)!.id, 'wand');
+        ref.read(activePowerUpProvider.notifier).state = null;
+        ref.read(sfxProvider.notifier).playIndependentSfx(AppAssets.sfxMagicWand);
+        return;
+      }
+    }
+
     var cell = _grid[y][x];
     if (cell != null && !cell.isFound) {
       _showLetterSuggestions(cell);
@@ -260,11 +275,28 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
   }
 
   void _deductLife() {
+    // Lógica de Escudo Protector
+    final activePower = ref.read(activePowerUpProvider);
+    if (activePower == 'shield') {
+      ref.read(profilesProvider.notifier).useItem(ref.read(activeProfileProvider)!.id, 'shield');
+      ref.read(activePowerUpProvider.notifier).state = null;
+      ref.read(sfxProvider.notifier).playIndependentSfx('audio/shield_impact.wav');
+      
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('¡Escudo activado! El error fue bloqueado.'),
+        backgroundColor: Colors.green,
+        duration: Duration(seconds: 2),
+      ));
+      ref.read(gameStreakProvider.notifier).resetStreak();
+      return;
+    }
+
     SoundManager.playError();
     setState(() {
       _errorCount++;
       _consecutiveErrors++;
       if (_lives > 0) _lives--;
+      ref.read(gameStreakProvider.notifier).resetStreak();
     });
     if (_lives == 0) _handleGameOver();
   }
@@ -315,6 +347,7 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
 
   void _fillCell(_CrosswordCell cell) {
     SoundManager.playSuccess();
+    ref.read(gameStreakProvider.notifier).addHit(context);
     setState(() {
       _consecutiveErrors = 0;
       cell.isFound = true;
@@ -523,6 +556,14 @@ class _CrosswordScreenState extends ConsumerState<CrosswordScreen> with SingleTi
               ),
               if (_errorCount > 0)
                 FailureFlash(key: ValueKey('cross_fail_$_errorCount')),
+              
+              // Widget de Poderes Flotante
+              const Positioned(
+                right: 0,
+                top: 0,
+                bottom: 0,
+                child: Center(child: PowerUpBar()),
+              ),
             ],
           ),
         ),

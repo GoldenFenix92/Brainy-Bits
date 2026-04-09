@@ -13,6 +13,7 @@ import '../../widgets/pause_overlay.dart';
 import '../../widgets/failure_flash.dart';
 import '../../utils/sound_manager.dart';
 import '../../utils/app_assets.dart';
+import '../../widgets/power_up_bar.dart';
 
 class CountingGameScreen extends ConsumerStatefulWidget {
   final int level;
@@ -40,6 +41,8 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
   int? _selectedAnswer;
   bool _celebrating = false;
   bool _isPaused = false;
+  bool _hourglassActive = false;
+  Timer? _hourglassTimer;
 
   late AnimationController _multiplierController;
 
@@ -210,6 +213,7 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
   @override
   void dispose() {
     _timer?.cancel();
+    _hourglassTimer?.cancel();
     _multiplierController.dispose();
     super.dispose();
   }
@@ -255,7 +259,7 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
         t.cancel();
         return;
       }
-      if (_isPaused) return;
+      if (_isPaused || _hourglassActive) return;
       setState(() => _timeLeft--);
       if (_timeLeft <= 0) {
         t.cancel();
@@ -284,10 +288,27 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
   }
 
   void _triggerError() {
+    // Lógica de Escudo Protector
+    final activePower = ref.read(activePowerUpProvider);
+    if (activePower == 'shield') {
+      ref.read(profilesProvider.notifier).useItem(ref.read(activeProfileProvider)!.id, 'shield');
+      ref.read(activePowerUpProvider.notifier).state = null;
+      ref.read(sfxProvider.notifier).playIndependentSfx('audio/shield_impact.wav');
+      
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('¡Escudo activado! El error fue bloqueado.'),
+        backgroundColor: Colors.green,
+        duration: Duration(seconds: 2),
+      ));
+      ref.read(gameStreakProvider.notifier).resetStreak();
+      return;
+    }
+
     SoundManager.playError();
     setState(() {
       _errorCount++;
       if (_lives > 0) _lives--;
+      ref.read(gameStreakProvider.notifier).resetStreak();
     });
     if (_lives == 0) {
       _timer?.cancel();
@@ -303,6 +324,7 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
       _selectedAnswer = answer;
       if (answer == _correctAnswer) {
         SoundManager.playSuccess();
+        ref.read(gameStreakProvider.notifier).addHit(context);
         _sessionScore += 10 * _multiplier;
         if (_multiplier < 5) _multiplier++;
         _timeLeft += 3; // +3s bonus
@@ -606,11 +628,46 @@ class _CountingGameScreenState extends ConsumerState<CountingGameScreen>
                 onResume: () => setState(() => _isPaused = false),
                 onMenu: () => Navigator.pop(context),
               ),
+              // Poderes
+              Positioned(
+                right: 0,
+                top: 0,
+                bottom: 0,
+                child: Center(
+                  child: Consumer(builder: (context, ref, child) {
+                    // Escuchar cambios de poder para el Reloj de Arena
+                    ref.listen(activePowerUpProvider, (prev, next) {
+                      if (next == 'hourglass') {
+                        _activateHourglass();
+                      }
+                    });
+                    return const PowerUpBar();
+                  }),
+                ),
+              ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  void _activateHourglass() {
+    if (_hourglassActive) return;
+    
+    final profile = ref.read(activeProfileProvider);
+    if (profile == null) return;
+
+    ref.read(profilesProvider.notifier).useItem(profile.id, 'hourglass');
+    ref.read(activePowerUpProvider.notifier).state = null;
+    ref.read(sfxProvider.notifier).playIndependentSfx('audio/hourglass.wav');
+
+    setState(() => _hourglassActive = true);
+    
+    _hourglassTimer?.cancel();
+    _hourglassTimer = Timer(const Duration(seconds: 5), () {
+      if (mounted) setState(() => _hourglassActive = false);
+    });
   }
   String _getTip() {
     return '¡Señala cada objeto con tu dedo mientras cuentas! Hay exactamente $_correctAnswer objetos.';

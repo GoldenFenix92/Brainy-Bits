@@ -14,6 +14,7 @@ import '../../widgets/failure_flash.dart';
 import '../../utils/sound_manager.dart';
 import '../../widgets/game_top_bar.dart';
 import '../../widgets/game_instructions_dialog.dart';
+import '../../widgets/power_up_bar.dart';
 
 class WordSearchScreen extends ConsumerStatefulWidget {
   final int level;
@@ -285,7 +286,10 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
       });
 
       if (_foundWords.length == _wordsToFind.length) {
+        ref.read(gameStreakProvider.notifier).addHit(context);
         _onLevelComplete();
+      } else {
+        ref.read(gameStreakProvider.notifier).addHit(context);
       }
     } else if (_currentSelection.isNotEmpty) {
       setState(() {
@@ -345,11 +349,28 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
   }
 
   void _triggerError() {
+    // Escudo Protector
+    final activePower = ref.read(activePowerUpProvider);
+    if (activePower == 'shield') {
+      ref.read(profilesProvider.notifier).useItem(ref.read(activeProfileProvider)!.id, 'shield');
+      ref.read(activePowerUpProvider.notifier).state = null;
+      ref.read(sfxProvider.notifier).playIndependentSfx('audio/shield_impact.wav');
+      
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('¡Escudo activado! El error fue bloqueado.'),
+        backgroundColor: Colors.green,
+        duration: Duration(seconds: 2),
+      ));
+      ref.read(gameStreakProvider.notifier).resetStreak();
+      return;
+    }
+
     SoundManager.playError();
     setState(() {
       _errorCount++;
       _consecutiveErrors++;
       if (_lives > 0) _lives--;
+      ref.read(gameStreakProvider.notifier).resetStreak();
     });
     if (_lives == 0) _handleGameOver();
   }
@@ -552,11 +573,59 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen>
               ),
               if (_errorCount > 0)
                 FailureFlash(key: ValueKey('wordsearch_fail_$_errorCount')),
+              
+              // Poderes
+              Positioned(
+                right: 0,
+                top: 0,
+                bottom: 0,
+                child: Center(
+                  child: Consumer(builder: (context, ref, child) {
+                    ref.listen(activePowerUpProvider, (prev, next) {
+                      if (next == 'wand') {
+                        _useWand();
+                      }
+                    });
+                    return const PowerUpBar();
+                  }),
+                ),
+              ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  void _useWand() {
+    // Find a word not yet found
+    String? target;
+    for (var w in _wordsToFind) {
+      if (!_foundWords.any((f) => f.word == w)) {
+        target = w;
+        break;
+      }
+    }
+
+    if (target == null) return;
+
+    final profile = ref.read(activeProfileProvider);
+    if (profile == null) return;
+
+    ref.read(profilesProvider.notifier).useItem(profile.id, 'wand');
+    ref.read(activePowerUpProvider.notifier).state = null;
+    ref.read(sfxProvider.notifier).playIndependentSfx('audio/magic_wand.wav');
+
+    // Reveal the whole word temporarily
+    final positions = _wordPositionsMap[target]!;
+    setState(() {
+       _foundWords.add(_FoundWord(target!, List.from(positions)));
+       _sessionScore += (target.length * 5);
+    });
+
+    if (_foundWords.length == _wordsToFind.length) {
+      _onLevelComplete();
+    }
   }
 
   Widget _buildWordList() {

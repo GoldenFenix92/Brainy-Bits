@@ -14,6 +14,7 @@ import '../../widgets/game_instructions_dialog.dart';
 import '../../widgets/pause_overlay.dart';
 import '../../widgets/failure_flash.dart';
 import '../../utils/sound_manager.dart';
+import '../../widgets/power_up_bar.dart';
 
 class MathGameScreen extends ConsumerStatefulWidget {
   final int level;
@@ -41,6 +42,9 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
   int? _selectedAnswer;
   bool _celebrating = false;
   bool _isPaused = false;
+  bool _hourglassActive = false;
+  Timer? _hourglassTimer;
+  int? _wandTipAnswer;
 
   late AnimationController _multiplierController;
 
@@ -181,6 +185,7 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
   void dispose() {
     _multiplierController.dispose();
     _timer?.cancel();
+    _hourglassTimer?.cancel();
     super.dispose();
   }
 
@@ -192,7 +197,7 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
         t.cancel();
         return;
       }
-      if (_isPaused) return; // Pausa
+      if (_isPaused || _hourglassActive) return; // Pausa
       setState(() {
         if (_timeLeft > 0) _timeLeft--;
       });
@@ -217,10 +222,27 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
   }
 
   void _triggerError() {
+    // Escudo Protector
+    final activePower = ref.read(activePowerUpProvider);
+    if (activePower == 'shield') {
+      ref.read(profilesProvider.notifier).useItem(ref.read(activeProfileProvider)!.id, 'shield');
+      ref.read(activePowerUpProvider.notifier).state = null;
+      ref.read(sfxProvider.notifier).playIndependentSfx(AppAssets.sfxShieldImpact);
+      
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('¡Escudo activado! El error fue bloqueado.'),
+        backgroundColor: Colors.green,
+        duration: Duration(seconds: 2),
+      ));
+      ref.read(gameStreakProvider.notifier).resetStreak();
+      return;
+    }
+
     SoundManager.playError();
     setState(() {
       _errorCount++;
       if (_lives > 0) _lives--;
+      ref.read(gameStreakProvider.notifier).resetStreak();
     });
     if (_lives == 0) {
       _timer?.cancel();
@@ -265,6 +287,7 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
     _answered = false;
     if (isNext) _consecutiveErrors = 0;
     _selectedAnswer = null;
+    _wandTipAnswer = null;
     _startTimer();
   }
 
@@ -288,6 +311,7 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
       _selectedAnswer = answer;
       if (answer == _correctAnswer) {
         SoundManager.playSuccess();
+        ref.read(gameStreakProvider.notifier).addHit(context);
         _sessionScore += 10 * _multiplier;
         if (_multiplier < 5) _multiplier++;
         _timeLeft += 3; // +3s por acierto
@@ -522,12 +546,15 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
                               btnColor = Colors.white;
                             }
                             
+                            bool isTip = _wandTipAnswer == opt;
+
                             return SizedBox(
                               width: itemWidth,
                               height: isWide ? 80 : 70, // Alto fijo que previene colapso vertical en rotación
                               child: ElevatedButton(
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: btnColor,
+                                  side: isTip ? const BorderSide(color: Colors.yellowAccent, width: 4) : null,
                                   shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(16)),
                                   elevation: 4,
@@ -556,11 +583,64 @@ class _MathGameScreenState extends ConsumerState<MathGameScreen> with TickerProv
             ),
             if (_errorCount > 0)
               FailureFlash(key: ValueKey('math_fail_$_errorCount')),
+            // Poderes
+            Positioned(
+              right: 0,
+              top: 0,
+              bottom: 0,
+              child: Center(
+                child: Consumer(builder: (context, ref, child) {
+                  ref.listen(activePowerUpProvider, (prev, next) {
+                    if (next == 'wand') {
+                      _useWand();
+                    } else if (next == 'hourglass') {
+                      _activateHourglass();
+                    }
+                  });
+                  return const PowerUpBar();
+                }),
+              ),
+            ),
           ],
         ),
       ),
     ),
    );
+  }
+
+  void _useWand() {
+    final profile = ref.read(activeProfileProvider);
+    if (profile == null) return;
+
+    ref.read(profilesProvider.notifier).useItem(profile.id, 'wand');
+    ref.read(activePowerUpProvider.notifier).state = null;
+    ref.read(sfxProvider.notifier).playIndependentSfx(AppAssets.sfxMagicWand);
+
+    setState(() {
+      _wandTipAnswer = _correctAnswer;
+    });
+
+    Future.delayed(const Duration(seconds: 3), () {
+      if (mounted) setState(() => _wandTipAnswer = null);
+    });
+  }
+
+  void _activateHourglass() {
+    if (_hourglassActive) return;
+    
+    final profile = ref.read(activeProfileProvider);
+    if (profile == null) return;
+
+    ref.read(profilesProvider.notifier).useItem(profile.id, 'hourglass');
+    ref.read(activePowerUpProvider.notifier).state = null;
+    ref.read(sfxProvider.notifier).playIndependentSfx(AppAssets.sfxHourglass);
+
+    setState(() => _hourglassActive = true);
+    
+    _hourglassTimer?.cancel();
+    _hourglassTimer = Timer(const Duration(seconds: 5), () {
+      if (mounted) setState(() => _hourglassActive = false);
+    });
   }
   String _getTip() {
     switch (_operator) {

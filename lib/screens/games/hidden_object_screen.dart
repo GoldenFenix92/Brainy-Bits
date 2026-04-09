@@ -14,6 +14,7 @@ import '../../utils/sound_manager.dart';
 import '../../utils/app_assets.dart';
 import '../../utils/responsive_utils.dart';
 import '../../widgets/game_instructions_dialog.dart';
+import '../../widgets/power_up_bar.dart';
 
 class HiddenObjectScreen extends ConsumerStatefulWidget {
   final int level;
@@ -59,6 +60,8 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
   bool _isPaused = false;
   bool _celebrating = false;
   int _errorCount = 0;
+  bool _hourglassActive = false;
+  Timer? _hourglassTimer;
   late Timer _timer;
   int _timeLeft = 60;
   late _HiddenObjectTheme _currentTheme;
@@ -230,7 +233,7 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
 
   void _startTimer() {
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (_isPaused) return;
+      if (_isPaused || _hourglassActive) return;
       if (_timeLeft > 0 && !_celebrating) {
         setState(() => _timeLeft--);
       } else if (_timeLeft == 0 && !_celebrating) {
@@ -294,10 +297,32 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
 
   void _onTimeUp() {
     _consecutiveErrors++;
+    
+    // Escudo Protector
+    final activePower = ref.read(activePowerUpProvider);
+    if (activePower == 'shield') {
+      ref.read(profilesProvider.notifier).useItem(ref.read(activeProfileProvider)!.id, 'shield');
+      ref.read(activePowerUpProvider.notifier).state = null;
+      ref.read(sfxProvider.notifier).playIndependentSfx(AppAssets.sfxShieldImpact);
+      
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('¡Escudo activado! El error fue bloqueado.'),
+        backgroundColor: Colors.green,
+        duration: Duration(seconds: 2),
+      ));
+      ref.read(gameStreakProvider.notifier).resetStreak();
+      setState(() {
+        _timeLeft = 60;
+      });
+      _startTimer();
+      return;
+    }
+
     setState(() {
       _multiplier = 1;
       _errorCount++;
       if (_lives > 0) _lives--;
+      ref.read(gameStreakProvider.notifier).resetStreak();
     });
     if (_lives == 0) {
       _handleGameOver();
@@ -305,7 +330,7 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
       setState(() {
         _timeLeft = 60;
       });
-      // No calling _setupLevel, we stay on same question
+      _startTimer();
     }
   }
 
@@ -362,6 +387,7 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
 
       if (dist < 0.07) {
         SoundManager.playSuccess();
+        ref.read(gameStreakProvider.notifier).addHit(context);
         setState(() {
           target.found = true;
           _foundCount++;
@@ -384,6 +410,7 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
         _consecutiveErrors++;
         _errorCount++;
         if (_lives > 0) _lives--;
+        ref.read(gameStreakProvider.notifier).resetStreak();
       });
       if (_lives == 0) {
         _handleGameOver();
@@ -549,11 +576,58 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
             ),
             if (_errorCount > 0)
               FailureFlash(key: ValueKey('h_fail_$_errorCount')),
+            // Poderes
+            Positioned(
+              right: 0,
+              top: 0,
+              bottom: 0,
+              child: Center(
+                child: Consumer(builder: (context, ref, child) {
+                  ref.listen(activePowerUpProvider, (prev, next) {
+                    if (next == 'wand') {
+                      _useWand();
+                    } else if (next == 'hourglass') {
+                      _activateHourglass();
+                    }
+                  });
+                  return const PowerUpBar();
+                }),
+              ),
+            ),
           ],
         ),
       ),
     ),
   );
+  }
+
+  void _useWand() {
+    final profile = ref.read(activeProfileProvider);
+    if (profile == null) return;
+
+    ref.read(profilesProvider.notifier).useItem(profile.id, 'wand');
+    ref.read(activePowerUpProvider.notifier).state = null;
+    ref.read(sfxProvider.notifier).playIndependentSfx(AppAssets.sfxMagicWand);
+
+    _showHiddenObjectTip(isWand: true);
+  }
+
+  void _activateHourglass() {
+    if (_hourglassActive) return;
+    
+    final profile = ref.read(activeProfileProvider);
+    if (profile == null) return;
+
+    ref.read(profilesProvider.notifier).useItem(profile.id, 'hourglass');
+    ref.read(activePowerUpProvider.notifier).state = null;
+    ref.read(sfxProvider.notifier).playIndependentSfx(AppAssets.sfxHourglass);
+
+    setState(() => _hourglassActive = true);
+    
+    _hourglassTimer?.cancel();
+    _hourglassTimer = Timer(const Duration(seconds: 5), () {
+      if (mounted) setState(() => _hourglassActive = false);
+    });
   }
 
   Widget _buildGameArea() {
@@ -751,8 +825,8 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
       ),
     );
   }
-  void _showHiddenObjectTip() {
-    if (_tipObjectIndex != null) return;
+  void _showHiddenObjectTip({bool isWand = false}) {
+    if (_tipObjectIndex != null && !isWand) return;
     
     final unfound = _targets.where((t) => !t.found).toList();
     if (unfound.isEmpty) return;
@@ -762,13 +836,15 @@ class _HiddenObjectScreenState extends ConsumerState<HiddenObjectScreen>
       _tipObjectIndex = _targets.indexOf(target);
     });
 
-    GameNotification.showTip(
-      context: context, 
-      tip: '¡He visto algo! Busca el destello cerca de: ${target.name}.'
-    );
+    if (!isWand) {
+      GameNotification.showTip(
+        context: context, 
+        tip: '¡He visto algo! Busca el destello cerca de: ${target.name}.'
+      );
+    }
 
     _tipTimer?.cancel();
-    _tipTimer = Timer(const Duration(milliseconds: 2000), () {
+    _tipTimer = Timer(Duration(milliseconds: isWand ? 4000 : 2000), () {
       if (mounted) setState(() => _tipObjectIndex = null);
     });
   }

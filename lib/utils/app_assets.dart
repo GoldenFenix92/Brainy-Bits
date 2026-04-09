@@ -46,6 +46,20 @@ class AppAssets {
   static const String uiIconCompleteWord =
       'assets/images/ui/icon_complete_the_word.svg';
 
+  // Audio Assets - Shop & Powers
+  static const String sfxCompraRealizada = 'assets/audio/compra_realizada.wav';
+  static const String sfxCompraRechazada = 'assets/audio/compra_rechazada.wav';
+  static const String sfxHourglass = 'assets/audio/hourglass.wav';
+  static const String sfxMagicWand = 'assets/audio/magic_wand.wav';
+  static const String sfxMoneda = 'assets/audio/moneda.wav';
+  static const String sfxShieldImpact = 'assets/audio/shield_impact.wav';
+
+  // Items UI
+  static const String uiShop = 'assets/images/ui/shop.svg';
+  static const String itemHourglass = 'assets/images/items/hourglass.svg';
+  static const String itemShield = 'assets/images/items/shield.svg';
+  static const String itemWand = 'assets/images/items/wand.svg';
+
   // Game Assets - Coins
   static const String uiCoinBronzeFront = 'assets/images/ui/moneda_bronceada.png';
   static const String uiCoinBronzeBack = 'assets/images/ui/moneda_bronceada_lado_b.png';
