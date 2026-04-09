@@ -14,6 +14,7 @@ import 'dart:io';
 import '../dev/svg_gallery_screen.dart';
 import '../dev/notifications_test_screen.dart';
 import '../dev/tracing_sandbox_screen.dart';
+import '../dev/coin_animation_test_screen.dart';
 
 class AdultSettingsScreen extends ConsumerStatefulWidget {
   const AdultSettingsScreen({super.key});
@@ -653,6 +654,24 @@ class _AdultSettingsScreenState extends ConsumerState<AdultSettingsScreen> {
                         context,
                         MaterialPageRoute(
                             builder: (_) => const TracingSandboxScreen()));
+                  },
+                  trailing: const Icon(Icons.chevron_right),
+                ),
+                const SizedBox(height: 12),
+                ListTile(
+                  tileColor: Colors.amber.shade50,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12)),
+                  leading: const Icon(Icons.monetization_on, color: Colors.amber),
+                  title: const Text('Test Animación de Monedas',
+                      style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: const Text(
+                      'Prueba de animaciones 3D de monedas y velocidad.'),
+                  onTap: () {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const CoinAnimationTestScreen()));
                   },
                   trailing: const Icon(Icons.chevron_right),
                 ),

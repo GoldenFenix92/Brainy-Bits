@@ -46,6 +46,14 @@ class AppAssets {
   static const String uiIconCompleteWord =
       'assets/images/ui/icon_complete_the_word.svg';
 
+  // Game Assets - Coins
+  static const String uiCoinBronzeFront = 'assets/images/ui/moneda_bronceada.png';
+  static const String uiCoinBronzeBack = 'assets/images/ui/moneda_bronceada_lado_b.png';
+  static const String uiCoinSilverFront = 'assets/images/ui/moneda_plateada.png';
+  static const String uiCoinSilverBack = 'assets/images/ui/moneda_plateada_lado_b.png';
+  static const String uiCoinGoldFront = 'assets/images/ui/moneda_dorada.png';
+  static const String uiCoinGoldBack = 'assets/images/ui/moneda_dorada_lado_b.png';
+
   // Game Assets - Animals
   static const String animalCat = 'assets/images/game/animals/cat.svg';
   static const String animalDog = 'assets/images/game/animals/dog.svg';
@@ -416,6 +424,12 @@ class AppAssets {
     'assets/images/ui/icon_shield.svg',
     'assets/images/ui/icon_word_search.svg',
     'assets/images/ui/icon_complete_the_word.svg',
+    'assets/images/ui/moneda_bronceada.png',
+    'assets/images/ui/moneda_bronceada_lado_b.png',
+    'assets/images/ui/moneda_plateada.png',
+    'assets/images/ui/moneda_plateada_lado_b.png',
+    'assets/images/ui/moneda_dorada.png',
+    'assets/images/ui/moneda_dorada_lado_b.png',
 
     // Game Assets - Animals
     'assets/images/game/animals/cat.svg',
